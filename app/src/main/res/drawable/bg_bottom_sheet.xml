@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền bảng trượt từ dưới lên (Figma: bộ lọc) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/grey_0" />
+    <corners android:topLeftRadius="24dp" android:topRightRadius="24dp" />
+</shape>
