@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Nền màn hình giống Figma màn History, Filter: chỉ có một đốm xanh ngọc ở góc trên bên phải,
+    phía dưới trắng. Dùng cho màn danh sách dài (Lịch sử, Cài đặt...).
+-->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:filter="true"
+    android:gravity="fill"
+    android:src="@drawable/bg_screen_figma_top" />

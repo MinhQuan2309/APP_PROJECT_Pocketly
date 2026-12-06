@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Nền màn hình: xanh bạc hà nhạt ở trên, trắng dần xuống dưới (Figma) -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient
-        android:angle="270"
-        android:startColor="@color/secondary_25"
-        android:centerColor="@color/primary_0"
-        android:endColor="@color/grey_0" />
-</shape>
+<!--
+    Nền màn hình giống hệt Figma (màn Homepage, Dashboard): hai đốm xanh ngọc #1BDEC2,
+    độ mờ 40%, làm nhoè (blur 107) trên nền trắng — một đốm góc trên bên phải, một đốm giữa bên trái.
+    Ảnh được dựng sẵn đúng thông số Figma vì Android không làm nhoè hình bằng XML được.
+-->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:filter="true"
+    android:gravity="fill"
+    android:src="@drawable/bg_screen_figma" />

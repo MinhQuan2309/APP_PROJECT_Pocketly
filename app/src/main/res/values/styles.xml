@@ -186,6 +186,32 @@
     </style>
 
 
+    <!-- ================= CÔNG TẮC BẬT/TẮT ================= -->
+
+    <!-- Là mặc định của MaterialSwitch -->
+    <style name="Widget.Pocketly.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbTint">@color/selector_switch_thumb</item>
+        <item name="trackTint">@color/selector_switch_track</item>
+        <item name="trackDecorationTint">@color/selector_switch_outline</item>
+    </style>
+
+
+    <!-- ================= PHÍM SỐ (màn nhập PIN) ================= -->
+
+    <style name="PinKey">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_margin">10dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_pin_key</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">@string/font_medium</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">@color/grey_900</item>
+    </style>
+
+
     <!-- ================= THANH ĐIỀU HƯỚNG DƯỚI ================= -->
 
     <style name="Widget.Pocketly.BottomNav" parent="Widget.Material3.BottomNavigationView">

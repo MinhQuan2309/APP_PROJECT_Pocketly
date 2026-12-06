@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn nhập mã PIN 4 số (Q7): dùng để đặt mã, đổi mã, tắt khoá và mở khoá app -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fitsSystemWindows="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp">
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/bg_icon_circle"
+        android:importantForAccessibility="no"
+        android:padding="18dp"
+        android:src="@drawable/ic_lock"
+        app:tint="@color/primary_300" />
+
+    <TextView
+        android:id="@+id/tvPinTitle"
+        style="@style/Text.H5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/pin_title_unlock" />
+
+    <TextView
+        android:id="@+id/tvPinMessage"
+        style="@style/Text.Small"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:minLines="2"
+        android:text="@string/pin_hint"
+        android:textColor="@color/grey_500" />
+
+    <!-- 4 chấm hiển thị số chữ số đã nhập -->
+    <LinearLayout
+        android:id="@+id/layoutDots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_pin_dot" />
+
+        <View
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_pin_dot" />
+
+        <View
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_pin_dot" />
+
+        <View
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_pin_dot" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!--
+        Bàn phím số. Mỗi phím có android:tag là chữ số của nó,
+        code Java đọc tag để biết người dùng bấm số nào.
+    -->
+    <GridLayout
+        android:id="@+id/gridKeypad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="40dp"
+        android:columnCount="3"
+        android:useDefaultMargins="false">
+
+        <TextView style="@style/PinKey" android:tag="1" android:text="1" />
+        <TextView style="@style/PinKey" android:tag="2" android:text="2" />
+        <TextView style="@style/PinKey" android:tag="3" android:text="3" />
+        <TextView style="@style/PinKey" android:tag="4" android:text="4" />
+        <TextView style="@style/PinKey" android:tag="5" android:text="5" />
+        <TextView style="@style/PinKey" android:tag="6" android:text="6" />
+        <TextView style="@style/PinKey" android:tag="7" android:text="7" />
+        <TextView style="@style/PinKey" android:tag="8" android:text="8" />
+        <TextView style="@style/PinKey" android:tag="9" android:text="9" />
+
+        <!-- Ô trống để số 0 nằm giữa -->
+        <Space
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="10dp" />
+
+        <TextView style="@style/PinKey" android:tag="0" android:text="0" />
+
+        <ImageButton
+            android:id="@+id/btnDelete"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="10dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/pin_delete"
+            android:src="@drawable/ic_backspace"
+            app:tint="@color/grey_700" />
+    </GridLayout>
+</LinearLayout>
