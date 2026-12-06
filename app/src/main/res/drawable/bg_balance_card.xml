@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thẻ tổng số dư màu xanh đậm ở Trang chủ -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="20dp" />
+    <gradient
+        android:angle="315"
+        android:startColor="@color/primary_400"
+        android:endColor="@color/primary_300" />
+</shape>

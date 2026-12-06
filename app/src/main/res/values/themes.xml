@@ -1,8 +1,45 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Pocketly" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <!-- Theme chung của cả app (giao diện sáng theo Figma) -->
+    <style name="Base.Theme.Pocketly" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_300</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary_25</item>
+        <item name="colorOnPrimaryContainer">@color/primary_400</item>
+        <item name="colorSecondary">@color/primary_200</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorError">@color/error_300</item>
+
+        <item name="android:colorBackground">@color/primary_0</item>
+        <item name="colorSurface">@color/grey_0</item>
+        <item name="colorOnSurface">@color/grey_900</item>
+        <item name="colorOnSurfaceVariant">@color/grey_500</item>
+        <item name="colorOutline">@color/grey_100</item>
+        <!-- Giữ thẻ và thanh điều hướng màu trắng tinh (Material 3 mặc định ám xám/xanh) -->
+        <item name="colorSurfaceContainerLowest">@color/grey_0</item>
+        <item name="colorSurfaceContainerLow">@color/grey_0</item>
+        <item name="colorSurfaceContainer">@color/grey_0</item>
+        <item name="colorSurfaceContainerHigh">@color/grey_0</item>
+        <item name="colorSurfaceContainerHighest">@color/grey_100</item>
+        <item name="elevationOverlayEnabled">false</item>
+
+        <item name="android:textColorPrimary">@color/grey_900</item>
+        <item name="android:textColorSecondary">@color/grey_500</item>
+        <item name="android:fontFamily">@string/font_regular</item>
+        <item name="fontFamily">@string/font_regular</item>
+
+        <!-- Thanh trạng thái và thanh điều hướng hệ thống cùng màu nền app (Android 14 trở xuống) -->
+        <item name="android:statusBarColor">@color/secondary_25</item>
+        <item name="android:navigationBarColor">@color/grey_0</item>
+        <!-- Biểu tượng trên thanh trạng thái màu tối (vì nền sáng) -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- Kiểu mặc định: viết <Button> là ra nút chính, không cần gắn style -->
+        <item name="materialButtonStyle">@style/Widget.Pocketly.Button</item>
+        <item name="textInputStyle">@style/Widget.Pocketly.TextInput</item>
+        <item name="materialCardViewStyle">@style/Widget.Pocketly.Card</item>
+        <item name="chipStyle">@style/Widget.Pocketly.Chip</item>
     </style>
 
     <style name="Theme.Pocketly" parent="Base.Theme.Pocketly" />

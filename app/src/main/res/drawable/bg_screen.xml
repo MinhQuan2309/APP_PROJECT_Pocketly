@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền màn hình: xanh bạc hà nhạt ở trên, trắng dần xuống dưới (Figma) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:startColor="@color/secondary_25"
+        android:centerColor="@color/primary_0"
+        android:endColor="@color/grey_0" />
+</shape>

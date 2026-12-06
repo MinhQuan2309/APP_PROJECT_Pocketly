@@ -1,5 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Bảng màu lấy từ Figma FinSight. Trong layout luôn dùng @color/..., không tự gõ mã màu. -->
 <resources>
+    <!-- Màu chủ đạo (xanh ngọc) -->
+    <color name="primary_400">#005347</color>   <!-- đậm: đầu gradient thẻ số dư, chữ trên nền nhạt -->
+    <color name="primary_300">#008572</color>   <!-- CHÍNH: nút, tab đang chọn -->
+    <color name="primary_200">#47A799</color>
+    <color name="primary_100">#70BBB0</color>   <!-- viền ô tìm kiếm, icon phụ -->
+    <color name="primary_50">#ADD8D2</color>
+    <color name="primary_25">#EBF5F4</color>    <!-- nền chip đang chọn, nút phụ -->
+    <color name="primary_0">#F5FAF9</color>     <!-- nền màn hình -->
+
+    <color name="secondary_300">#26DBF0</color>
+    <color name="secondary_25">#EFFBFD</color>
+
+    <!-- Xám: chữ, viền, nền -->
+    <color name="grey_900">#1C202B</color>      <!-- chữ chính -->
+    <color name="grey_700">#596279</color>      <!-- chữ phụ đậm -->
+    <color name="grey_500">#8390B4</color>      <!-- chữ phụ: ngày tháng, gợi ý -->
+    <color name="grey_100">#EDF0F7</color>      <!-- đường kẻ, viền thẻ -->
+    <color name="grey_0">#FFFFFF</color>        <!-- nền thẻ -->
+
+    <!-- Trạng thái -->
+    <color name="success_300">#30AF32</color>   <!-- khoản THU -->
+    <color name="success_25">#EAF7EA</color>
+    <color name="error_300">#CC4F4F</color>     <!-- khoản CHI, vượt 100% ngân sách -->
+    <color name="error_25">#FAEDED</color>
+    <color name="warning_300">#F0B726</color>   <!-- chạm 80% ngân sách -->
+    <color name="warning_25">#FDF8E9</color>
+
+    <!-- Màu cho danh mục và biểu đồ -->
+    <color name="chart_orange">#EE6108</color>
+    <color name="chart_violet">#7950F2</color>
+    <color name="chart_cyan">#26DBF0</color>
+    <color name="chart_pink">#E64980</color>
+    <color name="chart_lime">#55A939</color>
+    <color name="chart_yellow">#F0B726</color>
+    <color name="chart_teal">#008572</color>
+    <color name="chart_red">#D52D60</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
