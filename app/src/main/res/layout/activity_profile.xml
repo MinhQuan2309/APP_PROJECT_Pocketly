@@ -33,6 +33,14 @@
             android:layout_height="wrap_content"
             android:textColor="@color/grey_500"
             android:text="@string/screen_coming_soon" />
+
+        <Button
+            android:id="@+id/btnSettings"
+            style="@style/Widget.Pocketly.Button.Outline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/action_open_settings" />
     </LinearLayout>
 
     <include layout="@layout/view_bottom_nav" />

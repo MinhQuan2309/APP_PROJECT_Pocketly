@@ -20,4 +20,39 @@
     <string name="title_history">Lịch sử giao dịch</string>
     <string name="title_profile">Cá nhân</string>
     <string name="screen_coming_soon">Màn hình đang được xây dựng</string>
+    <string name="title_settings">Cài đặt</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_open_settings">Cài đặt</string>
+
+    <!-- Cài đặt (Q6) -->
+    <string name="settings_section_security">Bảo mật</string>
+    <string name="settings_pin_title">Khoá ứng dụng</string>
+    <string name="settings_pin_desc">Nhập mã PIN mỗi khi mở app</string>
+    <string name="settings_pin_change">Đổi mã PIN</string>
+    <string name="settings_section_reminder">Nhắc nhở</string>
+    <string name="settings_reminder_title">Nhắc nhập chi tiêu</string>
+    <string name="settings_reminder_desc">Thông báo mỗi ngày để ghi lại các khoản đã chi</string>
+    <string name="settings_reminder_time">Giờ nhắc</string>
+    <string name="settings_reminder_on">Pocketly sẽ nhắc bạn lúc %1$s mỗi ngày</string>
+    <string name="settings_reminder_off">Đã tắt nhắc nhở</string>
+    <string name="settings_need_notification">Cần cho phép Pocketly gửi thông báo để bật nhắc nhở</string>
+
+    <!-- Màn nhập mã PIN (Q7) -->
+    <string name="pin_title_unlock">Nhập mã PIN</string>
+    <string name="pin_title_setup">Tạo mã PIN mới</string>
+    <string name="pin_title_confirm">Nhập lại mã PIN</string>
+    <string name="pin_title_current">Nhập mã PIN hiện tại</string>
+    <string name="pin_hint">Mã PIN gồm 4 chữ số</string>
+    <string name="pin_hint_confirm">Nhập lại để xác nhận</string>
+    <string name="pin_wrong">Mã PIN không đúng, vui lòng thử lại</string>
+    <string name="pin_not_match">Hai lần nhập không khớp, hãy tạo lại mã PIN</string>
+    <string name="pin_enabled">Đã bật khoá ứng dụng</string>
+    <string name="pin_changed">Đã đổi mã PIN</string>
+    <string name="pin_disabled">Đã tắt khoá ứng dụng</string>
+    <string name="pin_delete">Xoá</string>
+
+    <!-- Thông báo nhắc nhở (Q8) -->
+    <string name="reminder_channel_name">Nhắc nhập chi tiêu</string>
+    <string name="reminder_title">Hôm nay bạn đã chi tiêu gì?</string>
+    <string name="reminder_text">Dành 1 phút ghi lại các khoản chi để Pocketly theo dõi giúp bạn.</string>
 </resources>

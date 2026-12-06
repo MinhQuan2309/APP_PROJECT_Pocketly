@@ -28,7 +28,7 @@ Không tự gõ mã màu hay cỡ chữ trong layout. Dùng các tài nguyên c�
 | Thẻ | `MaterialCardView` (tự có bo góc + bóng nhẹ) hoặc `android:background="@drawable/bg_card"` |
 | Ô nhập | `TextInputLayout` + `TextInputEditText` (tự có viền bo góc) |
 | Chip lọc | `ChipGroup` + `Chip` (tự đổi màu khi chọn) |
-| Nền | `@drawable/bg_screen` nền màn hình, `bg_balance_card` thẻ số dư, `bg_search` ô tìm kiếm, `bg_icon_circle` nền tròn sau icon, `bg_section_header` dải "Hôm nay", `bg_bottom_sheet` bảng lọc |
+| Nền | `@drawable/bg_screen` nền màn hình giống Figma Homepage (2 đốm xanh: trên phải + giữa trái), `@drawable/bg_screen_top` giống Figma History (1 đốm trên phải, dưới trắng — hợp với màn danh sách dài), `bg_balance_card` thẻ số dư, `bg_search` ô tìm kiếm, `bg_icon_circle` nền tròn sau icon, `bg_section_header` dải "Hôm nay", `bg_bottom_sheet` bảng lọc |
 
 Mở app sẽ thấy Trang chủ đang là bản xem thử các thành phần trên.
 
@@ -55,6 +55,12 @@ BottomNavigationHelper.setup(this, BottomNavigationHelper.TAB_HISTORY);
 ```
 
 Các màn `StatisticsActivity`, `HistoryActivity`, `ProfileActivity` đã có khung sẵn, người phụ trách viết tiếp vào đó.
+
+## Khoá ứng dụng và nhắc nhở
+
+- Bật trong **Cá nhân → Cài đặt**. Mã PIN và giờ nhắc lưu trong `Session`.
+- Đầu `MainActivity.onCreate` có đoạn kiểm tra `PinActivity.needsUnlock(this)`. **Không xoá đoạn này** khi làm Trang chủ.
+- Khi có màn hình đầu tiên mới (ví dụ `SplashActivity`), chuyển đoạn kiểm tra đó sang màn hình đầu tiên.
 
 ## Lưu ý về màn hình (Android 15 trở lên)
 

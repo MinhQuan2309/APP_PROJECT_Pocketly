@@ -28,8 +28,9 @@
         <item name="android:fontFamily">@string/font_regular</item>
         <item name="fontFamily">@string/font_regular</item>
 
-        <!-- Thanh trạng thái và thanh điều hướng hệ thống cùng màu nền app (Android 14 trở xuống) -->
-        <item name="android:statusBarColor">@color/secondary_25</item>
+        <!-- Nền cửa sổ giống Figma; thanh trạng thái trong suốt để thấy nền phía sau (Android 14 trở xuống) -->
+        <item name="android:windowBackground">@drawable/bg_screen</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/grey_0</item>
         <!-- Biểu tượng trên thanh trạng thái màu tối (vì nền sáng) -->
         <item name="android:windowLightStatusBar">true</item>
@@ -40,6 +41,7 @@
         <item name="textInputStyle">@style/Widget.Pocketly.TextInput</item>
         <item name="materialCardViewStyle">@style/Widget.Pocketly.Card</item>
         <item name="chipStyle">@style/Widget.Pocketly.Chip</item>
+        <item name="materialSwitchStyle">@style/Widget.Pocketly.Switch</item>
     </style>
 
     <style name="Theme.Pocketly" parent="Base.Theme.Pocketly" />
