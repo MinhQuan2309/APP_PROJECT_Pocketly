@@ -43,6 +43,12 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- Quản lý danh mục (H2) -->
+        <activity android:name=".CategoryActivity" />
+        <activity
+            android:name=".CategoryEditActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

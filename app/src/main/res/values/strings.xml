@@ -55,4 +55,25 @@
     <string name="reminder_channel_name">Nhắc nhập chi tiêu</string>
     <string name="reminder_title">Hôm nay bạn đã chi tiêu gì?</string>
     <string name="reminder_text">Dành 1 phút ghi lại các khoản chi để Pocketly theo dõi giúp bạn.</string>
+
+    <!-- Quản lý danh mục (H2) -->
+    <string name="title_category">Danh mục</string>
+    <string name="category_type_expense">Chi tiêu</string>
+    <string name="category_type_income">Thu nhập</string>
+    <string name="category_add">Thêm danh mục</string>
+    <string name="category_edit">Sửa danh mục</string>
+    <string name="category_save">Lưu danh mục</string>
+    <string name="category_delete">Xoá danh mục</string>
+    <string name="category_empty">Chưa có danh mục nào</string>
+    <string name="category_name_hint">Tên danh mục</string>
+    <string name="category_section_type">Loại danh mục</string>
+    <string name="category_section_color">Màu sắc</string>
+    <string name="category_section_icon">Biểu tượng</string>
+    <string name="category_error_empty_name">Vui lòng nhập tên danh mục</string>
+    <string name="category_error_duplicate">Danh mục này đã tồn tại</string>
+    <string name="category_saved">Đã lưu danh mục</string>
+    <string name="category_deleted">Đã xoá danh mục</string>
+    <string name="category_delete_confirm">Bạn có chắc muốn xoá danh mục "%1$s"?</string>
+    <string name="category_delete_in_use">Danh mục đã có giao dịch, không thể xoá</string>
+    <string name="action_cancel">Huỷ</string>
 </resources>
