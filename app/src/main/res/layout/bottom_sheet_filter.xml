@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bảng lọc trượt từ dưới lên theo Figma "Filter" (T5 - Thiện) -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Tiêu đề + nút Đặt lại -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Text.H5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/tx_filter_title" />
+
+            <Button
+                android:id="@+id/btnReset"
+                style="@style/Widget.Pocketly.Button.Soft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_filter_reset" />
+        </LinearLayout>
+
+        <!-- Thời gian -->
+        <TextView
+            style="@style/Text.Small.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/tx_filter_time"
+            android:textColor="@color/grey_500" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTimeAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_filter_all" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTimeDay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_filter_day" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTimeWeek"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_filter_week" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTimeMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_filter_month" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTimeCustom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_filter_custom" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- Khoảng ngày đang chọn, ví dụ "01/12/2026 - 07/12/2026" -->
+        <TextView
+            android:id="@+id/tvTimeRange"
+            style="@style/Text.XSmall.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/primary_300" />
+
+        <!-- Loại giao dịch -->
+        <TextView
+            style="@style/Text.Small.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/tx_label_type"
+            android:textColor="@color/grey_500" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFilterType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTypeAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_filter_all" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTypeExpense"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_type_expense" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTypeIncome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_type_income" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- Danh mục: chọn được nhiều -->
+        <TextView
+            style="@style/Text.Small.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/tx_filter_categories"
+            android:textColor="@color/grey_500" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFilterCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Khoảng số tiền -->
+        <TextView
+            style="@style/Text.Small.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/tx_filter_amount"
+            android:textColor="@color/grey_500" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilMinAmount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:hint="@string/tx_filter_min">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtMinAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLength="19"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilMaxAmount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/tx_filter_max">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtMaxAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLength="19"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- Sắp xếp -->
+        <TextView
+            style="@style/Text.Small.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/tx_filter_sort"
+            android:textColor="@color/grey_500" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupSort"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSortNewest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_sort_newest" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSortOldest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_sort_oldest" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSortAmountDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_sort_amount_desc" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSortAmountAsc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tx_sort_amount_asc" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <Button
+            android:id="@+id/btnApply"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/tx_filter_apply" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

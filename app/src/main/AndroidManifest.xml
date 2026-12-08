@@ -55,6 +55,23 @@
         <activity
             android:name=".WalletEditActivity"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Giao dịch: thêm/sửa, chi tiết, định kỳ (T1-T6, Thiện) -->
+        <activity
+            android:name=".TransactionEditActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TransactionDetailActivity" />
+        <activity android:name=".RecurringActivity" />
+
+        <!-- Cho app Camera ghi ảnh hoá đơn vào bộ nhớ riêng của Pocketly (T2) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>

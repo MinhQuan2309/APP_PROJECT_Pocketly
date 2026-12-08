@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thư mục được phép chia sẻ cho app Camera qua FileProvider (T2: ảnh hoá đơn, Thiện) -->
+<paths>
+    <!-- Ảnh hoá đơn lưu trong bộ nhớ riêng của app: files/receipts/ -->
+    <files-path
+        name="receipts"
+        path="receipts/" />
+</paths>
