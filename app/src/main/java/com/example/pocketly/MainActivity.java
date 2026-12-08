@@ -23,6 +23,8 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_TRANSACTION_ID = "transaction_id";
     public static final String EXTRA_TYPE = "type";
     public static final String EXTRA_WALLET_ID = "wallet_id";
+    /** Thông báo nhắc nhở (Q8) gửi kèm cờ này để mở luôn màn Thêm giao dịch. */
+    public static final String EXTRA_OPEN_ADD_TRANSACTION = "open_add_transaction";
 
     private static final String STATE_HIDE_BALANCE = "state_hide_balance";
     private static final int RECENT_LIMIT = 5;
@@ -62,6 +64,8 @@ public class MainActivity extends AppCompatActivity {
         if (PinActivity.needsUnlock(this)) {
             Intent intent = new Intent(this, PinActivity.class);
             intent.putExtra(PinActivity.EXTRA_MODE, PinActivity.MODE_UNLOCK);
+            // Mở khoá xong màn PIN chuyển cờ này lại cho Trang chủ
+            intent.putExtra(EXTRA_OPEN_ADD_TRANSACTION, wantsAddTransaction());
             startActivity(intent);
             finish();
             return;
@@ -78,6 +82,18 @@ public class MainActivity extends AppCompatActivity {
         bindViews();
         setupRecyclerViews();
         setupActions();
+
+        // Mở từ thông báo nhắc nhở (Q8): vào thẳng màn Thêm giao dịch, bấm Back thì về Trang chủ.
+        // savedInstanceState == null để xoay màn hình không mở lại lần nữa.
+        if (savedInstanceState == null && wantsAddTransaction()) {
+            Intent intent = new Intent(this, TransactionEditActivity.class);
+            intent.putExtra(TransactionEditActivity.EXTRA_TRANSACTION_ID, -1);
+            startActivity(intent);
+        }
+    }
+
+    private boolean wantsAddTransaction() {
+        return getIntent().getBooleanExtra(EXTRA_OPEN_ADD_TRANSACTION, false);
     }
 
     @Override

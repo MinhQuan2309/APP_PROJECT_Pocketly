@@ -46,6 +46,9 @@
         <!-- Cài đặt và màn nhập mã PIN (Q6, Q7) -->
         <activity android:name=".SettingsActivity" />
         <activity android:name=".PinActivity" />
+        <activity
+            android:name=".ChangePasswordActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Nhận hẹn giờ nhắc nhở và sự kiện khởi động máy (Q8) -->
         <receiver

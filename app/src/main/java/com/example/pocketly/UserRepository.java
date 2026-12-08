@@ -81,6 +81,24 @@ public class UserRepository {
         return user;
     }
 
+    /**
+     * Đổi mật khẩu (Q6). Trả về false nếu mật khẩu hiện tại không đúng.
+     */
+    public boolean changePassword(int userId, String currentPassword, String newPassword) {
+        Cursor c = db.rawQuery("SELECT id FROM users WHERE id = ? AND password = ? LIMIT 1",
+                new String[]{String.valueOf(userId), hashPassword(currentPassword)});
+        boolean correct = c.moveToFirst();
+        c.close();
+        if (!correct) {
+            return false;
+        }
+
+        ContentValues values = new ContentValues();
+        values.put("password", hashPassword(newPassword));
+        db.update("users", values, "id = ?", new String[]{String.valueOf(userId)});
+        return true;
+    }
+
     public static String normalizeEmail(String email) {
         return email == null ? "" : email.trim().toLowerCase();
     }

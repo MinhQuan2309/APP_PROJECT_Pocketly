@@ -25,8 +25,8 @@
 
         <item name="android:textColorPrimary">@color/grey_900</item>
         <item name="android:textColorSecondary">@color/grey_500</item>
-        <item name="android:fontFamily">@string/font_regular</item>
-        <item name="fontFamily">@string/font_regular</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
 
         <!-- Nền cửa sổ giống Figma; thanh trạng thái trong suốt để thấy nền phía sau (Android 14 trở xuống) -->
         <item name="android:windowBackground">@drawable/bg_screen</item>

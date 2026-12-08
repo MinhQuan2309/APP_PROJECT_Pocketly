@@ -26,11 +26,10 @@ Không tự gõ mã màu hay cỡ chữ trong layout. Dùng các tài nguyên c�
 | Chữ | `style="@style/Text.H5"` tiêu đề màn hình, `Text.H6` tiêu đề mục, `Text.Body`, `Text.Small` nội dung, `Text.XSmall` ngày tháng, `Text.Income` / `Text.Expense` số tiền thu / chi |
 | Nút | `<Button>` là nút chính; `style="@style/Widget.Pocketly.Button.Outline"` nút viền; `Widget.Pocketly.Button.Soft` nút nhỏ nền nhạt; `Widget.Pocketly.Button.Text` nút chữ |
 | Thẻ | `MaterialCardView` (tự có bo góc + bóng nhẹ) hoặc `android:background="@drawable/bg_card"` |
+| Font | Cả app dùng Inter (`res/font/inter_regular`, `inter_medium`, `inter_semibold`), đã gắn sẵn trong các style `Text.*`. Dùng style là có Inter, không cần đặt `fontFamily` |
 | Ô nhập | `TextInputLayout` + `TextInputEditText` (tự có viền bo góc) |
 | Chip lọc | `ChipGroup` + `Chip` (tự đổi màu khi chọn) |
 | Nền | `@drawable/bg_screen` nền màn hình giống Figma Homepage (2 đốm xanh: trên phải + giữa trái), `@drawable/bg_screen_top` giống Figma History (1 đốm trên phải, dưới trắng — hợp với màn danh sách dài), `bg_balance_card` thẻ số dư, `bg_search` ô tìm kiếm, `bg_icon_circle` nền tròn sau icon, `bg_section_header` dải "Hôm nay", `bg_bottom_sheet` bảng lọc |
-
-Mở app sẽ thấy Trang chủ đang là bản xem thử các thành phần trên.
 
 ## Lớp dùng chung
 

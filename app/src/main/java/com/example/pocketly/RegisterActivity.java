@@ -13,7 +13,7 @@ import com.google.android.material.textfield.TextInputLayout;
 /** Màn Đăng ký (Q5): tạo tài khoản trong bảng users, xong thì đăng nhập luôn. */
 public class RegisterActivity extends AppCompatActivity {
 
-    private static final int MIN_PASSWORD_LENGTH = 6;
+    static final int MIN_PASSWORD_LENGTH = 6;
 
     private TextInputLayout layoutUsername;
     private TextInputLayout layoutEmail;
