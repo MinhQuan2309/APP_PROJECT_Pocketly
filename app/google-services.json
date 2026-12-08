@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "847944692281",
+    "project_id": "pocketly-6fd08",
+    "storage_bucket": "pocketly-6fd08.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:847944692281:android:da88aeae83cb2326d2d3e8",
+        "android_client_info": {
+          "package_name": "com.example.pocketly"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACx-qFRCmTwyn0v8tPgyP_wsqJNE1EXRg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

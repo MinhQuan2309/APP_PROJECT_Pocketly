@@ -252,4 +252,24 @@
     <string name="budget_alert_80_text">Danh mục %1$s đã dùng %2$d%% ngân sách (%3$s / %4$s) trong %5$s.</string>
     <string name="budget_alert_100_title">Vượt hạn mức ngân sách</string>
     <string name="budget_alert_100_text">Danh mục %1$s đã chi %2$s / %3$s trong %4$s.</string>
+
+    <!-- Sao lưu & khôi phục Firebase (H6) -->
+    <string name="title_backup">Sao lưu &amp; Khôi phục</string>
+    <string name="backup_account_label">Tài khoản sao lưu</string>
+    <string name="backup_cloud_loading">Đang kiểm tra bản sao lưu trên Firebase...</string>
+    <string name="backup_cloud_empty">Chưa có bản sao lưu nào trên Firebase</string>
+    <string name="backup_cloud_time_format">Sao lưu gần nhất: %1$s</string>
+    <string name="backup_cloud_error">Không thể kết nối Firebase</string>
+    <string name="backup_section_local">Dữ liệu trên máy hiện tại</string>
+    <string name="backup_stats_format">%1$d ví · %2$d danh mục · %3$d giao dịch · %4$d ngân sách</string>
+    <string name="backup_action_backup">Sao lưu lên Firebase</string>
+    <string name="backup_action_restore">Khôi phục từ Firebase</string>
+    <string name="backup_restore_confirm_title">Khôi phục dữ liệu?</string>
+    <string name="backup_restore_confirm_message">Dữ liệu hiện tại trên máy của tài khoản này sẽ được thay bằng bản sao lưu gần nhất trên Firebase.</string>
+    <string name="backup_restore_action">Khôi phục</string>
+    <string name="backup_success">Sao lưu dữ liệu thành công</string>
+    <string name="backup_restore_success">Khôi phục dữ liệu thành công</string>
+    <string name="backup_error_no_account">Vui lòng đăng nhập tài khoản trước khi sao lưu</string>
+    <string name="backup_error_not_found">Chưa có bản sao lưu nào cho tài khoản này</string>
+    <string name="backup_error_failed">Thao tác thất bại: %1$s</string>
 </resources>

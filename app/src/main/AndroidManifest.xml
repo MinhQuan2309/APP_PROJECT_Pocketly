@@ -5,6 +5,8 @@
     <!-- Nhắc nhập chi tiêu (Q8): gửi thông báo, hẹn giờ lại sau khi khởi động máy -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Sao lưu dữ liệu lên Firebase (H6) -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -93,6 +95,9 @@
         <activity
             android:name=".BudgetEditActivity"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Sao lưu và khôi phục Firebase (H6) -->
+        <activity android:name=".BackupActivity" />
     </application>
 
 </manifest>
