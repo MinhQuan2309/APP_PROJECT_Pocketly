@@ -83,6 +83,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Tạo các giao dịch định kỳ đã đến hạn trước khi tính số liệu (T6, Thiện)
+        new RecurringRepository(this).generateDue(CategoryRepository.resolveUserId(this));
         loadHomeData();
     }
 
