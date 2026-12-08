@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ô logo Pocketly ở màn chờ, Đăng nhập, Đăng ký -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="24dp" />
+    <gradient
+        android:angle="315"
+        android:startColor="@color/primary_400"
+        android:endColor="@color/primary_200" />
+</shape>

@@ -56,11 +56,17 @@ BottomNavigationHelper.setup(this, BottomNavigationHelper.TAB_HISTORY);
 
 Các màn `StatisticsActivity`, `HistoryActivity`, `ProfileActivity` đã có khung sẵn, người phụ trách viết tiếp vào đó.
 
+## Đăng nhập
+
+- Mở app: `SplashActivity` → chưa đăng nhập thì `LoginActivity`, đã đăng nhập thì `MainActivity`.
+- Lấy id người dùng trong mọi câu truy vấn bằng `Session.getUserId(this)`. Mỗi bảng đều có cột `user_id`, nhớ lọc theo cột này để tài khoản này không thấy dữ liệu của tài khoản khác.
+- Đăng ký xong, `UserRepository` tự gọi `DatabaseHelper.seedDefaultData` để tạo ví Tiền mặt và danh mục mẫu.
+- Mật khẩu lưu dạng băm SHA-256 (`UserRepository.hashPassword`), không lưu nguyên văn.
+
 ## Khoá ứng dụng và nhắc nhở
 
 - Bật trong **Cá nhân → Cài đặt**. Mã PIN và giờ nhắc lưu trong `Session`.
-- Đầu `MainActivity.onCreate` có đoạn kiểm tra `PinActivity.needsUnlock(this)`. **Không xoá đoạn này** khi làm Trang chủ.
-- Khi có màn hình đầu tiên mới (ví dụ `SplashActivity`), chuyển đoạn kiểm tra đó sang màn hình đầu tiên.
+- Đầu `MainActivity.onCreate` có hai đoạn kiểm tra: chưa đăng nhập thì về Đăng nhập, bật PIN thì hỏi PIN. **Không xoá hai đoạn này** khi sửa Trang chủ.
 
 ## Lưu ý về màn hình (Android 15 trở lên)
 

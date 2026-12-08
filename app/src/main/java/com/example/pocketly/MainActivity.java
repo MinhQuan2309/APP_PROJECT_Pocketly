@@ -49,6 +49,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // Chưa đăng nhập (Q5) thì về màn Đăng nhập. Giữ đoạn này ở đầu onCreate,
+        // vì thông báo nhắc nhở và nút Back có thể mở thẳng Trang chủ.
+        if (!Session.isLoggedIn(this)) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+
         // Khoá ứng dụng (Q7): nếu đã bật mã PIN mà chưa mở khoá thì sang màn nhập PIN trước.
         // Nhập đúng, màn PIN sẽ mở lại Trang chủ. Giữ đoạn này ở đầu onCreate.
         if (PinActivity.needsUnlock(this)) {

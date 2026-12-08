@@ -193,4 +193,33 @@
     <string name="recurring_delete">Xoá lịch định kỳ</string>
     <string name="recurring_delete_confirm">Xoá lịch này? Các giao dịch đã tạo trước đó vẫn được giữ.</string>
     <string name="recurring_deleted">Đã xoá lịch định kỳ</string>
+
+    <!-- Màn chờ, Đăng nhập, Đăng ký (Q5) -->
+    <string name="splash_slogan">Quản lý thu chi gọn trong túi</string>
+    <string name="login_title">Đăng nhập</string>
+    <string name="login_subtitle">Chào mừng bạn quay lại Pocketly</string>
+    <string name="login_action">Đăng nhập</string>
+    <string name="login_no_account">Chưa có tài khoản?</string>
+    <string name="register_title">Tạo tài khoản</string>
+    <string name="register_subtitle">Bắt đầu theo dõi thu chi của bạn</string>
+    <string name="register_action">Đăng ký</string>
+    <string name="register_has_account">Đã có tài khoản?</string>
+    <string name="auth_username">Tên hiển thị</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Mật khẩu</string>
+    <string name="auth_password_confirm">Nhập lại mật khẩu</string>
+    <string name="auth_password_helper">Ít nhất 6 ký tự</string>
+    <string name="auth_error_username_empty">Vui lòng nhập tên hiển thị</string>
+    <string name="auth_error_email_empty">Vui lòng nhập email</string>
+    <string name="auth_error_email_invalid">Email không hợp lệ</string>
+    <string name="auth_error_email_taken">Email này đã được đăng ký</string>
+    <string name="auth_error_password_empty">Vui lòng nhập mật khẩu</string>
+    <string name="auth_error_password_short">Mật khẩu cần ít nhất %1$d ký tự</string>
+    <string name="auth_error_password_mismatch">Mật khẩu nhập lại không khớp</string>
+    <string name="auth_error_wrong_login">Email hoặc mật khẩu không đúng</string>
+
+    <!-- Cá nhân (Q6) -->
+    <string name="logout_action">Đăng xuất</string>
+    <string name="logout_confirm_title">Đăng xuất?</string>
+    <string name="logout_confirm_message">Bạn sẽ cần đăng nhập lại để xem dữ liệu của mình.</string>
 </resources>
