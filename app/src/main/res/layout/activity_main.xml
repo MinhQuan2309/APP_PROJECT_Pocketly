@@ -323,14 +323,6 @@
                             android:layout_marginTop="6dp"
                             android:gravity="center"
                             android:text="@string/home_recent_empty_desc" />
-
-                        <Button
-                            android:id="@+id/btnSeedDemo"
-                            style="@style/Widget.Pocketly.Button.Soft"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
-                            android:text="@string/home_seed_demo" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>

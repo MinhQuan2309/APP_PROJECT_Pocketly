@@ -159,15 +159,6 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        Button btnSeedDemo = findViewById(R.id.btnSeedDemo);
-        btnSeedDemo.setOnClickListener(v -> {
-            int userId = CategoryRepository.resolveUserId(this);
-            if (repository.seedDemoDataIfEmpty(userId)) {
-                Toast.makeText(this, R.string.home_seed_demo_done, Toast.LENGTH_SHORT).show();
-                loadHomeData();
-            }
-        });
-
         FloatingActionButton fabAdd = findViewById(R.id.fabAddTransaction);
         fabAdd.setOnClickListener(v -> {
             Bundle extras = new Bundle();
