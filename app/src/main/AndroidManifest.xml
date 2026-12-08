@@ -87,6 +87,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- Quản lý ngân sách (H4) -->
+        <activity android:name=".BudgetActivity" />
+        <activity
+            android:name=".BudgetEditActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

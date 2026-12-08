@@ -220,4 +220,36 @@
     <string name="change_password_done">Đã đổi mật khẩu</string>
     <string name="change_password_error_wrong">Mật khẩu hiện tại không đúng</string>
     <string name="change_password_error_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
+
+    <!-- Quản lý ngân sách & cảnh báo (H4, H5) -->
+    <string name="title_budget">Ngân sách</string>
+    <string name="budget_prev_month">Tháng trước</string>
+    <string name="budget_next_month">Tháng sau</string>
+    <string name="budget_total_label">Tổng ngân sách tháng</string>
+    <string name="budget_total_empty">Chưa đặt ngân sách cho tháng này</string>
+    <string name="budget_total_remaining_format">Đã dùng %1$d%% · Còn lại %2$s</string>
+    <string name="budget_total_over_format">Đã dùng %1$d%% · Vượt %2$s</string>
+    <string name="budget_remaining_format">Còn lại: %1$s</string>
+    <string name="budget_over_format">Vượt hạn mức: %1$s</string>
+    <string name="budget_empty">Chưa có ngân sách nào trong tháng này</string>
+    <string name="budget_add">Đặt ngân sách</string>
+    <string name="budget_edit">Sửa ngân sách</string>
+    <string name="budget_save">Lưu ngân sách</string>
+    <string name="budget_delete">Xoá ngân sách</string>
+    <string name="budget_section_month">Tháng áp dụng</string>
+    <string name="budget_section_category">Danh mục chi tiêu</string>
+    <string name="budget_limit_hint">Hạn mức chi tiêu</string>
+    <string name="budget_error_no_category">Vui lòng chọn danh mục chi tiêu</string>
+    <string name="budget_error_duplicate">Danh mục này đã có ngân sách trong tháng</string>
+    <string name="budget_error_empty_limit">Vui lòng nhập hạn mức</string>
+    <string name="budget_error_invalid_limit">Hạn mức phải là số lớn hơn 0</string>
+    <string name="budget_saved">Đã lưu ngân sách</string>
+    <string name="budget_deleted">Đã xoá ngân sách</string>
+    <string name="budget_delete_confirm">Bạn có chắc muốn xoá ngân sách cho "%1$s"?</string>
+    <string name="budget_delete_confirm_simple">Bạn có chắc muốn xoá ngân sách này?</string>
+    <string name="budget_alert_channel_name">Cảnh báo ngân sách</string>
+    <string name="budget_alert_80_title">Sắp chạm hạn mức ngân sách</string>
+    <string name="budget_alert_80_text">Danh mục %1$s đã dùng %2$d%% ngân sách (%3$s / %4$s) trong %5$s.</string>
+    <string name="budget_alert_100_title">Vượt hạn mức ngân sách</string>
+    <string name="budget_alert_100_text">Danh mục %1$s đã chi %2$s / %3$s trong %4$s.</string>
 </resources>
