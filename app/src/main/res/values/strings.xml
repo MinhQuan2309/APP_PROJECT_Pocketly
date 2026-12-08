@@ -76,4 +76,22 @@
     <string name="category_delete_confirm">Bạn có chắc muốn xoá danh mục "%1$s"?</string>
     <string name="category_delete_in_use">Danh mục đã có giao dịch, không thể xoá</string>
     <string name="action_cancel">Huỷ</string>
+
+    <!-- Trang chủ (P1) -->
+    <string name="home_greeting">Xin chào,</string>
+    <string name="home_total_balance">Tổng số dư</string>
+    <string name="home_balance_hidden">••••••••</string>
+    <string name="home_toggle_balance">Ẩn hoặc hiện số dư</string>
+    <string name="home_month_income">Thu nhập</string>
+    <string name="home_month_expense">Chi tiêu</string>
+    <string name="home_section_wallets">Ví của tôi</string>
+    <string name="home_manage_wallets">Quản lý</string>
+    <string name="home_wallets_empty">Chưa có ví nào</string>
+    <string name="home_section_recent">Giao dịch gần đây</string>
+    <string name="home_see_all">Xem tất cả</string>
+    <string name="home_recent_empty_title">Chưa có giao dịch nào</string>
+    <string name="home_recent_empty_desc">Bấm nút + để thêm khoản thu chi đầu tiên hoặc tạo dữ liệu mẫu để xem thử.</string>
+    <string name="home_seed_demo">Tạo dữ liệu mẫu</string>
+    <string name="home_seed_demo_done">Đã tạo dữ liệu mẫu cho tài khoản hiện tại</string>
+    <string name="home_add_transaction">Thêm giao dịch</string>
 </resources>
