@@ -94,4 +94,30 @@
     <string name="home_seed_demo">Tạo dữ liệu mẫu</string>
     <string name="home_seed_demo_done">Đã tạo dữ liệu mẫu cho tài khoản hiện tại</string>
     <string name="home_add_transaction">Thêm giao dịch</string>
+
+    <!-- Quản lý ví (H3) -->
+    <string name="title_wallet">Ví của tôi</string>
+    <string name="wallet_total_balance">Tổng số dư</string>
+    <string name="wallet_count_format">%1$d ví đang sử dụng</string>
+    <string name="wallet_type_cash">Tiền mặt</string>
+    <string name="wallet_type_bank">Ngân hàng</string>
+    <string name="wallet_type_ewallet">Ví điện tử</string>
+    <string name="wallet_add">Thêm ví mới</string>
+    <string name="wallet_edit">Sửa ví</string>
+    <string name="wallet_save">Lưu ví</string>
+    <string name="wallet_delete">Xoá ví</string>
+    <string name="wallet_empty">Chưa có ví nào</string>
+    <string name="wallet_section_type">Loại ví</string>
+    <string name="wallet_name_hint">Tên ví (VD: Tiền mặt, Vietcombank, MoMo)</string>
+    <string name="wallet_initial_balance_hint">Số dư ban đầu</string>
+    <string name="wallet_current_balance_format">Số dư hiện tại: %1$s</string>
+    <string name="wallet_error_empty_name">Vui lòng nhập tên ví</string>
+    <string name="wallet_error_duplicate">Tên ví này đã tồn tại</string>
+    <string name="wallet_error_negative_balance">Số dư ban đầu không được là số âm</string>
+    <string name="wallet_error_invalid_balance">Số tiền không hợp lệ</string>
+    <string name="wallet_saved">Đã lưu ví</string>
+    <string name="wallet_deleted">Đã xoá ví</string>
+    <string name="wallet_delete_confirm">Bạn có chắc muốn xoá ví "%1$s"?</string>
+    <string name="wallet_delete_in_use">Ví đã có giao dịch, không thể xoá</string>
+    <string name="wallet_delete_last">Cần giữ lại ít nhất một ví</string>
 </resources>

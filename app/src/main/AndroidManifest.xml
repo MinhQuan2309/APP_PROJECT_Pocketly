@@ -49,6 +49,12 @@
         <activity
             android:name=".CategoryEditActivity"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Quản lý ví (H3) -->
+        <activity android:name=".WalletActivity" />
+        <activity
+            android:name=".WalletEditActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
