@@ -155,7 +155,11 @@ public class PinActivity extends AppCompatActivity {
         if (MODE_UNLOCK.equals(mode)) {
             if (pin.equals(savedPin)) {
                 unlocked = true;
-                startActivity(new Intent(this, MainActivity.class));
+                Intent home = new Intent(this, MainActivity.class);
+                // Mở từ thông báo nhắc nhở (Q8) thì Trang chủ mở tiếp màn Thêm giao dịch
+                home.putExtra(MainActivity.EXTRA_OPEN_ADD_TRANSACTION, getIntent()
+                        .getBooleanExtra(MainActivity.EXTRA_OPEN_ADD_TRANSACTION, false));
+                startActivity(home);
                 finish();
             } else {
                 showError(R.string.pin_wrong);

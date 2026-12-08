@@ -1,14 +1,6 @@
 <resources>
     <string name="app_name">Pocketly</string>
 
-    <!--
-        Font dùng chung. Figma dùng Inter; tạm dùng font hệ thống (Roboto) có dáng gần giống.
-        Khi thêm font Inter vào res/font, chỉ cần đổi 3 dòng này là cả app đổi theo.
-    -->
-    <string name="font_regular" translatable="false">sans-serif</string>
-    <string name="font_medium" translatable="false">sans-serif-medium</string>
-    <string name="font_semibold" translatable="false">sans-serif-medium</string>
-
     <!-- Thanh điều hướng dưới -->
     <string name="nav_home">Trang chủ</string>
     <string name="nav_statistics">Thống kê</string>
@@ -222,4 +214,12 @@
     <string name="logout_action">Đăng xuất</string>
     <string name="logout_confirm_title">Đăng xuất?</string>
     <string name="logout_confirm_message">Bạn sẽ cần đăng nhập lại để xem dữ liệu của mình.</string>
+    <string name="change_password_title">Đổi mật khẩu</string>
+    <string name="change_password_subtitle">Nhập mật khẩu hiện tại để đặt mật khẩu mới</string>
+    <string name="change_password_current">Mật khẩu hiện tại</string>
+    <string name="change_password_new">Mật khẩu mới</string>
+    <string name="change_password_action">Lưu mật khẩu mới</string>
+    <string name="change_password_done">Đã đổi mật khẩu</string>
+    <string name="change_password_error_wrong">Mật khẩu hiện tại không đúng</string>
+    <string name="change_password_error_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
 </resources>

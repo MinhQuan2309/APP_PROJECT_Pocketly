@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-/** Cá nhân và cài đặt (Q6, Quân phụ trách): thông tin tài khoản, mở Cài đặt, đăng xuất. */
+/** Cá nhân và cài đặt (Q6, Quân phụ trách): thông tin tài khoản, mở Cài đặt, đổi mật khẩu, đăng xuất. */
 public class ProfileActivity extends AppCompatActivity {
 
     @Override
@@ -33,6 +33,10 @@ public class ProfileActivity extends AppCompatActivity {
         Button btnSettings = findViewById(R.id.btnSettings);
         btnSettings.setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
+
+        Button btnChangePassword = findViewById(R.id.btnChangePassword);
+        btnChangePassword.setOnClickListener(v ->
+                startActivity(new Intent(this, ChangePasswordActivity.class)));
 
         Button btnLogout = findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> confirmLogout());
