@@ -3,10 +3,13 @@ package com.example.pocketly;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-/** Cá nhân và cài đặt (Q6, Quân phụ trách). Phần thông tin tài khoản làm sau khi có đăng nhập (Q5). */
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+/** Cá nhân và cài đặt (Q6, Quân phụ trách): thông tin tài khoản, mở Cài đặt, đăng xuất. */
 public class ProfileActivity extends AppCompatActivity {
 
     @Override
@@ -16,8 +19,39 @@ public class ProfileActivity extends AppCompatActivity {
 
         BottomNavigationHelper.setup(this, BottomNavigationHelper.TAB_PROFILE);
 
+        String username = Session.getUsername(this);
+        TextView tvAvatar = findViewById(R.id.tvAvatar);
+        TextView tvName = findViewById(R.id.tvProfileName);
+        TextView tvEmail = findViewById(R.id.tvProfileEmail);
+        tvName.setText(username);
+        tvEmail.setText(Session.getEmail(this));
+        if (!username.isEmpty()) {
+            // Chữ cái đầu của tên làm ảnh đại diện
+            tvAvatar.setText(username.substring(0, 1).toUpperCase());
+        }
+
         Button btnSettings = findViewById(R.id.btnSettings);
         btnSettings.setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
+
+        Button btnLogout = findViewById(R.id.btnLogout);
+        btnLogout.setOnClickListener(v -> confirmLogout());
+    }
+
+    private void confirmLogout() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.logout_confirm_title)
+                .setMessage(R.string.logout_confirm_message)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.logout_action, (dialog, which) -> logout())
+                .show();
+    }
+
+    /** Xoá Session rồi về màn Đăng nhập, đóng hết các màn đang mở. */
+    private void logout() {
+        Session.logout(this);
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 }

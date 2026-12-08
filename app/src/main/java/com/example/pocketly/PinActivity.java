@@ -46,6 +46,11 @@ public class PinActivity extends AppCompatActivity {
         return Session.isPinEnabled(context) && !unlocked;
     }
 
+    /** Đăng nhập bằng mật khẩu xong thì coi như đã mở khoá, không hỏi PIN nữa. */
+    public static void markUnlocked() {
+        unlocked = true;
+    }
+
     private String mode;
     private final StringBuilder input = new StringBuilder();
     private String firstPin = null;        // lần nhập thứ nhất khi tạo PIN
