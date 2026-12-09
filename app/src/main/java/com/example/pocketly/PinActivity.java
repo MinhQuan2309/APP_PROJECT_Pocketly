@@ -46,6 +46,11 @@ public class PinActivity extends AppCompatActivity {
         return Session.isPinEnabled(context) && !unlocked;
     }
 
+    /** Đăng nhập bằng mật khẩu xong thì coi như đã mở khoá, không hỏi PIN nữa. */
+    public static void markUnlocked() {
+        unlocked = true;
+    }
+
     private String mode;
     private final StringBuilder input = new StringBuilder();
     private String firstPin = null;        // lần nhập thứ nhất khi tạo PIN
@@ -150,7 +155,11 @@ public class PinActivity extends AppCompatActivity {
         if (MODE_UNLOCK.equals(mode)) {
             if (pin.equals(savedPin)) {
                 unlocked = true;
-                startActivity(new Intent(this, MainActivity.class));
+                Intent home = new Intent(this, MainActivity.class);
+                // Mở từ thông báo nhắc nhở (Q8) thì Trang chủ mở tiếp màn Thêm giao dịch
+                home.putExtra(MainActivity.EXTRA_OPEN_ADD_TRANSACTION, getIntent()
+                        .getBooleanExtra(MainActivity.EXTRA_OPEN_ADD_TRANSACTION, false));
+                startActivity(home);
                 finish();
             } else {
                 showError(R.string.pin_wrong);

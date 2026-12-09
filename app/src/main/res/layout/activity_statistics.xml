@@ -469,46 +469,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
-
-            <!-- Nút tạo dữ liệu mẫu 6 tháng khi DB hoàn toàn trống -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardSeedDemo"
-                style="@style/Widget.Pocketly.Card.Outlined"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <TextView
-                        style="@style/Text.Body.Medium"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/stat_seed_empty_title" />
-
-                    <TextView
-                        style="@style/Text.XSmall"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:gravity="center"
-                        android:text="@string/stat_seed_empty_desc" />
-
-                    <Button
-                        android:id="@+id/btnSeedDemo"
-                        style="@style/Widget.Pocketly.Button.Soft"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/stat_seed_demo" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

@@ -8,7 +8,7 @@
     <!-- ================= KIỂU CHỮ ================= -->
 
     <style name="Text">
-        <item name="android:fontFamily">@string/font_regular</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:textColor">@color/grey_900</item>
         <item name="android:textSize">14sp</item>
         <item name="android:letterSpacing">-0.01</item>
@@ -16,48 +16,48 @@
 
     <!-- Tiêu đề -->
     <style name="Text.H3">          <!-- Số dư lớn trên thẻ -->
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textSize">32sp</item>
     </style>
     <style name="Text.H4">
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textSize">24sp</item>
     </style>
     <style name="Text.H5">          <!-- Tiêu đề màn hình -->
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textSize">20sp</item>
     </style>
     <style name="Text.H6">          <!-- Tiêu đề mục: "Giao dịch gần đây" -->
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textSize">18sp</item>
     </style>
 
     <!-- Nội dung -->
     <style name="Text.BodyLarge">
-        <item name="android:fontFamily">@string/font_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
         <item name="android:textSize">18sp</item>
     </style>
     <style name="Text.Body">
         <item name="android:textSize">16sp</item>
     </style>
     <style name="Text.Body.Medium">
-        <item name="android:fontFamily">@string/font_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
     </style>
     <style name="Text.Small">       <!-- Mặc định cho phần lớn chữ -->
         <item name="android:textSize">14sp</item>
     </style>
     <style name="Text.Small.Medium">  <!-- Tên giao dịch, tên ví -->
-        <item name="android:fontFamily">@string/font_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
     </style>
     <style name="Text.Small.Semibold">  <!-- Số tiền trong danh sách -->
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
     </style>
     <style name="Text.XSmall">      <!-- Ngày tháng, ghi chú nhỏ -->
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/grey_500</item>
     </style>
     <style name="Text.XSmall.Medium">
-        <item name="android:fontFamily">@string/font_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
     </style>
 
     <!-- Chữ phụ màu xám và chữ số tiền thu/chi -->
@@ -84,7 +84,7 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>
         <item name="cornerRadius">100dp</item>
@@ -98,7 +98,7 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>
         <item name="cornerRadius">100dp</item>
@@ -115,7 +115,7 @@
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>
         <item name="cornerRadius">100dp</item>
@@ -126,7 +126,7 @@
     <!-- Nút chỉ có chữ -->
     <style name="Widget.Pocketly.Button.Text" parent="Widget.Material3.Button.TextButton">
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="android:textColor">@color/primary_300</item>
         <item name="android:letterSpacing">0</item>
     </style>
@@ -179,7 +179,7 @@
         <item name="chipMinHeight">40dp</item>
         <item name="android:textColor">@color/selector_chip_text</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:fontFamily">@string/font_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
         <item name="checkedIconVisible">false</item>
         <item name="chipStartPadding">8dp</item>
         <item name="chipEndPadding">8dp</item>
@@ -206,7 +206,7 @@
         <item name="android:background">@drawable/bg_pin_key</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
-        <item name="android:fontFamily">@string/font_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
         <item name="android:textSize">26sp</item>
         <item name="android:textColor">@color/grey_900</item>
     </style>
@@ -228,11 +228,11 @@
     </style>
 
     <style name="Text.NavLabel" parent="TextAppearance.Material3.LabelMedium">
-        <item name="android:fontFamily">@string/font_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
         <item name="android:textSize">12sp</item>
     </style>
     <style name="Text.NavLabel.Active">
-        <item name="android:fontFamily">@string/font_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
     </style>
 
 </resources>

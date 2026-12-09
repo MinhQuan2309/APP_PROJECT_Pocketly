@@ -3,10 +3,8 @@ package com.example.pocketly;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -60,7 +58,6 @@ public class StatisticsActivity extends AppCompatActivity {
     private View layoutPieSection;
     private View layoutBarSection;
     private View layoutLineSection;
-    private View cardSeedDemo;
 
     private PieChart pieChart;
     private TextView tvPieEmpty;
@@ -129,7 +126,6 @@ public class StatisticsActivity extends AppCompatActivity {
         layoutPieSection = findViewById(R.id.layoutPieSection);
         layoutBarSection = findViewById(R.id.layoutBarSection);
         layoutLineSection = findViewById(R.id.layoutLineSection);
-        cardSeedDemo = findViewById(R.id.cardSeedDemo);
 
         pieChart = findViewById(R.id.pieChart);
         tvPieEmpty = findViewById(R.id.tvPieEmpty);
@@ -262,15 +258,6 @@ public class StatisticsActivity extends AppCompatActivity {
                     : StatisticsRepository.TYPE_EXPENSE;
             loadPieChart(CategoryRepository.resolveUserId(this));
         });
-
-        Button btnSeedDemo = findViewById(R.id.btnSeedDemo);
-        btnSeedDemo.setOnClickListener(v -> {
-            int userId = CategoryRepository.resolveUserId(this);
-            if (repository.seedMultiMonthDemoIfEmpty(userId)) {
-                Toast.makeText(this, R.string.stat_seed_demo_done, Toast.LENGTH_SHORT).show();
-                refreshAll();
-            }
-        });
     }
 
     private void shiftMonth(int delta) {
@@ -315,9 +302,6 @@ public class StatisticsActivity extends AppCompatActivity {
         } else {
             loadLineChart(userId);
         }
-
-        // 3. Hiện thẻ tạo dữ liệu mẫu chỉ khi user chưa có giao dịch nào
-        cardSeedDemo.setVisibility(repository.hasAnyTransaction(userId) ? View.GONE : View.VISIBLE);
     }
 
     /** P2: Biểu đồ tròn cơ cấu theo danh mục + màu lát cắt đúng màu danh mục. */

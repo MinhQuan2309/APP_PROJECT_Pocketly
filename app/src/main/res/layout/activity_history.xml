@@ -1,39 +1,162 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Khung màn Lịch sử giao dịch (T4-T5, Thiện phụ trách). Giữ lại include thanh điều hướng ở cuối. -->
+<!-- Màn Lịch sử giao dịch theo Figma "History": tìm kiếm, lọc nhanh theo ví, nhóm theo ngày (T4, T5 - Thiện).
+     Giữ lại include thanh điều hướng ở cuối. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen_top"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <TextView
-        style="@style/Text.H5"
+    <!-- Tiêu đề + nút mở Giao dịch định kỳ (T6) -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp"
-        android:text="@string/title_history" />
-
-    <!-- Nội dung màn hình đặt trong khung này -->
-    <LinearLayout
-        android:id="@+id/content"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="56dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
 
         <TextView
-            android:id="@+id/tvPlaceholder"
+            style="@style/Text.H5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/title_history" />
+
+        <ImageButton
+            android:id="@+id/btnRecurring"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical|end"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/recurring_title"
+            android:src="@drawable/ic_repeat"
+            app:tint="@color/primary_300" />
+    </FrameLayout>
+
+    <!-- Ô tìm kiếm + nút bộ lọc -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <EditText
+            android:id="@+id/edtSearch"
+            style="@style/Text.Small"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:autofillHints=""
+            android:background="@drawable/bg_search"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/grey_500"
+            android:hint="@string/tx_search_hint"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textColorHint="@color/grey_500" />
+
+        <!-- Nút bộ lọc, có số nhỏ ở góc khi đang bật điều kiện lọc -->
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp">
+
+            <ImageButton
+                android:id="@+id/btnFilter"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_search"
+                android:contentDescription="@string/tx_filter_title"
+                android:src="@drawable/ic_filter"
+                app:tint="@color/primary_300" />
+
+            <TextView
+                android:id="@+id/tvFilterBadge"
+                style="@style/Text.XSmall.Medium"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_icon_circle"
+                android:backgroundTint="@color/error_300"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Lọc nhanh theo ví: trượt ngang -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupWallet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true" />
+    </HorizontalScrollView>
+
+    <!-- Tóm tắt kết quả: số giao dịch, tổng thu, tổng chi -->
+    <TextView
+        android:id="@+id/tvSummary"
+        style="@style/Text.XSmall"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp" />
+
+    <!-- Danh sách + chữ khi trống + nút thêm -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTransactions"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="88dp" />
+
+        <TextView
+            android:id="@+id/tvEmpty"
             style="@style/Text.Small"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/tx_empty"
             android:textColor="@color/grey_500"
-            android:text="@string/screen_coming_soon" />
-    </LinearLayout>
+            android:visibility="gone" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="20dp"
+            android:contentDescription="@string/tx_add_title"
+            android:src="@drawable/ic_add"
+            app:backgroundTint="@color/primary_300"
+            app:tint="@color/white" />
+    </FrameLayout>
 
     <include layout="@layout/view_bottom_nav" />
 </LinearLayout>

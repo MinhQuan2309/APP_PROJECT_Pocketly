@@ -109,9 +109,10 @@ public class ReminderReceiver extends BroadcastReceiver {
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         manager.createNotificationChannel(channel);
 
-        // Bấm vào thông báo thì mở app.
-        // TODO (Thiện, sau khi xong T1): đổi MainActivity thành màn Thêm giao dịch.
+        // Bấm vào thông báo thì mở màn Thêm giao dịch.
+        // Đi qua Trang chủ để vẫn kiểm tra đăng nhập và mã PIN, bấm Back thì về Trang chủ.
         Intent openApp = new Intent(context, MainActivity.class);
+        openApp.putExtra(MainActivity.EXTRA_OPEN_ADD_TRANSACTION, true);
         openApp.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent contentIntent = PendingIntent.getActivity(context, REQUEST_OPEN_APP, openApp,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
