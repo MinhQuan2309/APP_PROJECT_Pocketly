@@ -2,6 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Nhắc nhập chi tiêu (Q8): gửi thông báo, hẹn giờ lại sau khi khởi động máy -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Sao lưu dữ liệu lên Firebase (H6) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,16 +17,87 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Pocketly">
+        <!-- Màn chờ là màn đầu tiên khi mở app (Q5) -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:name=".SplashActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Đăng nhập, Đăng ký (Q5) -->
+        <activity
+            android:name=".LoginActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RegisterActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Các màn hình tab của thanh điều hướng dưới -->
+        <activity android:name=".StatisticsActivity" />
+        <activity android:name=".HistoryActivity" />
+        <activity android:name=".ProfileActivity" />
+
+        <!-- Cài đặt và màn nhập mã PIN (Q6, Q7) -->
+        <activity android:name=".SettingsActivity" />
+        <activity android:name=".PinActivity" />
+        <activity
+            android:name=".ChangePasswordActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Nhận hẹn giờ nhắc nhở và sự kiện khởi động máy (Q8) -->
+        <receiver
+            android:name=".ReminderReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Quản lý danh mục (H2) -->
+        <activity android:name=".CategoryActivity" />
+        <activity
+            android:name=".CategoryEditActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Quản lý ví (H3) -->
+        <activity android:name=".WalletActivity" />
+        <activity
+            android:name=".WalletEditActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Giao dịch: thêm/sửa, chi tiết, định kỳ (T1-T6, Thiện) -->
+        <activity
+            android:name=".TransactionEditActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TransactionDetailActivity" />
+        <activity android:name=".RecurringActivity" />
+
+        <!-- Cho app Camera ghi ảnh hoá đơn vào bộ nhớ riêng của Pocketly (T2) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Quản lý ngân sách (H4) -->
+        <activity android:name=".BudgetActivity" />
+        <activity
+            android:name=".BudgetEditActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Sao lưu và khôi phục Firebase (H6) -->
+        <activity android:name=".BackupActivity" />
     </application>
 
 </manifest>

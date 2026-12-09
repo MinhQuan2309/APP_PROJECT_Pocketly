@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dải tiêu đề nhóm ngày "Hôm nay", "Hôm qua" (Figma: màn Lịch sử) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/primary_25" />
+</shape>

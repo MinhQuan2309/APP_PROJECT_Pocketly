@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Nền màn hình giống hệt Figma (màn Homepage, Dashboard): hai đốm xanh ngọc #1BDEC2,
+    độ mờ 40%, làm nhoè (blur 107) trên nền trắng — một đốm góc trên bên phải, một đốm giữa bên trái.
+    Ảnh được dựng sẵn đúng thông số Figma vì Android không làm nhoè hình bằng XML được.
+-->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:filter="true"
+    android:gravity="fill"
+    android:src="@drawable/bg_screen_figma" />

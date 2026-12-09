@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nút chính: xanh khi bấm được, xám khi bị tắt (setEnabled(false)) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/grey_100" android:state_enabled="false" />
+    <item android:color="@color/primary_300" />
+</selector>
