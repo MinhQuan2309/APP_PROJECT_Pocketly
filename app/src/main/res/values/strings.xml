@@ -272,4 +272,56 @@
     <string name="backup_error_no_account">Vui lòng đăng nhập tài khoản trước khi sao lưu</string>
     <string name="backup_error_not_found">Chưa có bản sao lưu nào cho tài khoản này</string>
     <string name="backup_error_failed">Thao tác thất bại: %1$s</string>
+
+    <!-- Mục tiêu tiết kiệm (P5) -->
+    <string name="title_saving_goals">Mục tiêu tiết kiệm</string>
+    <string name="saving_total_label">Tổng đã tiết kiệm</string>
+    <string name="saving_total_sub_format">Mục tiêu: %1$s · %2$d%%</string>
+    <string name="saving_empty">Chưa có mục tiêu tiết kiệm nào.\nBấm nút bên dưới để tạo mục tiêu đầu tiên.</string>
+    <string name="saving_add">Thêm mục tiêu tiết kiệm</string>
+    <string name="saving_edit">Sửa mục tiêu</string>
+    <string name="saving_save">Lưu mục tiêu</string>
+    <string name="saving_delete">Xoá mục tiêu</string>
+    <string name="saving_delete_confirm">Bạn có chắc muốn xoá mục tiêu "%1$s"?</string>
+    <string name="saving_name_hint">Tên mục tiêu (VD: Mua laptop, Du lịch)</string>
+    <string name="saving_target_hint">Số tiền cần đạt (₫)</string>
+    <string name="saving_initial_hint">Số tiền đã có (₫, tuỳ chọn)</string>
+    <string name="saving_deadline_hint">Hạn chót (yyyy-MM-dd)</string>
+    <string name="saving_deposit">Nạp thêm</string>
+    <string name="saving_deposit_title">Nạp tiền vào "%1$s"</string>
+    <string name="saving_deposit_hint">Số tiền nạp thêm (₫)</string>
+    <string name="saving_deposit_done">Đã nạp %1$s vào mục tiêu</string>
+    <string name="saving_progress_format">%1$s / %2$s</string>
+    <string name="saving_deadline_format">Hạn chót: %1$s</string>
+    <string name="saving_monthly_format">Cần để dành: %1$s/tháng</string>
+    <string name="saving_completed_label">Đã hoàn thành mục tiêu!</string>
+    <string name="saving_status_done">Hoàn thành</string>
+    <string name="saving_status_overdue">Quá hạn</string>
+    <string name="saving_status_months_left">Còn %1$d tháng</string>
+    <string name="saving_error_name">Vui lòng nhập tên mục tiêu</string>
+    <string name="saving_error_target">Số tiền mục tiêu phải lớn hơn 0</string>
+    <string name="saving_error_saved_negative">Số tiền đã có không hợp lệ</string>
+    <string name="saving_error_deadline">Vui lòng chọn hạn chót</string>
+    <string name="saving_error_deposit">Số tiền nạp thêm phải lớn hơn 0</string>
+    <string name="saving_saved">Đã lưu mục tiêu tiết kiệm</string>
+    <string name="saving_deleted">Đã xoá mục tiêu tiết kiệm</string>
+
+    <!-- Xuất báo cáo thu chi (P6) -->
+    <string name="title_report">Xuất báo cáo</string>
+    <string name="report_preview_title">Tóm tắt tháng</string>
+    <string name="report_net_label">Chênh lệch</string>
+    <string name="report_tx_count_format">%1$d giao dịch trong tháng</string>
+    <string name="report_export_pdf">Xuất báo cáo PDF</string>
+    <string name="report_export_csv">Xuất bảng tính CSV (Excel)</string>
+    <string name="report_result_title">Đã tạo file báo cáo</string>
+    <string name="report_open_file">Mở file</string>
+    <string name="report_share_file">Chia sẻ</string>
+    <string name="report_share_chooser">Chia sẻ báo cáo qua</string>
+    <string name="report_share_subject">Báo cáo thu chi Pocketly - %1$s</string>
+    <string name="report_exported_ok">Đã xuất file: %1$s</string>
+    <string name="report_export_error">Không thể xuất báo cáo: %1$s</string>
+    <string name="report_no_viewer">Thiết bị chưa cài ứng dụng để mở định dạng này</string>
+    <string name="report_empty_hint">Tháng này chưa có giao dịch, file xuất ra vẫn chứa bảng tổng hợp trống.</string>
+    <string name="home_shortcut_saving">Mục tiêu tiết kiệm</string>
+    <string name="home_shortcut_report">Xuất báo cáo</string>
 </resources>
