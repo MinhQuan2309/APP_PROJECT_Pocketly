@@ -273,6 +273,25 @@
     <string name="backup_error_not_found">Chưa có bản sao lưu nào cho tài khoản này</string>
     <string name="backup_error_failed">Thao tác thất bại: %1$s</string>
 
+    <!-- Thống kê và biểu đồ (P2-P4) -->
+    <string name="stat_prev_month">Tháng trước</string>
+    <string name="stat_next_month">Tháng sau</string>
+    <string name="stat_income">Thu nhập</string>
+    <string name="stat_expense">Chi tiêu</string>
+    <string name="stat_net_diff">Chênh lệch tháng</string>
+    <string name="stat_tab_pie">Danh mục</string>
+    <string name="stat_tab_bar">6 tháng</string>
+    <string name="stat_tab_line">Xu hướng</string>
+    <string name="stat_pie_title">Cơ cấu theo danh mục</string>
+    <string name="stat_pie_details">Chi tiết danh mục</string>
+    <string name="stat_bar_title">So sánh thu và chi (6 tháng)</string>
+    <string name="stat_line_title">Xu hướng số dư</string>
+    <string name="stat_line_hint">Đường đi lên khi thu, đi xuống khi chi</string>
+    <string name="stat_opening_balance">Đầu tháng</string>
+    <string name="stat_closing_balance">Cuối tháng</string>
+    <string name="stat_no_month_data">Chưa có giao dịch trong tháng này</string>
+    <string name="stat_no_bar_data">Chưa có dữ liệu thu chi trong 6 tháng qua</string>
+
     <!-- Mục tiêu tiết kiệm (P5) -->
     <string name="title_saving_goals">Mục tiêu tiết kiệm</string>
     <string name="saving_total_label">Tổng đã tiết kiệm</string>
