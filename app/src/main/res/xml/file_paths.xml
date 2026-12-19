@@ -5,4 +5,8 @@
     <files-path
         name="receipts"
         path="receipts/" />
+    <!-- Báo cáo PDF / CSV xuất ra trong bộ nhớ riêng của app: files/reports/ (P6, Phúc) -->
+    <files-path
+        name="reports"
+        path="reports/" />
 </paths>

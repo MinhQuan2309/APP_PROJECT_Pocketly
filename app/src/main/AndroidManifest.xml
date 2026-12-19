@@ -98,6 +98,12 @@
 
         <!-- Sao lưu và khôi phục Firebase (H6) -->
         <activity android:name=".BackupActivity" />
+
+        <!-- Mục tiêu tiết kiệm và Xuất báo cáo (P5, P6 - Phúc) -->
+        <activity
+            android:name=".SavingGoalActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ReportActivity" />
     </application>
 
 </manifest>

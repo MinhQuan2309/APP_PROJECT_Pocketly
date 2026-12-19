@@ -152,6 +152,14 @@ public class MainActivity extends AppCompatActivity {
         Button btnManageWallets = findViewById(R.id.btnManageWallets);
         btnManageWallets.setOnClickListener(v -> openActivityIfExists("WalletActivity", null));
 
+        View cardSavingGoals = findViewById(R.id.cardSavingGoals);
+        cardSavingGoals.setOnClickListener(v ->
+                startActivity(new Intent(this, SavingGoalActivity.class)));
+
+        View cardExportReport = findViewById(R.id.cardExportReport);
+        cardExportReport.setOnClickListener(v ->
+                startActivity(new Intent(this, ReportActivity.class)));
+
         Button btnSeeAll = findViewById(R.id.btnSeeAllTransactions);
         btnSeeAll.setOnClickListener(v -> {
             Intent intent = new Intent(this, HistoryActivity.class);
