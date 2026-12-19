@@ -366,4 +366,26 @@
     <string name="wallet_transfer_delete_title">Hoàn tác chuyển tiền?</string>
     <string name="wallet_transfer_delete_confirm">Xoá lượt chuyển %1$s từ %2$s sang %3$s và hoàn lại số dư cho 2 ví?</string>
     <string name="wallet_transfer_deleted">Đã hoàn tác giao dịch chuyển tiền</string>
+
+    <!-- Nâng cấp Thống kê chi tiết -->
+    <string name="stat_period_day">Ngày</string>
+    <string name="stat_period_month">Tháng</string>
+    <string name="stat_period_year">Năm</string>
+    <string name="stat_vs_prev">kỳ trước</string>
+    <string name="stat_delta_flat">Bằng kỳ trước</string>
+    <string name="stat_delta_from_zero">Kỳ trước: 0 ₫</string>
+    <string name="stat_saving_rate">Tỷ lệ tiết kiệm</string>
+    <string name="stat_avg_per_day">Chi TB / ngày</string>
+    <string name="stat_avg_per_month">Chi TB / tháng</string>
+    <string name="stat_avg_per_tx">Chi TB / giao dịch</string>
+    <string name="stat_tx_count_label">Số giao dịch</string>
+    <string name="stat_tx_total_format">%1$d giao dịch</string>
+    <string name="stat_tx_split_format">%1$d thu · %2$d chi</string>
+    <string name="stat_max_expense_label">Khoản chi lớn nhất</string>
+    <string name="stat_none">Chưa có</string>
+    <string name="stat_pie_tap_hint">Chạm vào từng danh mục để xem danh sách giao dịch</string>
+    <string name="stat_bar_title_7days">Thu – Chi 7 ngày gần nhất</string>
+    <string name="stat_bar_title_year">Thu – Chi 12 tháng năm %1$d</string>
+    <string name="stat_balance_delta_format">Biến động trong kỳ: %1$s</string>
+    <string name="stat_close">Đóng</string>
 </resources>

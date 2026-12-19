@@ -19,7 +19,20 @@ import java.util.Locale;
 /** Adapter danh sách chi tiết danh mục bên dưới biểu đồ tròn (P2). */
 public class CategoryStatAdapter extends RecyclerView.Adapter<CategoryStatAdapter.ViewHolder> {
 
+    public interface Listener {
+        void onCategoryClick(StatisticsRepository.CategorySlice slice);
+    }
+
     private final List<StatisticsRepository.CategorySlice> items = new ArrayList<>();
+    private final Listener listener;
+
+    public CategoryStatAdapter() {
+        this(null);
+    }
+
+    public CategoryStatAdapter(Listener listener) {
+        this.listener = listener;
+    }
 
     public void submitList(List<StatisticsRepository.CategorySlice> slices) {
         items.clear();
@@ -48,10 +61,17 @@ public class CategoryStatAdapter extends RecyclerView.Adapter<CategoryStatAdapte
                 ColorStateList.valueOf(ColorUtils.setAlphaComponent(color, 38)));
 
         holder.tvCatName.setText(item.name);
-        holder.tvCatPercent.setText(String.format(Locale.US, "%.1f%%", item.percentage));
+        String pctText = String.format(Locale.US, "%.1f%%", item.percentage);
+        holder.tvCatPercent.setText(item.txCount > 0 ? (item.txCount + " GD · " + pctText) : pctText);
         holder.progressCat.setProgress(Math.round(item.percentage));
         holder.progressCat.setProgressTintList(ColorStateList.valueOf(color));
         holder.tvCatAmount.setText(Money.format(item.total));
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onCategoryClick(item);
+            }
+        });
     }
 
     @Override
