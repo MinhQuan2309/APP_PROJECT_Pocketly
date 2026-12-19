@@ -1,6 +1,5 @@
 package com.example.pocketly;
 
-import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -267,11 +266,7 @@ public class StatisticsActivity extends AppCompatActivity {
         btnPrev.setOnClickListener(v -> shiftPeriod(-1));
         btnNext.setOnClickListener(v -> shiftPeriod(1));
 
-        tvMonthLabel.setOnClickListener(v -> {
-            if (periodMode == StatisticsRepository.PERIOD_DAY) {
-                pickDate();
-            }
-        });
+        findViewById(R.id.layoutPeriodPicker).setOnClickListener(v -> openPeriodPicker());
 
         layoutMaxExpense.setOnClickListener(v -> {
             if (topExpenseTxId != -1) {
@@ -332,13 +327,16 @@ public class StatisticsActivity extends AppCompatActivity {
         });
     }
 
-    private void pickDate() {
-        new DatePickerDialog(this, (view, year, month, dayOfMonth) -> {
-            selectedYear = year;
-            selectedMonth = month + 1;
-            selectedDay = dayOfMonth;
-            refreshAll();
-        }, selectedYear, selectedMonth - 1, selectedDay).show();
+    private void openPeriodPicker() {
+        int userId = CategoryRepository.resolveUserId(this);
+        PeriodPickerDialog.show(this, repository, userId, periodMode,
+                selectedYear, selectedMonth, selectedDay,
+                (year, month, day) -> {
+                    selectedYear = year;
+                    selectedMonth = month;
+                    selectedDay = day;
+                    refreshAll();
+                });
     }
 
     private void shiftPeriod(int delta) {

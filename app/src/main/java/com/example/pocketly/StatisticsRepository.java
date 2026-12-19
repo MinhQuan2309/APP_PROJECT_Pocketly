@@ -23,6 +23,9 @@ public class StatisticsRepository {
     public static final int PERIOD_MONTH = 1;
     public static final int PERIOD_YEAR = 2;
 
+    public static final int FLAG_INCOME = 1;
+    public static final int FLAG_EXPENSE = 2;
+
     public static class MonthTotal {
         public final String yearMonth;
         public final String shortLabel;
@@ -419,6 +422,57 @@ public class StatisticsRepository {
         }
 
         return new BalanceTrend(openingBalance, running, true, points);
+    }
+
+    /** Đánh dấu ngày trong tháng (1..31) có thu/chi để hiển thị chấm trên lịch. */
+    public Map<Integer, Integer> getDayActivityFlags(int userId, int year, int month1To12) {
+        String ym = formatYearMonth(year, month1To12);
+        return queryActivityFlags(userId,
+                "SELECT CAST(substr(date, 9, 2) AS INTEGER) AS k, "
+                        + "MAX(CASE WHEN type = 'income' THEN 1 ELSE 0 END), "
+                        + "MAX(CASE WHEN type = 'expense' THEN 1 ELSE 0 END) "
+                        + "FROM transactions WHERE user_id = ? AND substr(date, 1, 7) = ? GROUP BY k",
+                new String[]{String.valueOf(userId), ym});
+    }
+
+    /** Đánh dấu tháng trong năm (1..12) có thu/chi. */
+    public Map<Integer, Integer> getMonthActivityFlags(int userId, int year) {
+        String y = String.format(Locale.US, "%04d", year);
+        return queryActivityFlags(userId,
+                "SELECT CAST(substr(date, 6, 2) AS INTEGER) AS k, "
+                        + "MAX(CASE WHEN type = 'income' THEN 1 ELSE 0 END), "
+                        + "MAX(CASE WHEN type = 'expense' THEN 1 ELSE 0 END) "
+                        + "FROM transactions WHERE user_id = ? AND substr(date, 1, 4) = ? GROUP BY k",
+                new String[]{String.valueOf(userId), y});
+    }
+
+    /** Đánh dấu năm trong khoảng [startYear..endYear] có thu/chi. */
+    public Map<Integer, Integer> getYearActivityFlags(int userId, int startYear, int endYear) {
+        return queryActivityFlags(userId,
+                "SELECT CAST(substr(date, 1, 4) AS INTEGER) AS k, "
+                        + "MAX(CASE WHEN type = 'income' THEN 1 ELSE 0 END), "
+                        + "MAX(CASE WHEN type = 'expense' THEN 1 ELSE 0 END) "
+                        + "FROM transactions WHERE user_id = ? "
+                        + "AND substr(date, 1, 4) BETWEEN ? AND ? GROUP BY k",
+                new String[]{
+                        String.valueOf(userId),
+                        String.format(Locale.US, "%04d", startYear),
+                        String.format(Locale.US, "%04d", endYear)
+                });
+    }
+
+    private Map<Integer, Integer> queryActivityFlags(int userId, String sql, String[] args) {
+        Map<Integer, Integer> map = new HashMap<>();
+        SQLiteDatabase db = DatabaseHelper.open(context);
+        try (Cursor c = db.rawQuery(sql, args)) {
+            while (c.moveToNext()) {
+                int flag = 0;
+                if (c.getInt(1) > 0) flag |= FLAG_INCOME;
+                if (c.getInt(2) > 0) flag |= FLAG_EXPENSE;
+                if (flag != 0) map.put(c.getInt(0), flag);
+            }
+        }
+        return map;
     }
 
     private List<MonthTotal> fillGroupedTotals(int userId, List<String> keys,

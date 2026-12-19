@@ -100,15 +100,31 @@
                         android:src="@drawable/ic_chevron_left"
                         app:tint="@color/grey_900" />
 
-                    <TextView
-                        android:id="@+id/tvMonthLabel"
-                        style="@style/Text.Body.Medium"
+                    <LinearLayout
+                        android:id="@+id/layoutPeriodPicker"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:background="?attr/selectableItemBackground"
+                        android:contentDescription="@string/stat_pick_period"
                         android:gravity="center"
-                        android:paddingVertical="6dp" />
+                        android:orientation="horizontal"
+                        android:paddingVertical="6dp">
+
+                        <ImageView
+                            android:layout_width="17dp"
+                            android:layout_height="17dp"
+                            android:layout_marginEnd="8dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="@color/primary_300" />
+
+                        <TextView
+                            android:id="@+id/tvMonthLabel"
+                            style="@style/Text.Body.Medium"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
 
                     <ImageButton
                         android:id="@+id/btnNextMonth"

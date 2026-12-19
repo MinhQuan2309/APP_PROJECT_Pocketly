@@ -393,4 +393,13 @@
     <string name="settings_section_display">Giao diện</string>
     <string name="settings_dark_mode_title">Chế độ tối</string>
     <string name="settings_dark_mode_desc">Dùng giao diện nền tối bảo vệ mắt ban đêm</string>
+
+    <!-- Lịch chọn kỳ thống kê (Ngày / Tháng / Năm) -->
+    <string name="stat_pick_period">Chọn thời gian</string>
+    <string name="stat_pick_today">Hôm nay</string>
+    <string name="stat_pick_this_month">Tháng này</string>
+    <string name="stat_pick_this_year">Năm nay</string>
+    <string name="stat_legend_has_income">Có thu</string>
+    <string name="stat_legend_has_expense">Có chi</string>
+    <string name="stat_month_short_format">Thg %1$d</string>
 </resources>
