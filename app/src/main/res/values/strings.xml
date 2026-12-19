@@ -343,4 +343,5 @@
     <string name="report_empty_hint">Tháng này chưa có giao dịch, file xuất ra vẫn chứa bảng tổng hợp trống.</string>
     <string name="home_shortcut_saving">Mục tiêu tiết kiệm</string>
     <string name="home_shortcut_report">Xuất báo cáo</string>
+    <string name="profile_section_manage">Quản lý tài chính</string>
 </resources>
