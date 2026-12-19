@@ -405,302 +405,67 @@
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 
-            <!-- ==================== BIỂU ĐỒ TRÒN & CỘT NGANG THEO DANH MỤC ==================== -->
-            <LinearLayout
-                android:id="@+id/layoutPieSection"
+            <!-- Lọc Chi tiêu / Thu nhập (hiện khi xem biểu đồ Tròn hoặc Cột ngang) -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupPieType"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical">
+                android:layout_marginTop="6dp"
+                app:chipSpacingHorizontal="8dp"
+                app:selectionRequired="true"
+                app:singleSelection="true">
 
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:id="@+id/tvCategoryChartTitle"
-                            style="@style/Text.H6"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/stat_pie_title" />
-
-                        <com.google.android.material.chip.ChipGroup
-                            android:id="@+id/chipGroupPieType"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            app:chipSpacingHorizontal="8dp"
-                            app:selectionRequired="true"
-                            app:singleSelection="true">
-
-                            <com.google.android.material.chip.Chip
-                                android:id="@+id/chipPieExpense"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:checked="true"
-                                android:text="@string/stat_expense" />
-
-                            <com.google.android.material.chip.Chip
-                                android:id="@+id/chipPieIncome"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/stat_income" />
-                        </com.google.android.material.chip.ChipGroup>
-
-                        <com.github.mikephil.charting.charts.PieChart
-                            android:id="@+id/pieChart"
-                            android:layout_width="match_parent"
-                            android:layout_height="240dp"
-                            android:layout_marginTop="10dp" />
-
-                        <com.github.mikephil.charting.charts.HorizontalBarChart
-                            android:id="@+id/rankBarChart"
-                            android:layout_width="match_parent"
-                            android:layout_height="240dp"
-                            android:layout_marginTop="10dp"
-                            android:visibility="gone" />
-
-                        <TextView
-                            android:id="@+id/tvPieEmpty"
-                            style="@style/Text.Small"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:paddingVertical="36dp"
-                            android:text="@string/stat_no_period_data"
-                            android:textColor="@color/grey_500"
-                            android:visibility="gone" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <TextView
-                    android:id="@+id/tvPieDetailsHeader"
-                    style="@style/Text.Small.Semibold"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPieExpense"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="4dp"
-                    android:text="@string/stat_pie_details" />
+                    android:checked="true"
+                    android:text="@string/stat_expense" />
 
-                <TextView
-                    android:id="@+id/tvPieDetailsHint"
-                    style="@style/Text.XSmall"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPieIncome"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:text="@string/stat_pie_tap_hint" />
+                    android:text="@string/stat_income" />
+            </com.google.android.material.chip.ChipGroup>
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvCategoryStats"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false"
-                    android:overScrollMode="never" />
-            </LinearLayout>
+            <!-- 3 biểu đồ luôn hiển thị cùng lúc: Ngày -> Tháng -> Năm theo mốc trên lịch -->
+            <include
+                android:id="@+id/cardChartDay"
+                layout="@layout/view_stat_chart_card" />
 
-            <!-- ==================== P3: BIỂU ĐỒ CỘT ==================== -->
-            <LinearLayout
-                android:id="@+id/layoutBarSection"
+            <include
+                android:id="@+id/cardChartMonth"
+                layout="@layout/view_stat_chart_card" />
+
+            <include
+                android:id="@+id/cardChartYear"
+                layout="@layout/view_stat_chart_card" />
+
+            <!-- Chi tiết danh mục theo kỳ đang chọn trên lịch -->
+            <TextView
+                android:id="@+id/tvPieDetailsHeader"
+                style="@style/Text.Small.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp"
+                android:text="@string/stat_pie_details" />
+
+            <TextView
+                android:id="@+id/tvPieDetailsHint"
+                style="@style/Text.XSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/stat_pie_tap_hint" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCategoryStats"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:id="@+id/tvBarTitle"
-                            style="@style/Text.H6"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/stat_bar_title" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="10dp"
-                                android:layout_height="10dp"
-                                android:background="@drawable/bg_icon_circle"
-                                android:backgroundTint="@color/success_300" />
-
-                            <TextView
-                                style="@style/Text.XSmall"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:text="@string/stat_income" />
-
-                            <View
-                                android:layout_width="10dp"
-                                android:layout_height="10dp"
-                                android:layout_marginStart="16dp"
-                                android:background="@drawable/bg_icon_circle"
-                                android:backgroundTint="@color/error_300" />
-
-                            <TextView
-                                style="@style/Text.XSmall"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:text="@string/stat_expense" />
-                        </LinearLayout>
-
-                        <com.github.mikephil.charting.charts.BarChart
-                            android:id="@+id/barChart"
-                            android:layout_width="match_parent"
-                            android:layout_height="280dp"
-                            android:layout_marginTop="12dp" />
-
-                        <TextView
-                            android:id="@+id/tvBarEmpty"
-                            style="@style/Text.Small"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:paddingVertical="36dp"
-                            android:text="@string/stat_no_bar_data"
-                            android:textColor="@color/grey_500"
-                            android:visibility="gone" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-
-            <!-- ==================== P4: BIỂU ĐỒ ĐƯỜNG XU HƯỚNG SỐ DƯ ==================== -->
-            <LinearLayout
-                android:id="@+id/layoutLineSection"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            style="@style/Text.H6"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/stat_line_title" />
-
-                        <TextView
-                            style="@style/Text.XSmall"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="@string/stat_line_hint" />
-
-                        <com.github.mikephil.charting.charts.LineChart
-                            android:id="@+id/lineChart"
-                            android:layout_width="match_parent"
-                            android:layout_height="260dp"
-                            android:layout_marginTop="12dp" />
-
-                        <TextView
-                            android:id="@+id/tvLineEmpty"
-                            style="@style/Text.Small"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:paddingVertical="36dp"
-                            android:text="@string/stat_no_period_data"
-                            android:textColor="@color/grey_500"
-                            android:visibility="gone" />
-
-                        <LinearLayout
-                            android:id="@+id/layoutBalanceMeta"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
-                            android:background="@drawable/bg_section_header"
-                            android:orientation="vertical"
-                            android:padding="12dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        style="@style/Text.XSmall"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="@string/stat_opening_period" />
-
-                                    <TextView
-                                        android:id="@+id/tvOpeningBalance"
-                                        style="@style/Text.Small.Semibold"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="2dp" />
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="end"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        style="@style/Text.XSmall"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="@string/stat_closing_period" />
-
-                                    <TextView
-                                        android:id="@+id/tvClosingBalance"
-                                        style="@style/Text.Small.Semibold"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="2dp"
-                                        android:textColor="@color/primary_300" />
-                                </LinearLayout>
-                            </LinearLayout>
-
-                            <TextView
-                                android:id="@+id/tvBalanceDelta"
-                                style="@style/Text.XSmall.Medium"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

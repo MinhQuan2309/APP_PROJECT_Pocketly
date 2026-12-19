@@ -367,6 +367,36 @@ public class StatisticsRepository {
         return getMonthlyComparison(userId, year, month, 6);
     }
 
+    /** Chia 1 tháng thành 4 tuần (1-7, 8-14, 15-21, 22-cuối tháng) cho biểu đồ cột của tháng. */
+    public List<MonthTotal> getMonthWeeklyBarSeries(int userId, int year, int month1To12) {
+        Calendar cal = calendarOf(year, month1To12, 1);
+        int lastDay = cal.getActualMaximum(Calendar.DAY_OF_MONTH);
+        String ym = formatYearMonth(year, month1To12);
+
+        long[] inc = new long[4];
+        long[] exp = new long[4];
+        SQLiteDatabase db = DatabaseHelper.open(context);
+        String sql = "SELECT CAST(substr(date, 9, 2) AS INTEGER) AS d, "
+                + "COALESCE(SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END), 0), "
+                + "COALESCE(SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END), 0) "
+                + "FROM transactions WHERE user_id = ? AND substr(date, 1, 7) = ? GROUP BY d";
+        try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(userId), ym})) {
+            while (c.moveToNext()) {
+                int d = c.getInt(0);
+                int bucket = Math.min(3, Math.max(0, (d - 1) / 7));
+                inc[bucket] += c.getLong(1);
+                exp[bucket] += c.getLong(2);
+            }
+        }
+
+        String[] labels = {"1–7", "8–14", "15–21", "22–" + lastDay};
+        List<MonthTotal> result = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            result.add(new MonthTotal(ym + "-w" + (i + 1), labels[i], inc[i], exp[i]));
+        }
+        return result;
+    }
+
     public BalanceTrend getBalanceTrendForMonth(int userId, int year, int month1To12) {
         return getBalanceTrendForPeriod(userId, PERIOD_MONTH, year, month1To12, 1);
     }

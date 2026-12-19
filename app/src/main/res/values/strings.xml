@@ -420,4 +420,9 @@
     <string name="stat_opening_period">Đầu kỳ</string>
     <string name="stat_closing_period">Cuối kỳ</string>
     <string name="stat_no_period_data">Chưa có giao dịch trong kỳ này</string>
+    <string name="stat_card_day_title">Thống kê ngày %1$s</string>
+    <string name="stat_card_month_title">Thống kê %1$s</string>
+    <string name="stat_card_year_title">Thống kê %1$s</string>
+    <string name="stat_card_summary_format">Thu %1$s · Chi %2$s</string>
+    <string name="stat_card_balance_format">Đầu kỳ %1$s → Cuối kỳ %2$s (%3$s)</string>
 </resources>
