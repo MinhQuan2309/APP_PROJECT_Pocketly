@@ -48,17 +48,11 @@ public class StatisticsActivity extends AppCompatActivity {
     private static final String STATE_PERIOD = "state_period";
     private static final String STATE_TAB = "state_tab";
     private static final String STATE_PIE_TYPE = "state_pie_type";
-    private static final String STATE_CAT_STYLE = "state_cat_style";
 
     private static final int CHART_PIE = 0;
     private static final int CHART_BAR = 1;
-    private static final int CHART_LINE = 2;
-    private static final int CHART_HABITS = 3;
-
-    private static final int CAT_STYLE_PIE = 0;
-    private static final int CAT_STYLE_BAR = 1;
-
-    private static final String[] WEEKDAY_LABELS = {"T2", "T3", "T4", "T5", "T6", "T7", "CN"};
+    private static final int CHART_HBAR = 2;
+    private static final int CHART_LINE = 3;
 
     private StatisticsRepository repository;
     private CategoryStatAdapter categoryAdapter;
@@ -82,8 +76,8 @@ public class StatisticsActivity extends AppCompatActivity {
     private View layoutPieSection;
     private View layoutBarSection;
     private View layoutLineSection;
-    private View layoutHabitsSection;
 
+    private TextView tvCategoryChartTitle;
     private PieChart pieChart;
     private HorizontalBarChart rankBarChart;
     private TextView tvPieEmpty;
@@ -102,21 +96,12 @@ public class StatisticsActivity extends AppCompatActivity {
     private TextView tvClosingBalance;
     private TextView tvBalanceDelta;
 
-    private BarChart weekdayBarChart;
-    private TextView tvWeekdayPeak;
-    private TextView tvWeekdayEmpty;
-
-    private BarChart walletBarChart;
-    private TextView tvWalletTop;
-    private TextView tvWalletEmpty;
-
     private int selectedYear;
     private int selectedMonth; // 1..12
     private int selectedDay;   // 1..31
     private int periodMode = StatisticsRepository.PERIOD_MONTH;
     private int selectedTab = CHART_PIE;
     private String pieType = StatisticsRepository.TYPE_EXPENSE;
-    private int categoryChartStyle = CAT_STYLE_PIE;
     private int topExpenseTxId = -1;
 
     @Override
@@ -137,7 +122,6 @@ public class StatisticsActivity extends AppCompatActivity {
             periodMode = savedInstanceState.getInt(STATE_PERIOD, StatisticsRepository.PERIOD_MONTH);
             selectedTab = savedInstanceState.getInt(STATE_TAB, CHART_PIE);
             pieType = savedInstanceState.getString(STATE_PIE_TYPE, StatisticsRepository.TYPE_EXPENSE);
-            categoryChartStyle = savedInstanceState.getInt(STATE_CAT_STYLE, CAT_STYLE_PIE);
         }
 
         repository = new StatisticsRepository(this);
@@ -162,7 +146,6 @@ public class StatisticsActivity extends AppCompatActivity {
         outState.putInt(STATE_PERIOD, periodMode);
         outState.putInt(STATE_TAB, selectedTab);
         outState.putString(STATE_PIE_TYPE, pieType);
-        outState.putInt(STATE_CAT_STYLE, categoryChartStyle);
     }
 
     private void bindViews() {
@@ -185,8 +168,8 @@ public class StatisticsActivity extends AppCompatActivity {
         layoutPieSection = findViewById(R.id.layoutPieSection);
         layoutBarSection = findViewById(R.id.layoutBarSection);
         layoutLineSection = findViewById(R.id.layoutLineSection);
-        layoutHabitsSection = findViewById(R.id.layoutHabitsSection);
 
+        tvCategoryChartTitle = findViewById(R.id.tvCategoryChartTitle);
         pieChart = findViewById(R.id.pieChart);
         rankBarChart = findViewById(R.id.rankBarChart);
         tvPieEmpty = findViewById(R.id.tvPieEmpty);
@@ -204,14 +187,6 @@ public class StatisticsActivity extends AppCompatActivity {
         tvOpeningBalance = findViewById(R.id.tvOpeningBalance);
         tvClosingBalance = findViewById(R.id.tvClosingBalance);
         tvBalanceDelta = findViewById(R.id.tvBalanceDelta);
-
-        weekdayBarChart = findViewById(R.id.weekdayBarChart);
-        tvWeekdayPeak = findViewById(R.id.tvWeekdayPeak);
-        tvWeekdayEmpty = findViewById(R.id.tvWeekdayEmpty);
-
-        walletBarChart = findViewById(R.id.walletBarChart);
-        tvWalletTop = findViewById(R.id.tvWalletTop);
-        tvWalletEmpty = findViewById(R.id.tvWalletEmpty);
 
         categoryAdapter = new CategoryStatAdapter(this::showCategoryTransactionsDialog);
         rvCategoryStats.setLayoutManager(new LinearLayoutManager(this));
@@ -289,8 +264,6 @@ public class StatisticsActivity extends AppCompatActivity {
         lineChart.getAxisRight().setEnabled(false);
 
         configureRankChart(grey500, grey100);
-        configureSimpleBarChart(weekdayBarChart, grey500, grey100, false);
-        configureSimpleBarChart(walletBarChart, grey500, grey100, true);
     }
 
     private void configureRankChart(int grey500, int grey100) {
@@ -323,34 +296,6 @@ public class StatisticsActivity extends AppCompatActivity {
         bottom.setValueFormatter(new AxisMoneyFormatter());
     }
 
-    private void configureSimpleBarChart(BarChart chart, int grey500, int grey100, boolean grouped) {
-        chart.getDescription().setEnabled(false);
-        chart.getLegend().setEnabled(false);
-        chart.setDrawGridBackground(false);
-        chart.setDrawBarShadow(false);
-        chart.setPinchZoom(false);
-        chart.setScaleEnabled(false);
-        chart.setExtraBottomOffset(6f);
-
-        XAxis x = chart.getXAxis();
-        x.setPosition(XAxis.XAxisPosition.BOTTOM);
-        x.setGranularity(1f);
-        x.setCenterAxisLabels(grouped);
-        x.setDrawGridLines(false);
-        x.setTextColor(grey500);
-        x.setTextSize(11f);
-        x.setAxisLineColor(grey100);
-
-        YAxis left = chart.getAxisLeft();
-        left.setAxisMinimum(0f);
-        left.setTextColor(grey500);
-        left.setTextSize(11f);
-        left.setGridColor(grey100);
-        left.setAxisLineColor(Color.TRANSPARENT);
-        left.setValueFormatter(new AxisMoneyFormatter());
-        chart.getAxisRight().setEnabled(false);
-    }
-
     private void setupActions() {
         findViewById(R.id.btnOpenReport).setOnClickListener(v ->
                 startActivity(new Intent(this, ReportActivity.class)));
@@ -373,10 +318,10 @@ public class StatisticsActivity extends AppCompatActivity {
         chipGroupChart.setOnCheckedStateChangeListener((group, checkedIds) -> {
             if (checkedIds.contains(R.id.chipBar)) {
                 selectedTab = CHART_BAR;
+            } else if (checkedIds.contains(R.id.chipHBar)) {
+                selectedTab = CHART_HBAR;
             } else if (checkedIds.contains(R.id.chipLine)) {
                 selectedTab = CHART_LINE;
-            } else if (checkedIds.contains(R.id.chipHabits)) {
-                selectedTab = CHART_HABITS;
             } else {
                 selectedTab = CHART_PIE;
             }
@@ -393,19 +338,12 @@ public class StatisticsActivity extends AppCompatActivity {
                     : StatisticsRepository.TYPE_EXPENSE;
             loadCategorySection(CategoryRepository.resolveUserId(this));
         });
-
-        ChipGroup chipGroupStyle = findViewById(R.id.chipGroupCategoryStyle);
-        chipGroupStyle.check(categoryChartStyle == CAT_STYLE_BAR ? R.id.chipStyleBar : R.id.chipStylePie);
-        chipGroupStyle.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            categoryChartStyle = checkedIds.contains(R.id.chipStyleBar) ? CAT_STYLE_BAR : CAT_STYLE_PIE;
-            loadCategorySection(CategoryRepository.resolveUserId(this));
-        });
     }
 
     private int chartChipIdFor(int tab) {
         if (tab == CHART_BAR) return R.id.chipBar;
+        if (tab == CHART_HBAR) return R.id.chipHBar;
         if (tab == CHART_LINE) return R.id.chipLine;
-        if (tab == CHART_HABITS) return R.id.chipHabits;
         return R.id.chipPie;
     }
 
@@ -453,10 +391,10 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private void applySelectedTabVisibility() {
-        layoutPieSection.setVisibility(selectedTab == CHART_PIE ? View.VISIBLE : View.GONE);
+        boolean isCategoryChart = (selectedTab == CHART_PIE || selectedTab == CHART_HBAR);
+        layoutPieSection.setVisibility(isCategoryChart ? View.VISIBLE : View.GONE);
         layoutBarSection.setVisibility(selectedTab == CHART_BAR ? View.VISIBLE : View.GONE);
         layoutLineSection.setVisibility(selectedTab == CHART_LINE ? View.VISIBLE : View.GONE);
-        layoutHabitsSection.setVisibility(selectedTab == CHART_HABITS ? View.VISIBLE : View.GONE);
     }
 
     private void refreshAll() {
@@ -486,15 +424,12 @@ public class StatisticsActivity extends AppCompatActivity {
 
         renderInsightsCard(info);
 
-        if (selectedTab == CHART_PIE) {
+        if (selectedTab == CHART_PIE || selectedTab == CHART_HBAR) {
             loadCategorySection(userId);
         } else if (selectedTab == CHART_BAR) {
             loadBarChart(userId);
-        } else if (selectedTab == CHART_LINE) {
-            loadLineChart(userId);
         } else {
-            loadWeekdayChart(userId);
-            loadWalletChart(userId);
+            loadLineChart(userId);
         }
     }
 
@@ -560,6 +495,9 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private void loadCategorySection(int userId) {
+        tvCategoryChartTitle.setText(selectedTab == CHART_HBAR
+                ? R.string.stat_hbar_title : R.string.stat_pie_title);
+
         List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
                 userId, periodMode, selectedYear, selectedMonth, selectedDay, pieType);
 
@@ -582,7 +520,7 @@ public class StatisticsActivity extends AppCompatActivity {
         rvCategoryStats.setVisibility(View.VISIBLE);
         categoryAdapter.submitList(slices);
 
-        if (categoryChartStyle == CAT_STYLE_BAR) {
+        if (selectedTab == CHART_HBAR) {
             pieChart.setVisibility(View.GONE);
             rankBarChart.setVisibility(View.VISIBLE);
             renderRankChart(slices);
@@ -657,11 +595,13 @@ public class StatisticsActivity extends AppCompatActivity {
 
     private void loadBarChart(int userId) {
         if (periodMode == StatisticsRepository.PERIOD_DAY) {
-            tvBarTitle.setText(R.string.stat_bar_title_7days);
+            tvBarTitle.setText(getString(R.string.stat_bar_title_day_format,
+                    StatisticsRepository.formatDayDisplay(selectedYear, selectedMonth, selectedDay)));
         } else if (periodMode == StatisticsRepository.PERIOD_YEAR) {
             tvBarTitle.setText(getString(R.string.stat_bar_title_year, selectedYear));
         } else {
-            tvBarTitle.setText(R.string.stat_bar_title);
+            tvBarTitle.setText(getString(R.string.stat_bar_title_month_format,
+                    StatisticsRepository.formatShortMonth(selectedYear, selectedMonth)));
         }
 
         List<StatisticsRepository.MonthTotal> series =
@@ -846,141 +786,6 @@ public class StatisticsActivity extends AppCompatActivity {
         rankBarChart.setData(data);
         rankBarChart.animateY(450);
         rankBarChart.invalidate();
-    }
-
-    private void loadWeekdayChart(int userId) {
-        long[] totals = repository.getWeekdayExpensesForPeriod(
-                userId, periodMode, selectedYear, selectedMonth, selectedDay);
-
-        long maxVal = 0L;
-        int peakIdx = -1;
-        for (int i = 0; i < totals.length; i++) {
-            if (totals[i] > maxVal) {
-                maxVal = totals[i];
-                peakIdx = i;
-            }
-        }
-
-        if (maxVal <= 0L) {
-            weekdayBarChart.clear();
-            weekdayBarChart.setVisibility(View.GONE);
-            tvWeekdayPeak.setVisibility(View.GONE);
-            tvWeekdayEmpty.setVisibility(View.VISIBLE);
-            return;
-        }
-
-        weekdayBarChart.setVisibility(View.VISIBLE);
-        tvWeekdayPeak.setVisibility(View.VISIBLE);
-        tvWeekdayEmpty.setVisibility(View.GONE);
-        tvWeekdayPeak.setText(getString(
-                R.string.stat_weekday_peak_format, WEEKDAY_LABELS[peakIdx], Money.format(maxVal)));
-
-        int normalColor = ContextCompat.getColor(this, R.color.primary_200);
-        int peakColor = ContextCompat.getColor(this, R.color.error_300);
-
-        List<BarEntry> entries = new ArrayList<>();
-        List<Integer> colors = new ArrayList<>();
-        for (int i = 0; i < totals.length; i++) {
-            entries.add(new BarEntry(i, totals[i]));
-            colors.add(i == peakIdx ? peakColor : normalColor);
-        }
-
-        BarDataSet dataSet = new BarDataSet(entries, "");
-        dataSet.setColors(colors);
-        dataSet.setDrawValues(true);
-        dataSet.setValueTextColor(ContextCompat.getColor(this, R.color.grey_700));
-        dataSet.setValueTextSize(9f);
-        dataSet.setValueFormatter(new CompactNonZeroFormatter());
-
-        BarData data = new BarData(dataSet);
-        data.setBarWidth(0.55f);
-
-        XAxis xAxis = weekdayBarChart.getXAxis();
-        xAxis.setAxisMinimum(-0.5f);
-        xAxis.setAxisMaximum(6.5f);
-        xAxis.setLabelCount(7);
-        xAxis.setValueFormatter(new ValueFormatter() {
-            @Override
-            public String getFormattedValue(float value) {
-                int idx = Math.round(value);
-                if (idx >= 0 && idx < WEEKDAY_LABELS.length) return WEEKDAY_LABELS[idx];
-                return "";
-            }
-        });
-
-        weekdayBarChart.setData(data);
-        weekdayBarChart.animateY(450);
-        weekdayBarChart.invalidate();
-    }
-
-    private void loadWalletChart(int userId) {
-        List<StatisticsRepository.WalletStat> wallets = repository.getWalletBreakdownForPeriod(
-                userId, periodMode, selectedYear, selectedMonth, selectedDay);
-
-        if (wallets.isEmpty()) {
-            walletBarChart.clear();
-            walletBarChart.setVisibility(View.GONE);
-            tvWalletTop.setVisibility(View.GONE);
-            tvWalletEmpty.setVisibility(View.VISIBLE);
-            return;
-        }
-
-        walletBarChart.setVisibility(View.VISIBLE);
-        tvWalletTop.setVisibility(View.VISIBLE);
-        tvWalletEmpty.setVisibility(View.GONE);
-
-        StatisticsRepository.WalletStat topWallet = wallets.get(0);
-        tvWalletTop.setText(getString(R.string.stat_wallet_top_format, topWallet.name, topWallet.txCount));
-
-        List<BarEntry> incomeEntries = new ArrayList<>();
-        List<BarEntry> expenseEntries = new ArrayList<>();
-        List<String> labels = new ArrayList<>();
-        for (int i = 0; i < wallets.size(); i++) {
-            StatisticsRepository.WalletStat w = wallets.get(i);
-            incomeEntries.add(new BarEntry(i, w.income));
-            expenseEntries.add(new BarEntry(i, w.expense));
-            labels.add(w.name);
-        }
-
-        int grey700 = ContextCompat.getColor(this, R.color.grey_700);
-        BarDataSet incomeSet = new BarDataSet(incomeEntries, getString(R.string.stat_income));
-        incomeSet.setColor(ContextCompat.getColor(this, R.color.success_300));
-        incomeSet.setDrawValues(true);
-        incomeSet.setValueTextColor(grey700);
-        incomeSet.setValueTextSize(9f);
-        incomeSet.setValueFormatter(new CompactNonZeroFormatter());
-
-        BarDataSet expenseSet = new BarDataSet(expenseEntries, getString(R.string.stat_expense));
-        expenseSet.setColor(ContextCompat.getColor(this, R.color.error_300));
-        expenseSet.setDrawValues(true);
-        expenseSet.setValueTextColor(grey700);
-        expenseSet.setValueTextSize(9f);
-        expenseSet.setValueFormatter(new CompactNonZeroFormatter());
-
-        float groupSpace = 0.24f;
-        float barSpace = 0.04f;
-        float barWidth = 0.34f;
-
-        BarData data = new BarData(incomeSet, expenseSet);
-        data.setBarWidth(barWidth);
-
-        XAxis xAxis = walletBarChart.getXAxis();
-        xAxis.setAxisMinimum(0f);
-        xAxis.setAxisMaximum(wallets.size());
-        xAxis.setLabelCount(wallets.size());
-        xAxis.setValueFormatter(new ValueFormatter() {
-            @Override
-            public String getFormattedValue(float value) {
-                int idx = (int) Math.floor(value);
-                if (idx >= 0 && idx < labels.size()) return labels.get(idx);
-                return "";
-            }
-        });
-
-        walletBarChart.setData(data);
-        walletBarChart.groupBars(0f, groupSpace, barSpace);
-        walletBarChart.animateY(450);
-        walletBarChart.invalidate();
     }
 
     private static class AxisMoneyFormatter extends ValueFormatter {

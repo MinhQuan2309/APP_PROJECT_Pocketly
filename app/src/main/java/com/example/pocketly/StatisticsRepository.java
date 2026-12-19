@@ -103,20 +103,6 @@ public class StatisticsRepository {
         }
     }
 
-    public static class WalletStat {
-        public final String name;
-        public final long income;
-        public final long expense;
-        public final int txCount;
-
-        public WalletStat(String name, long income, long expense, int txCount) {
-            this.name = name;
-            this.income = income;
-            this.expense = expense;
-            this.txCount = txCount;
-        }
-    }
-
     public static class PeriodInsights {
         public long income;
         public long expense;
@@ -457,50 +443,6 @@ public class StatisticsRepository {
         }
 
         return new BalanceTrend(openingBalance, running, true, points);
-    }
-
-    /** Tổng chi tiêu theo từng thứ trong tuần (index 0 = T2 .. 6 = CN) trong kỳ đang chọn. */
-    public long[] getWeekdayExpensesForPeriod(int userId, int periodMode, int year, int month, int day) {
-        long[] totals = new long[7];
-        String prefix = periodPrefix(periodMode, year, month, day);
-        int len = prefix.length();
-        SQLiteDatabase db = DatabaseHelper.open(context);
-        String sql = "SELECT CAST(strftime('%w', date) AS INTEGER) AS dow, COALESCE(SUM(amount), 0) "
-                + "FROM transactions "
-                + "WHERE user_id = ? AND type = 'expense' AND substr(date, 1, " + len + ") = ? "
-                + "GROUP BY dow";
-        try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(userId), prefix})) {
-            while (c.moveToNext()) {
-                int dow = c.getInt(0); // 0 = CN, 1 = T2 .. 6 = T7
-                int idx = (dow + 6) % 7;
-                totals[idx] = c.getLong(1);
-            }
-        }
-        return totals;
-    }
-
-    /** Tổng thu và chi theo từng ví trong kỳ đang chọn. */
-    public List<WalletStat> getWalletBreakdownForPeriod(int userId, int periodMode,
-                                                        int year, int month, int day) {
-        String prefix = periodPrefix(periodMode, year, month, day);
-        int len = prefix.length();
-        SQLiteDatabase db = DatabaseHelper.open(context);
-        List<WalletStat> list = new ArrayList<>();
-        String sql = "SELECT COALESCE(w.name, 'Khác'), "
-                + "COALESCE(SUM(CASE WHEN t.type = 'income' THEN t.amount ELSE 0 END), 0) AS inc, "
-                + "COALESCE(SUM(CASE WHEN t.type = 'expense' THEN t.amount ELSE 0 END), 0) AS exp, "
-                + "COUNT(t.id) AS cnt "
-                + "FROM transactions t "
-                + "LEFT JOIN wallets w ON w.id = t.wallet_id AND w.user_id = t.user_id "
-                + "WHERE t.user_id = ? AND substr(t.date, 1, " + len + ") = ? "
-                + "GROUP BY t.wallet_id, w.name "
-                + "ORDER BY (inc + exp) DESC";
-        try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(userId), prefix})) {
-            while (c.moveToNext()) {
-                list.add(new WalletStat(c.getString(0), c.getLong(1), c.getLong(2), c.getInt(3)));
-            }
-        }
-        return list;
     }
 
     /** Lấy toàn bộ giao dịch thu/chi của một ngày cụ thể để hiển thị ngay trong lịch. */

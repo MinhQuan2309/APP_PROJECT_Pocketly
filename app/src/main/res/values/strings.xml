@@ -408,21 +408,14 @@
     <string name="stat_pick_day_hint">Chạm vào một ngày để xem lịch sử thu chi</string>
     <string name="stat_pick_day_empty">Không có giao dịch trong ngày này</string>
 
-    <!-- Biểu đồ bổ sung trong Thống kê -->
-    <string name="stat_tab_rank">Xếp hạng</string>
-    <string name="stat_tab_weekday">Theo thứ</string>
-    <string name="stat_tab_wallet">Theo ví</string>
-    <string name="stat_rank_title">Xếp hạng danh mục</string>
-    <string name="stat_rank_hint">So sánh trực quan số tiền giữa các danh mục</string>
-    <string name="stat_weekday_title">Chi tiêu theo ngày trong tuần</string>
-    <string name="stat_weekday_peak_format">Chi mạnh nhất vào %1$s (%2$s)</string>
-    <string name="stat_wallet_title">Thu – Chi theo từng ví</string>
-    <string name="stat_wallet_top_format">Ví hoạt động nhiều nhất: %1$s (%2$d giao dịch)</string>
-    <string name="stat_tab_cashflow">Thu – Chi</string>
-    <string name="stat_tab_balance">Số dư</string>
-    <string name="stat_tab_habits">Thói quen</string>
-    <string name="stat_style_pie">Tròn</string>
-    <string name="stat_style_bar">Cột</string>
+    <!-- Kiểu biểu đồ trong Thống kê -->
+    <string name="stat_chart_pie">Tròn</string>
+    <string name="stat_chart_bar">Cột dọc</string>
+    <string name="stat_chart_hbar">Cột ngang</string>
+    <string name="stat_chart_line">Đường</string>
+    <string name="stat_hbar_title">Biểu đồ cột ngang theo danh mục</string>
+    <string name="stat_bar_title_day_format">Thu – Chi 7 ngày đến %1$s</string>
+    <string name="stat_bar_title_month_format">Thu – Chi 6 tháng đến %1$s</string>
     <string name="stat_net_diff_period">Chênh lệch trong kỳ</string>
     <string name="stat_opening_period">Đầu kỳ</string>
     <string name="stat_closing_period">Cuối kỳ</string>
