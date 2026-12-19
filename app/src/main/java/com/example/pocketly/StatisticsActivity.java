@@ -191,6 +191,7 @@ public class StatisticsActivity extends AppCompatActivity {
         int grey500 = ContextCompat.getColor(this, R.color.grey_500);
         int grey100 = ContextCompat.getColor(this, R.color.grey_100);
         int grey900 = ContextCompat.getColor(this, R.color.grey_900);
+        int grey0 = ContextCompat.getColor(this, R.color.grey_0);
 
         pieChart.getDescription().setEnabled(false);
         pieChart.getLegend().setEnabled(false);
@@ -198,7 +199,7 @@ public class StatisticsActivity extends AppCompatActivity {
         pieChart.setDrawHoleEnabled(true);
         pieChart.setHoleRadius(56f);
         pieChart.setTransparentCircleRadius(61f);
-        pieChart.setHoleColor(Color.WHITE);
+        pieChart.setHoleColor(grey0);
         pieChart.setDrawEntryLabels(false);
         pieChart.setCenterTextColor(grey900);
         pieChart.setCenterTextSize(13f);
@@ -670,7 +671,7 @@ public class StatisticsActivity extends AppCompatActivity {
         dataSet.setColor(primary300);
         dataSet.setLineWidth(2.5f);
         dataSet.setCircleColor(primary300);
-        dataSet.setCircleHoleColor(Color.WHITE);
+        dataSet.setCircleHoleColor(ContextCompat.getColor(this, R.color.grey_0));
         dataSet.setCircleRadius(4f);
         dataSet.setCircleHoleRadius(2f);
         dataSet.setDrawValues(false);

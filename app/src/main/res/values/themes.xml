@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Theme chung của cả app (giao diện sáng theo Figma) -->
-    <style name="Base.Theme.Pocketly" parent="Theme.Material3.Light.NoActionBar">
+    <!-- Theme chung của cả app (hỗ trợ Sáng / Tối theo Figma FinSight) -->
+    <style name="Base.Theme.Pocketly" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_300</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/primary_25</item>

@@ -3,6 +3,8 @@ package com.example.pocketly;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import androidx.appcompat.app.AppCompatDelegate;
+
 /**
  * Lưu và gọi lại thông tin người dùng bằng SharedPreferences.
  * Cách dùng ở mọi màn hình: int userId = Session.getUserId(this);
@@ -24,6 +26,7 @@ public final class Session {
     private static final String KEY_PIN_CODE = "pin_code";
     private static final String KEY_REMINDER_ENABLED = "reminder_enabled";
     private static final String KEY_REMINDER_TIME = "reminder_time";
+    private static final String KEY_DARK_MODE = "dark_mode";
 
     private static SharedPreferences prefs(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
@@ -105,5 +108,21 @@ public final class Session {
 
     public static String getReminderTime(Context context) {
         return prefs(context).getString(KEY_REMINDER_TIME, "21:00");
+    }
+
+    // ---------- Chế độ tối (Dark Mode) ----------
+
+    public static void saveDarkMode(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_DARK_MODE, enabled).apply();
+    }
+
+    public static boolean isDarkMode(Context context) {
+        return prefs(context).getBoolean(KEY_DARK_MODE, false);
+    }
+
+    public static void applyDarkMode(Context context) {
+        AppCompatDelegate.setDefaultNightMode(isDarkMode(context)
+                ? AppCompatDelegate.MODE_NIGHT_YES
+                : AppCompatDelegate.MODE_NIGHT_NO);
     }
 }

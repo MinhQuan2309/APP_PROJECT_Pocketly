@@ -388,4 +388,9 @@
     <string name="stat_bar_title_year">Thu – Chi 12 tháng năm %1$d</string>
     <string name="stat_balance_delta_format">Biến động trong kỳ: %1$s</string>
     <string name="stat_close">Đóng</string>
+
+    <!-- Chế độ tối (Dark Mode) -->
+    <string name="settings_section_display">Giao diện</string>
+    <string name="settings_dark_mode_title">Chế độ tối</string>
+    <string name="settings_dark_mode_desc">Dùng giao diện nền tối bảo vệ mắt ban đêm</string>
 </resources>

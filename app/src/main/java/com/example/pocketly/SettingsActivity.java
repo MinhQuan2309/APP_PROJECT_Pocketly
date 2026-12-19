@@ -24,7 +24,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     private static final int REQUEST_NOTIFICATION = 100;
 
-    private MaterialSwitch switchPin, switchReminder;
+    private MaterialSwitch switchDarkMode, switchPin, switchReminder;
     private LinearLayout rowChangePin;
     private TextView tvReminderTime;
 
@@ -34,6 +34,7 @@ public class SettingsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
 
         ImageButton btnBack = findViewById(R.id.btnBack);
+        switchDarkMode = findViewById(R.id.switchDarkMode);
         switchPin = findViewById(R.id.switchPin);
         rowChangePin = findViewById(R.id.rowChangePin);
         switchReminder = findViewById(R.id.switchReminder);
@@ -41,6 +42,11 @@ public class SettingsActivity extends AppCompatActivity {
         LinearLayout rowReminderTime = findViewById(R.id.rowReminderTime);
 
         btnBack.setOnClickListener(v -> finish());
+
+        switchDarkMode.setOnClickListener(v -> {
+            Session.saveDarkMode(this, switchDarkMode.isChecked());
+            Session.applyDarkMode(this);
+        });
 
         // ----- Khoá ứng dụng -----
         // Dùng setOnClickListener (không dùng setOnCheckedChangeListener) để chỉ chạy khi
@@ -74,6 +80,7 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void refresh() {
+        switchDarkMode.setChecked(Session.isDarkMode(this));
         boolean pinOn = Session.isPinEnabled(this);
         switchPin.setChecked(pinOn);
         rowChangePin.setVisibility(pinOn ? View.VISIBLE : View.GONE);
