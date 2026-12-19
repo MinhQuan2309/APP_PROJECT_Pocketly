@@ -54,6 +54,7 @@ public class StatisticsActivity extends AppCompatActivity {
     private StatisticsRepository repository;
     private CategoryStatAdapter categoryAdapter;
 
+    private ChipGroup chipGroupPeriod;
     private TextView tvMonthLabel;
     private TextView tvStatIncome;
     private TextView tvStatExpense;
@@ -144,6 +145,7 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private void bindViews() {
+        chipGroupPeriod = findViewById(R.id.chipGroupPeriod);
         tvMonthLabel = findViewById(R.id.tvMonthLabel);
         tvStatIncome = findViewById(R.id.tvStatIncome);
         tvStatExpense = findViewById(R.id.tvStatExpense);
@@ -274,7 +276,6 @@ public class StatisticsActivity extends AppCompatActivity {
             }
         });
 
-        ChipGroup chipGroupPeriod = findViewById(R.id.chipGroupPeriod);
         if (periodMode == StatisticsRepository.PERIOD_DAY) {
             chipGroupPeriod.check(R.id.chipPeriodDay);
         } else if (periodMode == StatisticsRepository.PERIOD_YEAR) {
@@ -331,11 +332,29 @@ public class StatisticsActivity extends AppCompatActivity {
         int userId = CategoryRepository.resolveUserId(this);
         PeriodPickerDialog.show(this, repository, userId, periodMode,
                 selectedYear, selectedMonth, selectedDay,
-                (year, month, day) -> {
-                    selectedYear = year;
-                    selectedMonth = month;
-                    selectedDay = day;
-                    refreshAll();
+                new PeriodPickerDialog.Callbacks() {
+                    @Override
+                    public void onPeriodSelected(int targetPeriodMode, int year, int month, int day) {
+                        selectedYear = year;
+                        selectedMonth = month;
+                        selectedDay = day;
+                        if (periodMode != targetPeriodMode) {
+                            periodMode = targetPeriodMode;
+                            int chipId = targetPeriodMode == StatisticsRepository.PERIOD_DAY
+                                    ? R.id.chipPeriodDay
+                                    : (targetPeriodMode == StatisticsRepository.PERIOD_YEAR
+                                    ? R.id.chipPeriodYear
+                                    : R.id.chipPeriodMonth);
+                            chipGroupPeriod.check(chipId);
+                        } else {
+                            refreshAll();
+                        }
+                    }
+
+                    @Override
+                    public void onTransactionClicked(int transactionId) {
+                        openTransactionDetail(transactionId);
+                    }
                 });
     }
 

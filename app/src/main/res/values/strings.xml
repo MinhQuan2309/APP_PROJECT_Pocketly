@@ -402,4 +402,9 @@
     <string name="stat_legend_has_income">Có thu</string>
     <string name="stat_legend_has_expense">Có chi</string>
     <string name="stat_month_short_format">Thg %1$d</string>
+    <string name="stat_pick_view_month">Xem cả tháng</string>
+    <string name="stat_pick_view_year">Xem cả năm</string>
+    <string name="stat_pick_view_day">Xem thống kê ngày</string>
+    <string name="stat_pick_day_hint">Chạm vào một ngày để xem lịch sử thu chi</string>
+    <string name="stat_pick_day_empty">Không có giao dịch trong ngày này</string>
 </resources>

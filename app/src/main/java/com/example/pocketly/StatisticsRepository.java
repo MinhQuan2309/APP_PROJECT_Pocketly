@@ -82,6 +82,27 @@ public class StatisticsRepository {
         }
     }
 
+    public static class DayTxItem {
+        public final int id;
+        public final String type;
+        public final long amount;
+        public final String categoryName;
+        public final String categoryColor;
+        public final String note;
+        public final String walletName;
+
+        public DayTxItem(int id, String type, long amount, String categoryName,
+                         String categoryColor, String note, String walletName) {
+            this.id = id;
+            this.type = type;
+            this.amount = amount;
+            this.categoryName = categoryName;
+            this.categoryColor = categoryColor;
+            this.note = note;
+            this.walletName = walletName;
+        }
+    }
+
     public static class PeriodInsights {
         public long income;
         public long expense;
@@ -422,6 +443,34 @@ public class StatisticsRepository {
         }
 
         return new BalanceTrend(openingBalance, running, true, points);
+    }
+
+    /** Lấy toàn bộ giao dịch thu/chi của một ngày cụ thể để hiển thị ngay trong lịch. */
+    public List<DayTxItem> getTransactionsForDay(int userId, int year, int month1To12, int day) {
+        String iso = formatIsoDate(year, month1To12, day);
+        SQLiteDatabase db = DatabaseHelper.open(context);
+        List<DayTxItem> list = new ArrayList<>();
+        String sql = "SELECT t.id, t.type, t.amount, COALESCE(c.name, 'Khác'), c.color, "
+                + "t.note, COALESCE(w.name, '') "
+                + "FROM transactions t "
+                + "LEFT JOIN categories c ON c.id = t.category_id AND c.user_id = t.user_id "
+                + "LEFT JOIN wallets w ON w.id = t.wallet_id AND w.user_id = t.user_id "
+                + "WHERE t.user_id = ? AND substr(t.date, 1, 10) = ? "
+                + "ORDER BY t.id DESC";
+        try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(userId), iso})) {
+            while (c.moveToNext()) {
+                list.add(new DayTxItem(
+                        c.getInt(0),
+                        c.getString(1),
+                        c.getLong(2),
+                        c.getString(3),
+                        c.getString(4),
+                        c.getString(5),
+                        c.getString(6)
+                ));
+            }
+        }
+        return list;
     }
 
     /** Đánh dấu ngày trong tháng (1..31) có thu/chi để hiển thị chấm trên lịch. */
