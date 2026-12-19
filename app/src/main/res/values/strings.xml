@@ -418,4 +418,13 @@
     <string name="stat_weekday_peak_format">Chi mạnh nhất vào %1$s (%2$s)</string>
     <string name="stat_wallet_title">Thu – Chi theo từng ví</string>
     <string name="stat_wallet_top_format">Ví hoạt động nhiều nhất: %1$s (%2$d giao dịch)</string>
+    <string name="stat_tab_cashflow">Thu – Chi</string>
+    <string name="stat_tab_balance">Số dư</string>
+    <string name="stat_tab_habits">Thói quen</string>
+    <string name="stat_style_pie">Tròn</string>
+    <string name="stat_style_bar">Cột</string>
+    <string name="stat_net_diff_period">Chênh lệch trong kỳ</string>
+    <string name="stat_opening_period">Đầu kỳ</string>
+    <string name="stat_closing_period">Cuối kỳ</string>
+    <string name="stat_no_period_data">Chưa có giao dịch trong kỳ này</string>
 </resources>

@@ -48,13 +48,15 @@ public class StatisticsActivity extends AppCompatActivity {
     private static final String STATE_PERIOD = "state_period";
     private static final String STATE_TAB = "state_tab";
     private static final String STATE_PIE_TYPE = "state_pie_type";
+    private static final String STATE_CAT_STYLE = "state_cat_style";
 
     private static final int CHART_PIE = 0;
     private static final int CHART_BAR = 1;
     private static final int CHART_LINE = 2;
-    private static final int CHART_RANK = 3;
-    private static final int CHART_WEEKDAY = 4;
-    private static final int CHART_WALLET = 5;
+    private static final int CHART_HABITS = 3;
+
+    private static final int CAT_STYLE_PIE = 0;
+    private static final int CAT_STYLE_BAR = 1;
 
     private static final String[] WEEKDAY_LABELS = {"T2", "T3", "T4", "T5", "T6", "T7", "CN"};
 
@@ -80,11 +82,10 @@ public class StatisticsActivity extends AppCompatActivity {
     private View layoutPieSection;
     private View layoutBarSection;
     private View layoutLineSection;
-    private View layoutRankSection;
-    private View layoutWeekdaySection;
-    private View layoutWalletSection;
+    private View layoutHabitsSection;
 
     private PieChart pieChart;
+    private HorizontalBarChart rankBarChart;
     private TextView tvPieEmpty;
     private TextView tvPieDetailsHeader;
     private TextView tvPieDetailsHint;
@@ -101,9 +102,6 @@ public class StatisticsActivity extends AppCompatActivity {
     private TextView tvClosingBalance;
     private TextView tvBalanceDelta;
 
-    private HorizontalBarChart rankBarChart;
-    private TextView tvRankEmpty;
-
     private BarChart weekdayBarChart;
     private TextView tvWeekdayPeak;
     private TextView tvWeekdayEmpty;
@@ -118,6 +116,7 @@ public class StatisticsActivity extends AppCompatActivity {
     private int periodMode = StatisticsRepository.PERIOD_MONTH;
     private int selectedTab = CHART_PIE;
     private String pieType = StatisticsRepository.TYPE_EXPENSE;
+    private int categoryChartStyle = CAT_STYLE_PIE;
     private int topExpenseTxId = -1;
 
     @Override
@@ -138,6 +137,7 @@ public class StatisticsActivity extends AppCompatActivity {
             periodMode = savedInstanceState.getInt(STATE_PERIOD, StatisticsRepository.PERIOD_MONTH);
             selectedTab = savedInstanceState.getInt(STATE_TAB, CHART_PIE);
             pieType = savedInstanceState.getString(STATE_PIE_TYPE, StatisticsRepository.TYPE_EXPENSE);
+            categoryChartStyle = savedInstanceState.getInt(STATE_CAT_STYLE, CAT_STYLE_PIE);
         }
 
         repository = new StatisticsRepository(this);
@@ -162,6 +162,7 @@ public class StatisticsActivity extends AppCompatActivity {
         outState.putInt(STATE_PERIOD, periodMode);
         outState.putInt(STATE_TAB, selectedTab);
         outState.putString(STATE_PIE_TYPE, pieType);
+        outState.putInt(STATE_CAT_STYLE, categoryChartStyle);
     }
 
     private void bindViews() {
@@ -184,11 +185,10 @@ public class StatisticsActivity extends AppCompatActivity {
         layoutPieSection = findViewById(R.id.layoutPieSection);
         layoutBarSection = findViewById(R.id.layoutBarSection);
         layoutLineSection = findViewById(R.id.layoutLineSection);
-        layoutRankSection = findViewById(R.id.layoutRankSection);
-        layoutWeekdaySection = findViewById(R.id.layoutWeekdaySection);
-        layoutWalletSection = findViewById(R.id.layoutWalletSection);
+        layoutHabitsSection = findViewById(R.id.layoutHabitsSection);
 
         pieChart = findViewById(R.id.pieChart);
+        rankBarChart = findViewById(R.id.rankBarChart);
         tvPieEmpty = findViewById(R.id.tvPieEmpty);
         tvPieDetailsHeader = findViewById(R.id.tvPieDetailsHeader);
         tvPieDetailsHint = findViewById(R.id.tvPieDetailsHint);
@@ -204,9 +204,6 @@ public class StatisticsActivity extends AppCompatActivity {
         tvOpeningBalance = findViewById(R.id.tvOpeningBalance);
         tvClosingBalance = findViewById(R.id.tvClosingBalance);
         tvBalanceDelta = findViewById(R.id.tvBalanceDelta);
-
-        rankBarChart = findViewById(R.id.rankBarChart);
-        tvRankEmpty = findViewById(R.id.tvRankEmpty);
 
         weekdayBarChart = findViewById(R.id.weekdayBarChart);
         tvWeekdayPeak = findViewById(R.id.tvWeekdayPeak);
@@ -374,16 +371,12 @@ public class StatisticsActivity extends AppCompatActivity {
         ChipGroup chipGroupChart = findViewById(R.id.chipGroupChart);
         chipGroupChart.check(chartChipIdFor(selectedTab));
         chipGroupChart.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.contains(R.id.chipRank)) {
-                selectedTab = CHART_RANK;
-            } else if (checkedIds.contains(R.id.chipBar)) {
+            if (checkedIds.contains(R.id.chipBar)) {
                 selectedTab = CHART_BAR;
             } else if (checkedIds.contains(R.id.chipLine)) {
                 selectedTab = CHART_LINE;
-            } else if (checkedIds.contains(R.id.chipWeekday)) {
-                selectedTab = CHART_WEEKDAY;
-            } else if (checkedIds.contains(R.id.chipWallet)) {
-                selectedTab = CHART_WALLET;
+            } else if (checkedIds.contains(R.id.chipHabits)) {
+                selectedTab = CHART_HABITS;
             } else {
                 selectedTab = CHART_PIE;
             }
@@ -392,42 +385,27 @@ public class StatisticsActivity extends AppCompatActivity {
         });
 
         ChipGroup chipGroupPieType = findViewById(R.id.chipGroupPieType);
-        ChipGroup chipGroupRankType = findViewById(R.id.chipGroupRankType);
-        boolean isIncomeType = StatisticsRepository.TYPE_INCOME.equals(pieType);
-        chipGroupPieType.check(isIncomeType ? R.id.chipPieIncome : R.id.chipPieExpense);
-        chipGroupRankType.check(isIncomeType ? R.id.chipRankIncome : R.id.chipRankExpense);
-
+        chipGroupPieType.check(StatisticsRepository.TYPE_INCOME.equals(pieType)
+                ? R.id.chipPieIncome : R.id.chipPieExpense);
         chipGroupPieType.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            String next = checkedIds.contains(R.id.chipPieIncome)
+            pieType = checkedIds.contains(R.id.chipPieIncome)
                     ? StatisticsRepository.TYPE_INCOME
                     : StatisticsRepository.TYPE_EXPENSE;
-            if (!next.equals(pieType)) {
-                pieType = next;
-                chipGroupRankType.check(StatisticsRepository.TYPE_INCOME.equals(pieType)
-                        ? R.id.chipRankIncome : R.id.chipRankExpense);
-            }
-            loadPieChart(CategoryRepository.resolveUserId(this));
+            loadCategorySection(CategoryRepository.resolveUserId(this));
         });
 
-        chipGroupRankType.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            String next = checkedIds.contains(R.id.chipRankIncome)
-                    ? StatisticsRepository.TYPE_INCOME
-                    : StatisticsRepository.TYPE_EXPENSE;
-            if (!next.equals(pieType)) {
-                pieType = next;
-                chipGroupPieType.check(StatisticsRepository.TYPE_INCOME.equals(pieType)
-                        ? R.id.chipPieIncome : R.id.chipPieExpense);
-            }
-            loadRankChart(CategoryRepository.resolveUserId(this));
+        ChipGroup chipGroupStyle = findViewById(R.id.chipGroupCategoryStyle);
+        chipGroupStyle.check(categoryChartStyle == CAT_STYLE_BAR ? R.id.chipStyleBar : R.id.chipStylePie);
+        chipGroupStyle.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            categoryChartStyle = checkedIds.contains(R.id.chipStyleBar) ? CAT_STYLE_BAR : CAT_STYLE_PIE;
+            loadCategorySection(CategoryRepository.resolveUserId(this));
         });
     }
 
     private int chartChipIdFor(int tab) {
-        if (tab == CHART_RANK) return R.id.chipRank;
         if (tab == CHART_BAR) return R.id.chipBar;
         if (tab == CHART_LINE) return R.id.chipLine;
-        if (tab == CHART_WEEKDAY) return R.id.chipWeekday;
-        if (tab == CHART_WALLET) return R.id.chipWallet;
+        if (tab == CHART_HABITS) return R.id.chipHabits;
         return R.id.chipPie;
     }
 
@@ -476,11 +454,9 @@ public class StatisticsActivity extends AppCompatActivity {
 
     private void applySelectedTabVisibility() {
         layoutPieSection.setVisibility(selectedTab == CHART_PIE ? View.VISIBLE : View.GONE);
-        layoutRankSection.setVisibility(selectedTab == CHART_RANK ? View.VISIBLE : View.GONE);
         layoutBarSection.setVisibility(selectedTab == CHART_BAR ? View.VISIBLE : View.GONE);
         layoutLineSection.setVisibility(selectedTab == CHART_LINE ? View.VISIBLE : View.GONE);
-        layoutWeekdaySection.setVisibility(selectedTab == CHART_WEEKDAY ? View.VISIBLE : View.GONE);
-        layoutWalletSection.setVisibility(selectedTab == CHART_WALLET ? View.VISIBLE : View.GONE);
+        layoutHabitsSection.setVisibility(selectedTab == CHART_HABITS ? View.VISIBLE : View.GONE);
     }
 
     private void refreshAll() {
@@ -511,16 +487,13 @@ public class StatisticsActivity extends AppCompatActivity {
         renderInsightsCard(info);
 
         if (selectedTab == CHART_PIE) {
-            loadPieChart(userId);
-        } else if (selectedTab == CHART_RANK) {
-            loadRankChart(userId);
+            loadCategorySection(userId);
         } else if (selectedTab == CHART_BAR) {
             loadBarChart(userId);
         } else if (selectedTab == CHART_LINE) {
             loadLineChart(userId);
-        } else if (selectedTab == CHART_WEEKDAY) {
-            loadWeekdayChart(userId);
         } else {
+            loadWeekdayChart(userId);
             loadWalletChart(userId);
         }
     }
@@ -586,13 +559,15 @@ public class StatisticsActivity extends AppCompatActivity {
         }
     }
 
-    private void loadPieChart(int userId) {
+    private void loadCategorySection(int userId) {
         List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
                 userId, periodMode, selectedYear, selectedMonth, selectedDay, pieType);
 
         if (slices.isEmpty()) {
             pieChart.clear();
+            rankBarChart.clear();
             pieChart.setVisibility(View.GONE);
+            rankBarChart.setVisibility(View.GONE);
             tvPieEmpty.setVisibility(View.VISIBLE);
             tvPieDetailsHeader.setVisibility(View.GONE);
             tvPieDetailsHint.setVisibility(View.GONE);
@@ -601,13 +576,24 @@ public class StatisticsActivity extends AppCompatActivity {
             return;
         }
 
-        pieChart.setVisibility(View.VISIBLE);
         tvPieEmpty.setVisibility(View.GONE);
         tvPieDetailsHeader.setVisibility(View.VISIBLE);
         tvPieDetailsHint.setVisibility(View.VISIBLE);
         rvCategoryStats.setVisibility(View.VISIBLE);
         categoryAdapter.submitList(slices);
 
+        if (categoryChartStyle == CAT_STYLE_BAR) {
+            pieChart.setVisibility(View.GONE);
+            rankBarChart.setVisibility(View.VISIBLE);
+            renderRankChart(slices);
+        } else {
+            rankBarChart.setVisibility(View.GONE);
+            pieChart.setVisibility(View.VISIBLE);
+            renderPieChart(slices);
+        }
+    }
+
+    private void renderPieChart(List<StatisticsRepository.CategorySlice> slices) {
         List<PieEntry> entries = new ArrayList<>();
         List<Integer> colors = new ArrayList<>();
         long total = 0L;
@@ -818,20 +804,7 @@ public class StatisticsActivity extends AppCompatActivity {
         lineChart.invalidate();
     }
 
-    private void loadRankChart(int userId) {
-        List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
-                userId, periodMode, selectedYear, selectedMonth, selectedDay, pieType);
-
-        if (slices.isEmpty()) {
-            rankBarChart.clear();
-            rankBarChart.setVisibility(View.GONE);
-            tvRankEmpty.setVisibility(View.VISIBLE);
-            return;
-        }
-
-        rankBarChart.setVisibility(View.VISIBLE);
-        tvRankEmpty.setVisibility(View.GONE);
-
+    private void renderRankChart(List<StatisticsRepository.CategorySlice> slices) {
         // HorizontalBarChart vẽ từ dưới lên nên đảo ngược để danh mục lớn nhất nằm trên cùng.
         int n = slices.size();
         List<BarEntry> entries = new ArrayList<>();
@@ -844,7 +817,7 @@ public class StatisticsActivity extends AppCompatActivity {
             labels.add(slice.name);
         }
 
-        int chartHeightDp = Math.max(200, n * 44 + 48);
+        int chartHeightDp = Math.max(190, n * 42 + 44);
         ViewGroup.LayoutParams lp = rankBarChart.getLayoutParams();
         lp.height = Math.round(chartHeightDp * getResources().getDisplayMetrics().density);
         rankBarChart.setLayoutParams(lp);
