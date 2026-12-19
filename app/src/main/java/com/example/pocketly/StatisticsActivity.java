@@ -1,19 +1,26 @@
 package com.example.pocketly;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.github.mikephil.charting.charts.BarChart;
 import com.github.mikephil.charting.charts.HorizontalBarChart;
@@ -737,20 +744,57 @@ public class StatisticsActivity extends AppCompatActivity {
                 userId, targetMode, selectedYear, selectedMonth, selectedDay, pieType, slice.categoryId);
         if (txs.isEmpty()) return;
 
-        String[] lines = new String[txs.size()];
-        for (int i = 0; i < txs.size(); i++) {
-            StatisticsRepository.CategoryTxItem tx = txs.get(i);
-            String desc = (tx.note != null && !tx.note.trim().isEmpty()) ? tx.note.trim() : slice.name;
-            String walletPart = !tx.walletName.isEmpty() ? " (" + tx.walletName + ")" : "";
-            lines[i] = StatisticsRepository.formatDayMonth(tx.date) + " · " + desc + walletPart
-                    + "\n" + Money.format(tx.amount);
+        LayoutInflater inflater = LayoutInflater.from(this);
+        View root = inflater.inflate(R.layout.dialog_category_transactions, null);
+
+        int catColor = CategoryRepository.parseColor(slice.color);
+        View flIconBg = root.findViewById(R.id.flDialogCatIconBg);
+        ImageView ivIcon = root.findViewById(R.id.ivDialogCatIcon);
+        flIconBg.setBackgroundTintList(ColorStateList.valueOf(ColorUtils.setAlphaComponent(catColor, 38)));
+        ivIcon.setImageResource(CategoryRepository.getIconResId(slice.icon));
+        ivIcon.setImageTintList(ColorStateList.valueOf(catColor));
+
+        ((TextView) root.findViewById(R.id.tvDialogCatName)).setText(slice.name);
+        String periodText = targetMode == StatisticsRepository.PERIOD_DAY
+                ? StatisticsRepository.formatDayDisplay(selectedYear, selectedMonth, selectedDay)
+                : (targetMode == StatisticsRepository.PERIOD_YEAR
+                ? StatisticsRepository.formatYearDisplay(selectedYear)
+                : StatisticsRepository.formatMonthDisplay(selectedYear, selectedMonth));
+        ((TextView) root.findViewById(R.id.tvDialogCatMeta)).setText(
+                getString(R.string.stat_tx_total_format, txs.size()) + " · " + periodText);
+
+        boolean isIncome = StatisticsRepository.TYPE_INCOME.equals(pieType);
+        int amountColor = ContextCompat.getColor(this, isIncome ? R.color.success_300 : R.color.error_300);
+        TextView tvTotal = root.findViewById(R.id.tvDialogCatTotal);
+        tvTotal.setText(Money.formatSigned(isIncome ? slice.total : -slice.total));
+        tvTotal.setTextColor(amountColor);
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setView(root)
+                .create();
+
+        LinearLayout listContainer = root.findViewById(R.id.layoutDialogTxList);
+        for (StatisticsRepository.CategoryTxItem tx : txs) {
+            View row = inflater.inflate(R.layout.item_category_tx, listContainer, false);
+            String title = (tx.note != null && !tx.note.trim().isEmpty()) ? tx.note.trim() : slice.name;
+            String sub = StatisticsRepository.formatDayMonth(tx.date)
+                    + (!tx.walletName.isEmpty() ? " · " + tx.walletName : "");
+
+            ((TextView) row.findViewById(R.id.tvTxTitle)).setText(title);
+            ((TextView) row.findViewById(R.id.tvTxSub)).setText(sub);
+            TextView tvAmount = row.findViewById(R.id.tvTxAmount);
+            tvAmount.setText(Money.formatSigned(isIncome ? tx.amount : -tx.amount));
+            tvAmount.setTextColor(amountColor);
+
+            row.setOnClickListener(v -> {
+                dialog.dismiss();
+                openTransactionDetail(tx.id);
+            });
+            listContainer.addView(row);
         }
 
-        new AlertDialog.Builder(this)
-                .setTitle(slice.name + " · " + Money.format(slice.total))
-                .setItems(lines, (dialog, which) -> openTransactionDetail(txs.get(which).id))
-                .setPositiveButton(R.string.stat_close, null)
-                .show();
+        root.findViewById(R.id.btnDialogClose).setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 
     private void openTransactionDetail(int transactionId) {
