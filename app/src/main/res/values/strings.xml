@@ -407,4 +407,15 @@
     <string name="stat_pick_view_day">Xem thống kê ngày</string>
     <string name="stat_pick_day_hint">Chạm vào một ngày để xem lịch sử thu chi</string>
     <string name="stat_pick_day_empty">Không có giao dịch trong ngày này</string>
+
+    <!-- Biểu đồ bổ sung trong Thống kê -->
+    <string name="stat_tab_rank">Xếp hạng</string>
+    <string name="stat_tab_weekday">Theo thứ</string>
+    <string name="stat_tab_wallet">Theo ví</string>
+    <string name="stat_rank_title">Xếp hạng danh mục</string>
+    <string name="stat_rank_hint">So sánh trực quan số tiền giữa các danh mục</string>
+    <string name="stat_weekday_title">Chi tiêu theo ngày trong tuần</string>
+    <string name="stat_weekday_peak_format">Chi mạnh nhất vào %1$s (%2$s)</string>
+    <string name="stat_wallet_title">Thu – Chi theo từng ví</string>
+    <string name="stat_wallet_top_format">Ví hoạt động nhiều nhất: %1$s (%2$d giao dịch)</string>
 </resources>
