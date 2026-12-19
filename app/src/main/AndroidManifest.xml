@@ -72,6 +72,9 @@
         <activity
             android:name=".WalletEditActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".WalletTransferActivity"
+            android:windowSoftInputMode="adjustResize" />
         <!-- Giao dịch: thêm/sửa, chi tiết, định kỳ (T1-T6, Thiện) -->
         <activity
             android:name=".TransactionEditActivity"

@@ -8,16 +8,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Truy vấn bảng wallets và tính số dư động từ transactions (H3).
- * Số dư ví = initial_balance + tổng thu (income) - tổng chi (expense).
+ * Truy vấn bảng wallets, wallet_transfers và tính số dư động (H3).
+ * Số dư ví = initial_balance + tổng thu - tổng chi + nhận chuyển khoản - chuyển đi.
  */
 public class WalletRepository {
 
     private static final String BALANCE_EXPR =
-            "w.initial_balance + COALESCE(SUM(CASE "
-                    + "WHEN t.type = 'income' THEN t.amount "
-                    + "WHEN t.type = 'expense' THEN -t.amount "
-                    + "ELSE 0 END), 0)";
+            "w.initial_balance "
+                    + "+ COALESCE((SELECT SUM(CASE WHEN t.type = 'income' THEN t.amount "
+                    + "WHEN t.type = 'expense' THEN -t.amount ELSE 0 END) "
+                    + "FROM transactions t WHERE t.wallet_id = w.id AND t.user_id = w.user_id), 0) "
+                    + "+ COALESCE((SELECT SUM(wt.amount) FROM wallet_transfers wt "
+                    + "WHERE wt.to_wallet_id = w.id AND wt.user_id = w.user_id), 0) "
+                    + "- COALESCE((SELECT SUM(wt.amount) FROM wallet_transfers wt "
+                    + "WHERE wt.from_wallet_id = w.id AND wt.user_id = w.user_id), 0)";
 
     private final Context context;
 
@@ -50,10 +54,7 @@ public class WalletRepository {
     /** Tính số dư hiện tại của một ví cho cả nhóm gọi. */
     public long getBalance(int walletId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
-        String sql = "SELECT w.initial_balance + COALESCE(("
-                + "SELECT SUM(CASE WHEN type = 'income' THEN amount WHEN type = 'expense' THEN -amount ELSE 0 END) "
-                + "FROM transactions WHERE wallet_id = w.id AND user_id = w.user_id), 0) "
-                + "FROM wallets w WHERE w.id = ?";
+        String sql = "SELECT " + BALANCE_EXPR + " FROM wallets w WHERE w.id = ?";
         try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(walletId)})) {
             return c.moveToFirst() ? c.getLong(0) : 0L;
         }
@@ -61,16 +62,13 @@ public class WalletRepository {
 
     public long getBalance(int walletId, int userId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
-        String sql = "SELECT w.initial_balance + COALESCE(("
-                + "SELECT SUM(CASE WHEN type = 'income' THEN amount WHEN type = 'expense' THEN -amount ELSE 0 END) "
-                + "FROM transactions WHERE wallet_id = w.id AND user_id = w.user_id), 0) "
-                + "FROM wallets w WHERE w.id = ? AND w.user_id = ?";
+        String sql = "SELECT " + BALANCE_EXPR + " FROM wallets w WHERE w.id = ? AND w.user_id = ?";
         try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(walletId), String.valueOf(userId)})) {
             return c.moveToFirst() ? c.getLong(0) : 0L;
         }
     }
 
-    /** Tính tổng số dư tất cả ví của người dùng cho cả nhóm gọi. */
+    /** Tính tổng số dư tất cả ví của người dùng (chuyển tiền nội bộ triệt tiêu nhau). */
     public long getTotalBalance(int userId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         String sql = "SELECT COALESCE((SELECT SUM(initial_balance) FROM wallets WHERE user_id = ?), 0) "
@@ -95,11 +93,7 @@ public class WalletRepository {
         SQLiteDatabase db = DatabaseHelper.open(context);
         List<Wallet> list = new ArrayList<>();
         String sql = "SELECT w.id, w.user_id, w.name, w.type, w.initial_balance, " + BALANCE_EXPR + " "
-                + "FROM wallets w "
-                + "LEFT JOIN transactions t ON t.wallet_id = w.id AND t.user_id = w.user_id "
-                + "WHERE w.user_id = ? "
-                + "GROUP BY w.id "
-                + "ORDER BY w.id ASC";
+                + "FROM wallets w WHERE w.user_id = ? ORDER BY w.id ASC";
         try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(userId)})) {
             while (c.moveToNext()) {
                 list.add(readRow(c));
@@ -111,10 +105,7 @@ public class WalletRepository {
     public Wallet getById(int id, int userId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         String sql = "SELECT w.id, w.user_id, w.name, w.type, w.initial_balance, " + BALANCE_EXPR + " "
-                + "FROM wallets w "
-                + "LEFT JOIN transactions t ON t.wallet_id = w.id AND t.user_id = w.user_id "
-                + "WHERE w.id = ? AND w.user_id = ? "
-                + "GROUP BY w.id";
+                + "FROM wallets w WHERE w.id = ? AND w.user_id = ?";
         try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(id), String.valueOf(userId)})) {
             if (c.moveToFirst()) {
                 return readRow(c);
@@ -160,13 +151,20 @@ public class WalletRepository {
 
     public boolean isUsed(int walletId, int userId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
-        String[] args = {String.valueOf(walletId), String.valueOf(userId)};
+        String wid = String.valueOf(walletId);
+        String uid = String.valueOf(userId);
+        String[] args = {wid, uid};
         try (Cursor c = db.rawQuery(
                 "SELECT 1 FROM transactions WHERE wallet_id = ? AND user_id = ? LIMIT 1", args)) {
             if (c.moveToFirst()) return true;
         }
         try (Cursor c = db.rawQuery(
                 "SELECT 1 FROM recurring WHERE wallet_id = ? AND user_id = ? LIMIT 1", args)) {
+            if (c.moveToFirst()) return true;
+        }
+        try (Cursor c = db.rawQuery(
+                "SELECT 1 FROM wallet_transfers WHERE (from_wallet_id = ? OR to_wallet_id = ?) AND user_id = ? LIMIT 1",
+                new String[]{wid, wid, uid})) {
             return c.moveToFirst();
         }
     }
@@ -181,6 +179,55 @@ public class WalletRepository {
                 new Object[]{walletId, userId}
         );
         return true;
+    }
+
+    // ---------- Chuyển tiền giữa các ví ----------
+
+    public void insertTransfer(int userId, int fromWalletId, int toWalletId,
+                               long amount, String date, String note) {
+        SQLiteDatabase db = DatabaseHelper.open(context);
+        String cleanNote = (note == null || note.trim().isEmpty()) ? null : note.trim();
+        db.execSQL(
+                "INSERT INTO wallet_transfers (user_id, from_wallet_id, to_wallet_id, amount, date, note) "
+                        + "VALUES (?, ?, ?, ?, ?, ?)",
+                new Object[]{userId, fromWalletId, toWalletId, amount, date, cleanNote}
+        );
+    }
+
+    public List<WalletTransfer> getTransfers(int userId) {
+        SQLiteDatabase db = DatabaseHelper.open(context);
+        List<WalletTransfer> list = new ArrayList<>();
+        String sql = "SELECT wt.id, wt.user_id, wt.from_wallet_id, wt.to_wallet_id, "
+                + "fw.name, tw.name, wt.amount, wt.date, wt.note "
+                + "FROM wallet_transfers wt "
+                + "INNER JOIN wallets fw ON fw.id = wt.from_wallet_id AND fw.user_id = wt.user_id "
+                + "INNER JOIN wallets tw ON tw.id = wt.to_wallet_id AND tw.user_id = wt.user_id "
+                + "WHERE wt.user_id = ? "
+                + "ORDER BY wt.date DESC, wt.id DESC";
+        try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(userId)})) {
+            while (c.moveToNext()) {
+                WalletTransfer item = new WalletTransfer();
+                item.id = c.getInt(0);
+                item.userId = c.getInt(1);
+                item.fromWalletId = c.getInt(2);
+                item.toWalletId = c.getInt(3);
+                item.fromWalletName = c.getString(4);
+                item.toWalletName = c.getString(5);
+                item.amount = c.getLong(6);
+                item.date = c.getString(7);
+                item.note = c.getString(8);
+                list.add(item);
+            }
+        }
+        return list;
+    }
+
+    public void deleteTransfer(int transferId, int userId) {
+        SQLiteDatabase db = DatabaseHelper.open(context);
+        db.execSQL(
+                "DELETE FROM wallet_transfers WHERE id = ? AND user_id = ?",
+                new Object[]{transferId, userId}
+        );
     }
 
     private Wallet readRow(Cursor c) {
