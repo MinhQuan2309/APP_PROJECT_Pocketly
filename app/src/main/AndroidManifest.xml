@@ -108,6 +108,11 @@
             android:name=".SavingGoalActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ReportActivity" />
+
+        <!-- Quy đổi ngoại tệ nhanh -->
+        <activity
+            android:name=".CurrencyConverterActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

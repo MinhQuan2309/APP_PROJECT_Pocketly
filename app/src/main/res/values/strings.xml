@@ -378,22 +378,8 @@
     <string name="stat_period_day">Ngày</string>
     <string name="stat_period_month">Tháng</string>
     <string name="stat_period_year">Năm</string>
-    <string name="stat_vs_prev">kỳ trước</string>
-    <string name="stat_delta_flat">Bằng kỳ trước</string>
-    <string name="stat_delta_from_zero">Kỳ trước: 0 ₫</string>
     <string name="stat_saving_rate">Tỷ lệ tiết kiệm</string>
-    <string name="stat_avg_per_day">Chi TB / ngày</string>
-    <string name="stat_avg_per_month">Chi TB / tháng</string>
-    <string name="stat_avg_per_tx">Chi TB / giao dịch</string>
-    <string name="stat_tx_count_label">Số giao dịch</string>
     <string name="stat_tx_total_format">%1$d giao dịch</string>
-    <string name="stat_tx_split_format">%1$d thu · %2$d chi</string>
-    <string name="stat_max_expense_label">Khoản chi lớn nhất</string>
-    <string name="stat_none">Chưa có</string>
-    <string name="stat_pie_tap_hint">Chạm vào từng danh mục để xem danh sách giao dịch</string>
-    <string name="stat_bar_title_7days">Thu – Chi 7 ngày gần nhất</string>
-    <string name="stat_bar_title_year">Thu – Chi 12 tháng năm %1$d</string>
-    <string name="stat_balance_delta_format">Biến động trong kỳ: %1$s</string>
     <string name="stat_close">Đóng</string>
 
 
@@ -415,17 +401,80 @@
     <string name="stat_chart_pie">Tròn</string>
     <string name="stat_chart_bar">Cột dọc</string>
     <string name="stat_chart_hbar">Cột ngang</string>
-    <string name="stat_chart_line">Đường</string>
-    <string name="stat_hbar_title">Biểu đồ cột ngang theo danh mục</string>
-    <string name="stat_bar_title_day_format">Thu – Chi 7 ngày đến %1$s</string>
-    <string name="stat_bar_title_month_format">Thu – Chi 6 tháng đến %1$s</string>
-    <string name="stat_net_diff_period">Chênh lệch trong kỳ</string>
-    <string name="stat_opening_period">Đầu kỳ</string>
-    <string name="stat_closing_period">Cuối kỳ</string>
     <string name="stat_no_period_data">Chưa có giao dịch trong kỳ này</string>
     <string name="stat_card_day_title">Thống kê ngày %1$s</string>
     <string name="stat_card_month_title">Thống kê %1$s</string>
     <string name="stat_card_year_title">Thống kê %1$s</string>
     <string name="stat_card_summary_format">Thu %1$s · Chi %2$s</string>
-    <string name="stat_card_balance_format">Đầu kỳ %1$s → Cuối kỳ %2$s (%3$s)</string>
+
+    <!-- Ngân sách Trang chủ & Khoản cố định có sẵn -->
+    <string name="home_budget_title">Ngân sách tháng này</string>
+    <string name="home_budget_empty">Chưa đặt ngân sách tháng này — chạm để thiết lập và theo dõi vượt chi.</string>
+    <string name="home_budget_badge_safe">Trong hạn mức</string>
+    <string name="home_budget_badge_warn">Sắp chạm mức</string>
+    <string name="home_budget_badge_over">Vượt ngân sách</string>
+    <string name="home_budget_badge_none">Thiết lập</string>
+    <string name="home_budget_spent_format">Đã chi %1$s / %2$s</string>
+    <string name="home_budget_over_list_format">Vượt hạn mức: %1$s</string>
+    <string name="home_budget_warn_list_format">Sắp chạm 80%%: %1$s</string>
+    <string name="recurring_summary_expense">Chi cố định / tháng</string>
+    <string name="recurring_summary_income">Thu cố định / tháng</string>
+    <string name="recurring_presets_title">Chọn nhanh khoản cố định có sẵn</string>
+    <string name="recurring_preset_rent">Tiền trọ / nhà</string>
+    <string name="recurring_preset_utilities">Điện nước</string>
+    <string name="recurring_preset_internet">Internet / 4G</string>
+    <string name="recurring_preset_tuition">Học phí</string>
+    <string name="recurring_preset_commute">Gửi xe / Đi lại</string>
+    <string name="recurring_preset_food">Tiền ăn cố định</string>
+    <string name="recurring_preset_service">Dịch vụ / Gym</string>
+    <string name="recurring_preset_salary">Lương / Trợ cấp</string>
+
+    <!-- Ngân sách Ngày / Tháng / Năm & Menu dấu + Trang chủ -->
+    <string name="budget_section_period_type">Kỳ hạn mức</string>
+    <string name="budget_section_period_value">Thời gian áp dụng</string>
+    <string name="budget_total_label_day">Tổng ngân sách ngày</string>
+    <string name="budget_total_label_year">Tổng ngân sách năm</string>
+    <string name="budget_empty_period">Chưa có ngân sách nào trong kỳ này</string>
+    <string name="budget_total_empty_period">Chưa đặt ngân sách cho kỳ này</string>
+    <string name="budget_error_duplicate_period">Danh mục này đã có ngân sách trong kỳ này</string>
+    <string name="quick_add_title">Bạn muốn tạo gì?</string>
+    <string name="quick_add_tx_title">Thêm giao dịch</string>
+    <string name="quick_add_tx_desc">Ghi khoản chi tiêu hoặc thu nhập mới</string>
+    <string name="quick_add_budget_day_title">Ngân sách ngày</string>
+    <string name="quick_add_budget_day_desc">Đặt hạn mức chi tiêu cho từng ngày</string>
+    <string name="quick_add_budget_month_title">Ngân sách tháng</string>
+    <string name="quick_add_budget_month_desc">Đặt hạn mức chi tiêu theo tháng</string>
+    <string name="quick_add_budget_year_title">Ngân sách năm</string>
+    <string name="quick_add_budget_year_desc">Đặt hạn mức chi tiêu cho cả năm</string>
+    <string name="quick_add_recurring_title">Khoản cố định hằng tháng</string>
+    <string name="quick_add_recurring_desc">Cài tự động tiền trọ, điện nước, mạng, lương…</string>
+    <string name="stat_compare_saved">Tiết kiệm</string>
+    <string name="stat_top_expense_title">Top chi tiêu</string>
+    <string name="stat_top_expense_empty">Chưa có khoản chi nào trong kỳ này</string>
+
+    <!-- Quy đổi ngoại tệ nhanh -->
+    <string name="title_currency_converter">Quy đổi ngoại tệ</string>
+    <string name="currency_from_label">Từ tiền tệ</string>
+    <string name="currency_to_label">Sang tiền tệ</string>
+    <string name="currency_amount_hint">Số tiền cần đổi</string>
+    <string name="currency_refresh">Cập nhật tỷ giá</string>
+    <string name="currency_refreshing">Đang cập nhật tỷ giá mới nhất…</string>
+    <string name="currency_refresh_ok">Đã cập nhật tỷ giá trực tuyến</string>
+    <string name="currency_refresh_fail">Không thể tải tỷ giá mới, đang dùng tỷ giá dự phòng</string>
+    <string name="currency_rate_offline">Tỷ giá tham khảo offline (bấm làm mới để cập nhật trực tuyến)</string>
+    <string name="currency_rate_updated_format">Tỷ giá trực tuyến · Cập nhật %1$s</string>
+    <string name="currency_use_for_tx">Dùng số tiền VND để thêm giao dịch</string>
+    <string name="currency_table_title">Bảng tỷ giá tham khảo (theo VND)</string>
+    <string name="currency_table_hint">Chạm vào một ngoại tệ để chọn đổi nhanh sang VND</string>
+    <string name="currency_error_empty">Vui lòng nhập số tiền lớn hơn 0</string>
+    <string name="currency_note_format">Quy đổi %1$s %2$s</string>
+    <string name="quick_add_currency_desc">Đổi USD, EUR, JPY, KRW… sang VND</string>
+
+    <!-- Đổi ảnh đại diện từ thư viện máy (ContentResolver) -->
+    <string name="profile_avatar_change">Đổi ảnh đại diện</string>
+    <string name="profile_avatar_pick">Chọn ảnh từ thư viện</string>
+    <string name="profile_avatar_remove">Xoá ảnh đại diện</string>
+    <string name="profile_avatar_saved">Đã cập nhật ảnh đại diện</string>
+    <string name="profile_avatar_removed">Đã xoá ảnh đại diện</string>
+    <string name="profile_avatar_error">Không đọc được ảnh đã chọn</string>
 </resources>
