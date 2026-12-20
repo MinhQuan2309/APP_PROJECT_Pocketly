@@ -84,30 +84,13 @@ public class HomeRepository {
     }
 
     /**
-     * Lấy danh sách ví cùng số dư hiện tại của từng ví.
-     * Công thức thỏa thuận: initial_balance + tổng thu - tổng chi (kiểu INTEGER / long).
+     * Lấy danh sách ví cùng số dư hiện tại của từng ví (đồng bộ luôn với chuyển tiền giữa ví).
      */
     public List<WalletSummary> getWalletsWithBalance(int userId) {
-        SQLiteDatabase db = DatabaseHelper.open(context);
+        List<Wallet> wallets = new WalletRepository(context).getAll(userId);
         List<WalletSummary> list = new ArrayList<>();
-        String sql = "SELECT w.id, w.name, w.type, "
-                + "w.initial_balance "
-                + "+ COALESCE(SUM(CASE WHEN t.type = 'income' THEN t.amount ELSE 0 END), 0) "
-                + "- COALESCE(SUM(CASE WHEN t.type = 'expense' THEN t.amount ELSE 0 END), 0) AS balance "
-                + "FROM wallets w "
-                + "LEFT JOIN transactions t ON t.wallet_id = w.id AND t.user_id = w.user_id "
-                + "WHERE w.user_id = ? "
-                + "GROUP BY w.id, w.name, w.type, w.initial_balance "
-                + "ORDER BY w.id ASC";
-        try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(userId)})) {
-            while (c.moveToNext()) {
-                list.add(new WalletSummary(
-                        c.getInt(0),
-                        c.getString(1),
-                        c.getString(2),
-                        c.getLong(3)
-                ));
-            }
+        for (Wallet w : wallets) {
+            list.add(new WalletSummary(w.id, w.name, w.type, w.balance));
         }
         return list;
     }

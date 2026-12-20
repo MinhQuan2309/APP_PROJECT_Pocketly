@@ -47,7 +47,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/wallet_total_balance"
-            android:textColor="@color/primary_25" />
+            android:textColor="@color/on_hero_25" />
 
         <TextView
             android:id="@+id/tvTotalBalance"
@@ -63,7 +63,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="@color/primary_50" />
+            android:textColor="@color/on_hero_50" />
     </LinearLayout>
 
     <FrameLayout
@@ -95,15 +95,26 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="horizontal"
         android:paddingStart="20dp"
         android:paddingTop="8dp"
         android:paddingEnd="20dp"
         android:paddingBottom="20dp">
 
         <Button
-            android:id="@+id/btnAddWallet"
-            android:layout_width="match_parent"
+            android:id="@+id/btnTransferWallet"
+            style="@style/Widget.Pocketly.Button.Outline"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:text="@string/wallet_transfer_action" />
+
+        <Button
+            android:id="@+id/btnAddWallet"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="@string/wallet_add" />
     </LinearLayout>
 </LinearLayout>

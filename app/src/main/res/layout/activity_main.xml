@@ -90,7 +90,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/home_total_balance"
-                            android:textColor="@color/primary_25" />
+                            android:textColor="@color/on_hero_25" />
 
                         <ImageButton
                             android:id="@+id/btnToggleBalance"
@@ -100,7 +100,7 @@
                             android:contentDescription="@string/home_toggle_balance"
                             android:padding="6dp"
                             android:src="@drawable/ic_eye"
-                            app:tint="@color/primary_25" />
+                            app:tint="@color/on_hero_25" />
                     </LinearLayout>
 
                     <TextView

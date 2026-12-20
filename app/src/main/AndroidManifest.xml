@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".PocketlyApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -71,6 +72,9 @@
         <activity android:name=".WalletActivity" />
         <activity
             android:name=".WalletEditActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".WalletTransferActivity"
             android:windowSoftInputMode="adjustResize" />
         <!-- Giao dịch: thêm/sửa, chi tiết, định kỳ (T1-T6, Thiện) -->
         <activity

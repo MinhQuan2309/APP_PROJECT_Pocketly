@@ -17,7 +17,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textColor="@color/primary_400" />
+        android:textColor="@color/text_brand" />
 
     <!-- Tổng thu - chi của ngày đó -->
     <TextView

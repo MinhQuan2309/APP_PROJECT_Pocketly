@@ -3,6 +3,8 @@ package com.example.pocketly;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import androidx.appcompat.app.AppCompatDelegate;
+
 /**
  * Lưu và gọi lại thông tin người dùng bằng SharedPreferences.
  * Cách dùng ở mọi màn hình: int userId = Session.getUserId(this);
@@ -24,6 +26,7 @@ public final class Session {
     private static final String KEY_PIN_CODE = "pin_code";
     private static final String KEY_REMINDER_ENABLED = "reminder_enabled";
     private static final String KEY_REMINDER_TIME = "reminder_time";
+    private static final String KEY_THEME_MODE = "theme_mode";
 
     private static SharedPreferences prefs(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
@@ -105,5 +108,20 @@ public final class Session {
 
     public static String getReminderTime(Context context) {
         return prefs(context).getString(KEY_REMINDER_TIME, "21:00");
+    }
+
+    // ---------- Giao diện sáng / tối ----------
+
+    /**
+     * Lưu chế độ hiển thị: một trong AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
+     * MODE_NIGHT_NO (sáng) hoặc MODE_NIGHT_YES (tối).
+     */
+    public static void saveThemeMode(Context context, int mode) {
+        prefs(context).edit().putInt(KEY_THEME_MODE, mode).apply();
+    }
+
+    /** Mặc định theo cài đặt sáng/tối của điện thoại. */
+    public static int getThemeMode(Context context) {
+        return prefs(context).getInt(KEY_THEME_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
     }
 }
