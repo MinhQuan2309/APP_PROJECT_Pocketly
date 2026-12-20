@@ -477,4 +477,22 @@
     <string name="stat_compare_saved">Tiết kiệm</string>
     <string name="stat_top_expense_title">Top chi tiêu</string>
     <string name="stat_top_expense_empty">Chưa có khoản chi nào trong kỳ này</string>
+
+    <!-- Quy đổi ngoại tệ nhanh -->
+    <string name="title_currency_converter">Quy đổi ngoại tệ</string>
+    <string name="currency_from_label">Từ tiền tệ</string>
+    <string name="currency_to_label">Sang tiền tệ</string>
+    <string name="currency_amount_hint">Số tiền cần đổi</string>
+    <string name="currency_refresh">Cập nhật tỷ giá</string>
+    <string name="currency_refreshing">Đang cập nhật tỷ giá mới nhất…</string>
+    <string name="currency_refresh_ok">Đã cập nhật tỷ giá trực tuyến</string>
+    <string name="currency_refresh_fail">Không thể tải tỷ giá mới, đang dùng tỷ giá dự phòng</string>
+    <string name="currency_rate_offline">Tỷ giá tham khảo offline (bấm làm mới để cập nhật trực tuyến)</string>
+    <string name="currency_rate_updated_format">Tỷ giá trực tuyến · Cập nhật %1$s</string>
+    <string name="currency_use_for_tx">Dùng số tiền VND để thêm giao dịch</string>
+    <string name="currency_table_title">Bảng tỷ giá tham khảo (theo VND)</string>
+    <string name="currency_table_hint">Chạm vào một ngoại tệ để chọn đổi nhanh sang VND</string>
+    <string name="currency_error_empty">Vui lòng nhập số tiền lớn hơn 0</string>
+    <string name="currency_note_format">Quy đổi %1$s %2$s</string>
+    <string name="quick_add_currency_desc">Đổi USD, EUR, JPY, KRW… sang VND</string>
 </resources>

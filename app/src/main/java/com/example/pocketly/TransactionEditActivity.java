@@ -52,6 +52,8 @@ public class TransactionEditActivity extends AppCompatActivity {
 
     public static final String EXTRA_TRANSACTION_ID = "transaction_id";
     public static final String EXTRA_TYPE = "type";
+    public static final String EXTRA_PREFILL_AMOUNT = "prefill_amount";
+    public static final String EXTRA_PREFILL_NOTE = "prefill_note";
 
     // Khoá lưu trạng thái khi xoay màn hình
     private static final String STATE_TYPE = "state_type";
@@ -158,9 +160,19 @@ public class TransactionEditActivity extends AppCompatActivity {
             imagePath = old.imagePath;
             edtAmount.setText(String.valueOf(old.amount));
             edtNote.setText(old.note);
-        } else if (Transaction.TYPE_INCOME.equals(getIntent().getStringExtra(EXTRA_TYPE))) {
-            // Chế độ thêm: Trang chủ có thể gửi sẵn loại thu/chi
-            selectedType = Transaction.TYPE_INCOME;
+        } else {
+            if (Transaction.TYPE_INCOME.equals(getIntent().getStringExtra(EXTRA_TYPE))) {
+                // Chế độ thêm: Trang chủ có thể gửi sẵn loại thu/chi
+                selectedType = Transaction.TYPE_INCOME;
+            }
+            long prefillAmount = getIntent().getLongExtra(EXTRA_PREFILL_AMOUNT, 0L);
+            if (prefillAmount > 0L) {
+                edtAmount.setText(String.valueOf(prefillAmount));
+            }
+            String prefillNote = getIntent().getStringExtra(EXTRA_PREFILL_NOTE);
+            if (prefillNote != null && !prefillNote.trim().isEmpty()) {
+                edtNote.setText(prefillNote.trim());
+            }
         }
 
         // Xoay màn hình: lấy lại các lựa chọn đang dở

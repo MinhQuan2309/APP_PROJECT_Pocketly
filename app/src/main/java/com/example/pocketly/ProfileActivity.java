@@ -38,6 +38,8 @@ public class ProfileActivity extends AppCompatActivity {
                 startActivity(new Intent(this, CategoryActivity.class)));
         findViewById(R.id.rowWallet).setOnClickListener(v ->
                 startActivity(new Intent(this, WalletActivity.class)));
+        findViewById(R.id.rowCurrency).setOnClickListener(v ->
+                startActivity(new Intent(this, CurrencyConverterActivity.class)));
         findViewById(R.id.rowBackup).setOnClickListener(v ->
                 startActivity(new Intent(this, BackupActivity.class)));
 

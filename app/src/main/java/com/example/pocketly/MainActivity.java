@@ -226,6 +226,10 @@ public class MainActivity extends AppCompatActivity {
             sheet.dismiss();
             startActivity(new Intent(this, RecurringActivity.class));
         });
+        view.findViewById(R.id.optQuickCurrency).setOnClickListener(v -> {
+            sheet.dismiss();
+            startActivity(new Intent(this, CurrencyConverterActivity.class));
+        });
 
         sheet.setContentView(view);
         sheet.show();
