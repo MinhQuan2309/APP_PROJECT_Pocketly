@@ -431,8 +431,15 @@ final class PeriodPickerDialog {
         } else {
             btnSecondary.setVisibility(View.GONE);
             btnPrimary.setText(R.string.stat_pick_this_year);
-            btnPrimary.setOnClickListener(v ->
-                    selectAndDismiss(StatisticsRepository.PERIOD_YEAR, todayYear, todayMonth, todayDay));
+            btnPrimary.setOnClickListener(v -> {
+                if (monthOnly) {
+                    displayYear = todayYear;
+                    viewMode = StatisticsRepository.PERIOD_MONTH;
+                    render();
+                } else {
+                    selectAndDismiss(StatisticsRepository.PERIOD_YEAR, todayYear, todayMonth, todayDay);
+                }
+            });
         }
     }
 
