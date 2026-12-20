@@ -378,22 +378,8 @@
     <string name="stat_period_day">Ngày</string>
     <string name="stat_period_month">Tháng</string>
     <string name="stat_period_year">Năm</string>
-    <string name="stat_vs_prev">kỳ trước</string>
-    <string name="stat_delta_flat">Bằng kỳ trước</string>
-    <string name="stat_delta_from_zero">Kỳ trước: 0 ₫</string>
     <string name="stat_saving_rate">Tỷ lệ tiết kiệm</string>
-    <string name="stat_avg_per_day">Chi TB / ngày</string>
-    <string name="stat_avg_per_month">Chi TB / tháng</string>
-    <string name="stat_avg_per_tx">Chi TB / giao dịch</string>
-    <string name="stat_tx_count_label">Số giao dịch</string>
     <string name="stat_tx_total_format">%1$d giao dịch</string>
-    <string name="stat_tx_split_format">%1$d thu · %2$d chi</string>
-    <string name="stat_max_expense_label">Khoản chi lớn nhất</string>
-    <string name="stat_none">Chưa có</string>
-    <string name="stat_pie_tap_hint">Chạm vào từng danh mục để xem danh sách giao dịch</string>
-    <string name="stat_bar_title_7days">Thu – Chi 7 ngày gần nhất</string>
-    <string name="stat_bar_title_year">Thu – Chi 12 tháng năm %1$d</string>
-    <string name="stat_balance_delta_format">Biến động trong kỳ: %1$s</string>
     <string name="stat_close">Đóng</string>
 
 
@@ -415,19 +401,11 @@
     <string name="stat_chart_pie">Tròn</string>
     <string name="stat_chart_bar">Cột dọc</string>
     <string name="stat_chart_hbar">Cột ngang</string>
-    <string name="stat_chart_line">Đường</string>
-    <string name="stat_hbar_title">Biểu đồ cột ngang theo danh mục</string>
-    <string name="stat_bar_title_day_format">Thu – Chi 7 ngày đến %1$s</string>
-    <string name="stat_bar_title_month_format">Thu – Chi 6 tháng đến %1$s</string>
-    <string name="stat_net_diff_period">Chênh lệch trong kỳ</string>
-    <string name="stat_opening_period">Đầu kỳ</string>
-    <string name="stat_closing_period">Cuối kỳ</string>
     <string name="stat_no_period_data">Chưa có giao dịch trong kỳ này</string>
     <string name="stat_card_day_title">Thống kê ngày %1$s</string>
     <string name="stat_card_month_title">Thống kê %1$s</string>
     <string name="stat_card_year_title">Thống kê %1$s</string>
     <string name="stat_card_summary_format">Thu %1$s · Chi %2$s</string>
-    <string name="stat_card_balance_format">Đầu kỳ %1$s → Cuối kỳ %2$s (%3$s)</string>
 
     <!-- Ngân sách Trang chủ & Khoản cố định có sẵn -->
     <string name="home_budget_title">Ngân sách tháng này</string>
@@ -470,10 +448,6 @@
     <string name="quick_add_budget_year_desc">Đặt hạn mức chi tiêu cho cả năm</string>
     <string name="quick_add_recurring_title">Khoản cố định hằng tháng</string>
     <string name="quick_add_recurring_desc">Cài tự động tiền trọ, điện nước, mạng, lương…</string>
-    <string name="stat_compare_vs">so với</string>
-    <string name="stat_compare_flat">Bằng %1$s</string>
-    <string name="stat_compare_from_zero">%1$s: 0 ₫</string>
-    <string name="stat_compare_net_format">Còn lại %1$s: %2$s</string>
     <string name="stat_compare_saved">Tiết kiệm</string>
     <string name="stat_top_expense_title">Top chi tiêu</string>
     <string name="stat_top_expense_empty">Chưa có khoản chi nào trong kỳ này</string>

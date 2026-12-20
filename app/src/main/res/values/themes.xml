@@ -37,7 +37,7 @@
         <item name="android:navigationBarColor">@color/grey_0</item>
         <!-- Biểu tượng trên thanh trạng thái: tối khi nền sáng, sáng khi nền tối -->
         <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
-        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
 
         <!-- Kiểu mặc định: viết <Button> là ra nút chính, không cần gắn style -->
         <item name="materialButtonStyle">@style/Widget.Pocketly.Button</item>
