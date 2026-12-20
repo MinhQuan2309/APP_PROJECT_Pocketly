@@ -27,6 +27,13 @@
     <string name="settings_reminder_time">Giờ nhắc</string>
     <string name="settings_reminder_on">Pocketly sẽ nhắc bạn lúc %1$s mỗi ngày</string>
     <string name="settings_reminder_off">Đã tắt nhắc nhở</string>
+    <string name="settings_section_display">Giao diện</string>
+    <string name="settings_theme_title">Chế độ hiển thị</string>
+    <string-array name="theme_modes">
+        <item>Theo hệ thống</item>
+        <item>Sáng</item>
+        <item>Tối</item>
+    </string-array>
     <string name="settings_need_notification">Cần cho phép Pocketly gửi thông báo để bật nhắc nhở</string>
 
     <!-- Màn nhập mã PIN (Q7) -->
@@ -343,4 +350,82 @@
     <string name="report_empty_hint">Tháng này chưa có giao dịch, file xuất ra vẫn chứa bảng tổng hợp trống.</string>
     <string name="home_shortcut_saving">Mục tiêu tiết kiệm</string>
     <string name="home_shortcut_report">Xuất báo cáo</string>
+    <string name="profile_section_manage">Quản lý tài chính</string>
+
+    <!-- Chuyển tiền giữa các ví (nâng cấp H3) -->
+    <string name="title_wallet_transfer">Chuyển tiền giữa ví</string>
+    <string name="wallet_transfer_action">Chuyển tiền</string>
+    <string name="wallet_transfer_from">Từ ví nguồn</string>
+    <string name="wallet_transfer_to">Đến ví đích</string>
+    <string name="wallet_transfer_swap">Đảo chiều</string>
+    <string name="wallet_transfer_amount_hint">Số tiền chuyển</string>
+    <string name="wallet_transfer_date_hint">Ngày chuyển</string>
+    <string name="wallet_transfer_note_hint">Ghi chú (VD: Rút tiền mặt, nạp MoMo)</string>
+    <string name="wallet_transfer_submit">Thực hiện chuyển tiền</string>
+    <string name="wallet_transfer_history">Lịch sử chuyển tiền</string>
+    <string name="wallet_transfer_history_empty">Chưa có giao dịch chuyển tiền nào</string>
+    <string name="wallet_transfer_need_two">Cần có ít nhất 2 ví để thực hiện chuyển tiền</string>
+    <string name="wallet_transfer_error_same">Ví nguồn và ví đích phải khác nhau</string>
+    <string name="wallet_transfer_error_empty_amount">Vui lòng nhập số tiền cần chuyển</string>
+    <string name="wallet_transfer_error_invalid_amount">Số tiền chuyển phải lớn hơn 0</string>
+    <string name="wallet_transfer_error_insufficient">Số dư ví nguồn không đủ (hiện có %1$s)</string>
+    <string name="wallet_transfer_success">Chuyển tiền thành công</string>
+    <string name="wallet_transfer_delete_title">Hoàn tác chuyển tiền?</string>
+    <string name="wallet_transfer_delete_confirm">Xoá lượt chuyển %1$s từ %2$s sang %3$s và hoàn lại số dư cho 2 ví?</string>
+    <string name="wallet_transfer_deleted">Đã hoàn tác giao dịch chuyển tiền</string>
+
+    <!-- Nâng cấp Thống kê chi tiết -->
+    <string name="stat_period_day">Ngày</string>
+    <string name="stat_period_month">Tháng</string>
+    <string name="stat_period_year">Năm</string>
+    <string name="stat_vs_prev">kỳ trước</string>
+    <string name="stat_delta_flat">Bằng kỳ trước</string>
+    <string name="stat_delta_from_zero">Kỳ trước: 0 ₫</string>
+    <string name="stat_saving_rate">Tỷ lệ tiết kiệm</string>
+    <string name="stat_avg_per_day">Chi TB / ngày</string>
+    <string name="stat_avg_per_month">Chi TB / tháng</string>
+    <string name="stat_avg_per_tx">Chi TB / giao dịch</string>
+    <string name="stat_tx_count_label">Số giao dịch</string>
+    <string name="stat_tx_total_format">%1$d giao dịch</string>
+    <string name="stat_tx_split_format">%1$d thu · %2$d chi</string>
+    <string name="stat_max_expense_label">Khoản chi lớn nhất</string>
+    <string name="stat_none">Chưa có</string>
+    <string name="stat_pie_tap_hint">Chạm vào từng danh mục để xem danh sách giao dịch</string>
+    <string name="stat_bar_title_7days">Thu – Chi 7 ngày gần nhất</string>
+    <string name="stat_bar_title_year">Thu – Chi 12 tháng năm %1$d</string>
+    <string name="stat_balance_delta_format">Biến động trong kỳ: %1$s</string>
+    <string name="stat_close">Đóng</string>
+
+
+    <!-- Lịch chọn kỳ thống kê (Ngày / Tháng / Năm) -->
+    <string name="stat_pick_period">Chọn thời gian</string>
+    <string name="stat_pick_today">Hôm nay</string>
+    <string name="stat_pick_this_month">Tháng này</string>
+    <string name="stat_pick_this_year">Năm nay</string>
+    <string name="stat_legend_has_income">Có thu</string>
+    <string name="stat_legend_has_expense">Có chi</string>
+    <string name="stat_month_short_format">Thg %1$d</string>
+    <string name="stat_pick_view_month">Xem cả tháng</string>
+    <string name="stat_pick_view_year">Xem cả năm</string>
+    <string name="stat_pick_view_day">Xem thống kê ngày</string>
+    <string name="stat_pick_day_hint">Chạm vào một ngày để xem lịch sử thu chi</string>
+    <string name="stat_pick_day_empty">Không có giao dịch trong ngày này</string>
+
+    <!-- Kiểu biểu đồ trong Thống kê -->
+    <string name="stat_chart_pie">Tròn</string>
+    <string name="stat_chart_bar">Cột dọc</string>
+    <string name="stat_chart_hbar">Cột ngang</string>
+    <string name="stat_chart_line">Đường</string>
+    <string name="stat_hbar_title">Biểu đồ cột ngang theo danh mục</string>
+    <string name="stat_bar_title_day_format">Thu – Chi 7 ngày đến %1$s</string>
+    <string name="stat_bar_title_month_format">Thu – Chi 6 tháng đến %1$s</string>
+    <string name="stat_net_diff_period">Chênh lệch trong kỳ</string>
+    <string name="stat_opening_period">Đầu kỳ</string>
+    <string name="stat_closing_period">Cuối kỳ</string>
+    <string name="stat_no_period_data">Chưa có giao dịch trong kỳ này</string>
+    <string name="stat_card_day_title">Thống kê ngày %1$s</string>
+    <string name="stat_card_month_title">Thống kê %1$s</string>
+    <string name="stat_card_year_title">Thống kê %1$s</string>
+    <string name="stat_card_summary_format">Thu %1$s · Chi %2$s</string>
+    <string name="stat_card_balance_format">Đầu kỳ %1$s → Cuối kỳ %2$s (%3$s)</string>
 </resources>

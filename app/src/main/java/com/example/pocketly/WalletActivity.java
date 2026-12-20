@@ -38,6 +38,7 @@ public class WalletActivity extends AppCompatActivity {
         tvWalletCount = findViewById(R.id.tvWalletCount);
         RecyclerView rvWallets = findViewById(R.id.rvWallets);
         tvEmpty = findViewById(R.id.tvEmpty);
+        Button btnTransferWallet = findViewById(R.id.btnTransferWallet);
         Button btnAddWallet = findViewById(R.id.btnAddWallet);
 
         adapter = new WalletAdapter(new WalletAdapter.Listener() {
@@ -56,6 +57,7 @@ public class WalletActivity extends AppCompatActivity {
         rvWallets.setAdapter(adapter);
 
         btnBack.setOnClickListener(v -> finish());
+        btnTransferWallet.setOnClickListener(v -> openTransfer());
         btnAddWallet.setOnClickListener(v -> openEdit(-1));
 
         // Khi Trang chủ bấm trực tiếp vào một thẻ ví (truyền wallet_id), mở thẳng màn sửa ví đó
@@ -82,6 +84,15 @@ public class WalletActivity extends AppCompatActivity {
         tvWalletCount.setText(getString(R.string.wallet_count_format, list.size()));
         adapter.submitList(list);
         tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    private void openTransfer() {
+        int userId = WalletRepository.resolveUserId(this);
+        if (repository.getCount(userId) < 2) {
+            Toast.makeText(this, R.string.wallet_transfer_need_two, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        startActivity(new Intent(this, WalletTransferActivity.class));
     }
 
     private void openEdit(int walletId) {

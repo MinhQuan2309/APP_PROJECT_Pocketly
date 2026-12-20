@@ -54,7 +54,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/backup_account_label"
-                    android:textColor="@color/primary_25" />
+                    android:textColor="@color/on_hero_25" />
 
                 <TextView
                     android:id="@+id/tvAccountEmail"
@@ -71,7 +71,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="@string/backup_cloud_loading"
-                    android:textColor="@color/primary_25" />
+                    android:textColor="@color/on_hero_25" />
 
                 <TextView
                     android:id="@+id/tvCloudStats"
@@ -79,7 +79,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:textColor="@color/primary_50"
+                    android:textColor="@color/on_hero_50"
                     android:visibility="gone" />
             </LinearLayout>
 

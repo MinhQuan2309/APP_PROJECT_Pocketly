@@ -104,6 +104,7 @@ public class BackupHelper {
                 data.put("budgets", exportBudgets(db, userId));
                 data.put("recurring", exportRecurring(db, userId));
                 data.put("saving_goals", exportSavingGoals(db, userId));
+                data.put("wallet_transfers", exportWalletTransfers(db, userId));
 
                 FirebaseFirestore.getInstance()
                         .collection(COLLECTION_BACKUPS)
@@ -156,6 +157,7 @@ public class BackupHelper {
         List<Map<String, Object>> budgets = asMapList(doc.get("budgets"));
         List<Map<String, Object>> recurring = asMapList(doc.get("recurring"));
         List<Map<String, Object>> goals = asMapList(doc.get("saving_goals"));
+        List<Map<String, Object>> transfers = asMapList(doc.get("wallet_transfers"));
 
         Object[] uidArg = {userId};
         Map<Integer, Integer> walletIdMap = new HashMap<>();
@@ -167,6 +169,7 @@ public class BackupHelper {
             db.execSQL("DELETE FROM budgets WHERE user_id = ?", uidArg);
             db.execSQL("DELETE FROM recurring WHERE user_id = ?", uidArg);
             db.execSQL("DELETE FROM saving_goals WHERE user_id = ?", uidArg);
+            db.execSQL("DELETE FROM wallet_transfers WHERE user_id = ?", uidArg);
             db.execSQL("DELETE FROM wallets WHERE user_id = ?", uidArg);
             db.execSQL("DELETE FROM categories WHERE user_id = ?", uidArg);
 
@@ -251,6 +254,21 @@ public class BackupHelper {
                 cv.put("saved_amount", asLong(row.get("saved_amount")));
                 cv.put("deadline", asNullableString(row.get("deadline")));
                 db.insert("saving_goals", null, cv);
+            }
+
+            for (Map<String, Object> row : transfers) {
+                Integer newFromId = walletIdMap.get(asInt(row.get("from_wallet_id")));
+                Integer newToId = walletIdMap.get(asInt(row.get("to_wallet_id")));
+                if (newFromId == null || newToId == null) continue;
+
+                ContentValues cv = new ContentValues();
+                cv.put("user_id", userId);
+                cv.put("from_wallet_id", newFromId);
+                cv.put("to_wallet_id", newToId);
+                cv.put("amount", asLong(row.get("amount")));
+                cv.put("date", asString(row.get("date"), ""));
+                cv.put("note", asNullableString(row.get("note")));
+                db.insert("wallet_transfers", null, cv);
             }
 
             if (walletIdMap.isEmpty() || categoryIdMap.isEmpty()) {
@@ -366,6 +384,24 @@ public class BackupHelper {
                 m.put("target_amount", c.getLong(1));
                 m.put("saved_amount", c.getLong(2));
                 m.put("deadline", c.getString(3));
+                list.add(m);
+            }
+        }
+        return list;
+    }
+
+    private List<Map<String, Object>> exportWalletTransfers(SQLiteDatabase db, int userId) {
+        List<Map<String, Object>> list = new ArrayList<>();
+        try (Cursor c = db.rawQuery(
+                "SELECT from_wallet_id, to_wallet_id, amount, date, note FROM wallet_transfers WHERE user_id = ?",
+                new String[]{String.valueOf(userId)})) {
+            while (c.moveToNext()) {
+                Map<String, Object> m = new HashMap<>();
+                m.put("from_wallet_id", c.getInt(0));
+                m.put("to_wallet_id", c.getInt(1));
+                m.put("amount", c.getLong(2));
+                m.put("date", c.getString(3));
+                m.put("note", c.getString(4));
                 list.add(m);
             }
         }

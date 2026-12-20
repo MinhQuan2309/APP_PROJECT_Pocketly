@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bảng màu chế độ tối. Cùng tên màu với values/colors.xml nên mọi layout tự đổi theo,
+    không cần sửa từng màn hình. Màu nào không có ở đây thì giữ như chế độ sáng.
+-->
+<resources>
+    <color name="primary_300">#14A08A</color>
+    <color name="primary_50">#1F4D46</color>
+    <color name="primary_25">#173A35</color>
+    <color name="primary_0">#0F1519</color>
+    <color name="secondary_25">#12323A</color>
+
+    <!-- grey_900 là chữ chính, grey_0 là nền thẻ: đảo sáng tối -->
+    <color name="grey_900">#EEF1F7</color>
+    <color name="grey_700">#BAC2D6</color>
+    <color name="grey_500">#8C97B5</color>
+    <color name="grey_100">#2B3240</color>
+    <color name="grey_0">#1A1F28</color>
+
+    <color name="success_300">#4CC14E</color>
+    <color name="success_25">#183420</color>
+    <color name="error_300">#E06A6A</color>
+    <color name="error_25">#3A1E22</color>
+    <color name="warning_25">#3A3218</color>
+
+    <color name="text_brand">#6FD0C0</color>
+</resources>

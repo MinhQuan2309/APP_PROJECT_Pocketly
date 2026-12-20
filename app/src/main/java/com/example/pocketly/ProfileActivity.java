@@ -30,6 +30,15 @@ public class ProfileActivity extends AppCompatActivity {
             tvAvatar.setText(username.substring(0, 1).toUpperCase());
         }
 
+        findViewById(R.id.rowBudget).setOnClickListener(v ->
+                startActivity(new Intent(this, BudgetActivity.class)));
+        findViewById(R.id.rowCategory).setOnClickListener(v ->
+                startActivity(new Intent(this, CategoryActivity.class)));
+        findViewById(R.id.rowWallet).setOnClickListener(v ->
+                startActivity(new Intent(this, WalletActivity.class)));
+        findViewById(R.id.rowBackup).setOnClickListener(v ->
+                startActivity(new Intent(this, BackupActivity.class)));
+
         Button btnSettings = findViewById(R.id.btnSettings);
         btnSettings.setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
