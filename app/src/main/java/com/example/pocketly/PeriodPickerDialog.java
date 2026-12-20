@@ -42,6 +42,7 @@ final class PeriodPickerDialog {
     private final int todayMonth;
     private final int todayDay;
 
+    private final boolean monthOnly;
     private int viewMode;
     private int displayYear;
     private int displayMonth;
@@ -68,14 +69,23 @@ final class PeriodPickerDialog {
 
     static void show(Context context, StatisticsRepository repository, int userId,
                      int initialMode, int year, int month, int day, Callbacks callbacks) {
-        new PeriodPickerDialog(context, repository, userId, initialMode, year, month, day, callbacks).open();
+        new PeriodPickerDialog(context, repository, userId, initialMode, year, month, day, false, callbacks).open();
+    }
+
+    /** Mở nhanh lưới chọn 12 tháng (dùng khi chọn tháng đối chiếu để so sánh). */
+    static void showMonthOnly(Context context, StatisticsRepository repository, int userId,
+                              int year, int month, Callbacks callbacks) {
+        new PeriodPickerDialog(context, repository, userId,
+                StatisticsRepository.PERIOD_MONTH, year, month, 1, true, callbacks).open();
     }
 
     private PeriodPickerDialog(Context context, StatisticsRepository repository, int userId,
-                               int initialMode, int year, int month, int day, Callbacks callbacks) {
+                               int initialMode, int year, int month, int day,
+                               boolean monthOnly, Callbacks callbacks) {
         this.context = context;
         this.repository = repository;
         this.userId = userId;
+        this.monthOnly = monthOnly;
         this.callbacks = callbacks;
 
         Calendar now = Calendar.getInstance();
@@ -221,12 +231,15 @@ final class PeriodPickerDialog {
                 int flag = flags.containsKey(monthNum) ? flags.get(monthNum) : 0;
                 final int pickedMonth = monthNum;
                 String label = context.getString(R.string.stat_month_short_format, monthNum);
-                // Bấm vào tháng mở ngay lịch các ngày của tháng đó.
                 row.addView(createCell(label, isSelected, isCurrent, flag, 50, v -> {
-                    displayMonth = pickedMonth;
-                    hasFocusedDay = (displayYear == activeYear && pickedMonth == activeMonth);
-                    viewMode = StatisticsRepository.PERIOD_DAY;
-                    render();
+                    if (monthOnly) {
+                        selectAndDismiss(StatisticsRepository.PERIOD_MONTH, displayYear, pickedMonth, 1);
+                    } else {
+                        displayMonth = pickedMonth;
+                        hasFocusedDay = (displayYear == activeYear && pickedMonth == activeMonth);
+                        viewMode = StatisticsRepository.PERIOD_DAY;
+                        render();
+                    }
                 }));
             }
             layoutGrid.addView(row);
@@ -391,23 +404,30 @@ final class PeriodPickerDialog {
                 });
             }
         } else if (viewMode == StatisticsRepository.PERIOD_MONTH) {
-            btnSecondary.setVisibility(View.VISIBLE);
-            btnSecondary.setText(R.string.stat_pick_view_year);
-            btnSecondary.setOnClickListener(v ->
-                    selectAndDismiss(StatisticsRepository.PERIOD_YEAR, displayYear, activeMonth,
-                            clampDay(displayYear, activeMonth, activeDay)));
+            if (monthOnly) {
+                btnSecondary.setVisibility(View.GONE);
+                btnPrimary.setText(R.string.stat_pick_this_month);
+                btnPrimary.setOnClickListener(v ->
+                        selectAndDismiss(StatisticsRepository.PERIOD_MONTH, todayYear, todayMonth, 1));
+            } else {
+                btnSecondary.setVisibility(View.VISIBLE);
+                btnSecondary.setText(R.string.stat_pick_view_year);
+                btnSecondary.setOnClickListener(v ->
+                        selectAndDismiss(StatisticsRepository.PERIOD_YEAR, displayYear, activeMonth,
+                                clampDay(displayYear, activeMonth, activeDay)));
 
-            btnPrimary.setText(R.string.stat_pick_this_month);
-            btnPrimary.setOnClickListener(v -> {
-                displayYear = todayYear;
-                displayMonth = todayMonth;
-                activeYear = todayYear;
-                activeMonth = todayMonth;
-                activeDay = todayDay;
-                hasFocusedDay = true;
-                viewMode = StatisticsRepository.PERIOD_DAY;
-                render();
-            });
+                btnPrimary.setText(R.string.stat_pick_this_month);
+                btnPrimary.setOnClickListener(v -> {
+                    displayYear = todayYear;
+                    displayMonth = todayMonth;
+                    activeYear = todayYear;
+                    activeMonth = todayMonth;
+                    activeDay = todayDay;
+                    hasFocusedDay = true;
+                    viewMode = StatisticsRepository.PERIOD_DAY;
+                    render();
+                });
+            }
         } else {
             btnSecondary.setVisibility(View.GONE);
             btnPrimary.setText(R.string.stat_pick_this_year);

@@ -107,128 +107,12 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Tóm tắt Thu / Chi kèm % so với kỳ trước -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="14dp">
-
-                        <TextView
-                            style="@style/Text.XSmall"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/stat_income" />
-
-                        <TextView
-                            android:id="@+id/tvStatIncome"
-                            style="@style/Text.Income"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:ellipsize="end"
-                            android:maxLines="1"
-                            android:textSize="16sp" />
-
-                        <TextView
-                            android:id="@+id/tvIncomeDelta"
-                            style="@style/Text.XSmall"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:ellipsize="end"
-                            android:maxLines="1" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="14dp">
-
-                        <TextView
-                            style="@style/Text.XSmall"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/stat_expense" />
-
-                        <TextView
-                            android:id="@+id/tvStatExpense"
-                            style="@style/Text.Expense"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:ellipsize="end"
-                            android:maxLines="1"
-                            android:textSize="16sp" />
-
-                        <TextView
-                            android:id="@+id/tvExpenseDelta"
-                            style="@style/Text.XSmall"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:ellipsize="end"
-                            android:maxLines="1" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-
-            <!-- Dòng chênh lệch Thu - Chi -->
+            <!-- Thẻ so sánh 2 tháng (mặc định so với tháng trước, bấm để chọn tháng đối chiếu) -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Pocketly.Card.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="10dp">
-
-                    <TextView
-                        style="@style/Text.XSmall"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/stat_net_diff_period" />
-
-                    <TextView
-                        android:id="@+id/tvStatNet"
-                        style="@style/Text.Small.Semibold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Khối 4 chỉ số tài chính nổi bật -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Pocketly.Card.Outlined"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -239,12 +123,43 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvCompareCurrentMonth"
+                            style="@style/Text.Small.Semibold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
+                        <TextView
+                            style="@style/Text.XSmall"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="6dp"
+                            android:text="@string/stat_compare_vs" />
+
+                        <TextView
+                            android:id="@+id/tvCompareTargetMonth"
+                            style="@style/Text.XSmall.Medium"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_section_header"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:textColor="@color/primary_300" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
                         android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="8dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -252,36 +167,64 @@
                                 style="@style/Text.XSmall"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/stat_saving_rate" />
+                                android:text="@string/stat_income" />
 
                             <TextView
-                                android:id="@+id/tvSavingRate"
-                                style="@style/Text.Small.Semibold"
-                                android:layout_width="wrap_content"
+                                android:id="@+id/tvStatIncome"
+                                style="@style/Text.Income"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp" />
+                                android:layout_marginTop="3dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvIncomeDelta"
+                                style="@style/Text.XSmall"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:ellipsize="end"
+                                android:maxLines="1" />
                         </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="12dp"
+                            android:background="@drawable/divider" />
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
                             <TextView
-                                android:id="@+id/tvAvgExpenseLabel"
                                 style="@style/Text.XSmall"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/stat_avg_per_day" />
+                                android:text="@string/stat_expense" />
 
                             <TextView
-                                android:id="@+id/tvAvgExpense"
-                                style="@style/Text.Small.Semibold"
-                                android:layout_width="wrap_content"
+                                android:id="@+id/tvStatExpense"
+                                style="@style/Text.Expense"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp" />
+                                android:layout_marginTop="3dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/tvExpenseDelta"
+                                style="@style/Text.XSmall"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:ellipsize="end"
+                                android:maxLines="1" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -294,70 +237,25 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <LinearLayout
+                        <TextView
+                            android:id="@+id/tvStatNet"
+                            style="@style/Text.XSmall.Medium"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="8dp"
                             android:layout_weight="1"
-                            android:orientation="vertical">
+                            android:ellipsize="end"
+                            android:maxLines="1" />
 
-                            <TextView
-                                style="@style/Text.XSmall"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/stat_tx_count_label" />
-
-                            <TextView
-                                android:id="@+id/tvTxCount"
-                                style="@style/Text.Small.Semibold"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp" />
-
-                            <TextView
-                                android:id="@+id/tvTxCountDetail"
-                                style="@style/Text.XSmall"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="1dp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/layoutMaxExpense"
-                            android:layout_width="0dp"
+                        <TextView
+                            android:id="@+id/tvComparePrevNet"
+                            style="@style/Text.XSmall"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:layout_weight="1"
-                            android:background="?attr/selectableItemBackground"
-                            android:orientation="vertical">
-
-                            <TextView
-                                style="@style/Text.XSmall"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/stat_max_expense_label" />
-
-                            <TextView
-                                android:id="@+id/tvMaxExpense"
-                                style="@style/Text.Small.Semibold"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:textColor="@color/error_300" />
-
-                            <TextView
-                                android:id="@+id/tvMaxExpenseMeta"
-                                style="@style/Text.XSmall"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="1dp"
-                                android:ellipsize="end"
-                                android:maxLines="1" />
-                        </LinearLayout>
+                            android:textColor="@color/grey_500" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

@@ -470,4 +470,8 @@
     <string name="quick_add_budget_year_desc">Đặt hạn mức chi tiêu cho cả năm</string>
     <string name="quick_add_recurring_title">Khoản cố định hằng tháng</string>
     <string name="quick_add_recurring_desc">Cài tự động tiền trọ, điện nước, mạng, lương…</string>
+    <string name="stat_compare_vs">so với</string>
+    <string name="stat_compare_flat">Bằng %1$s</string>
+    <string name="stat_compare_from_zero">%1$s: 0 ₫</string>
+    <string name="stat_compare_net_format">Còn lại %1$s: %2$s</string>
 </resources>
