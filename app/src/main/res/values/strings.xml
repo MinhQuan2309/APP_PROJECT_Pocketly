@@ -475,4 +475,6 @@
     <string name="stat_compare_from_zero">%1$s: 0 ₫</string>
     <string name="stat_compare_net_format">Còn lại %1$s: %2$s</string>
     <string name="stat_compare_saved">Tiết kiệm</string>
+    <string name="stat_top_expense_title">Top chi tiêu</string>
+    <string name="stat_top_expense_empty">Chưa có khoản chi nào trong kỳ này</string>
 </resources>

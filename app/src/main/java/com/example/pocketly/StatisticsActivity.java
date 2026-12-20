@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -55,6 +56,7 @@ public class StatisticsActivity extends AppCompatActivity {
     private static final String STATE_COMPARE_YEAR = "state_compare_year";
     private static final String STATE_COMPARE_MONTH = "state_compare_month";
     private static final String STATE_COMPARE_CUSTOM = "state_compare_custom";
+    private static final String STATE_TOP_SCOPE = "state_top_scope";
 
     private static final int CHART_PIE = 0;
     private static final int CHART_BAR = 1;
@@ -83,6 +85,9 @@ public class StatisticsActivity extends AppCompatActivity {
     private ChartCardHolder dayCard;
     private ChartCardHolder monthCard;
     private ChartCardHolder yearCard;
+    private TextView tvTopExpensePeriod;
+    private LinearLayout layoutTopExpenseList;
+    private TextView tvTopExpenseEmpty;
 
     private int selectedYear;
     private int selectedMonth; // 1..12
@@ -93,6 +98,7 @@ public class StatisticsActivity extends AppCompatActivity {
     private int periodMode = StatisticsRepository.PERIOD_MONTH;
     private int selectedChartType = CHART_PIE;
     private String pieType = StatisticsRepository.TYPE_EXPENSE;
+    private int topExpenseScope = StatisticsRepository.PERIOD_MONTH;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -115,6 +121,7 @@ public class StatisticsActivity extends AppCompatActivity {
             customCompareMonth = savedInstanceState.getBoolean(STATE_COMPARE_CUSTOM, false);
             compareYear = savedInstanceState.getInt(STATE_COMPARE_YEAR, selectedYear);
             compareMonth = savedInstanceState.getInt(STATE_COMPARE_MONTH, selectedMonth);
+            topExpenseScope = savedInstanceState.getInt(STATE_TOP_SCOPE, StatisticsRepository.PERIOD_MONTH);
         }
         if (!customCompareMonth) {
             syncDefaultCompareMonth();
@@ -143,6 +150,7 @@ public class StatisticsActivity extends AppCompatActivity {
         outState.putBoolean(STATE_COMPARE_CUSTOM, customCompareMonth);
         outState.putInt(STATE_COMPARE_YEAR, compareYear);
         outState.putInt(STATE_COMPARE_MONTH, compareMonth);
+        outState.putInt(STATE_TOP_SCOPE, topExpenseScope);
     }
 
     private void bindViews() {
@@ -171,6 +179,10 @@ public class StatisticsActivity extends AppCompatActivity {
         configureChartCard(dayCard);
         configureChartCard(monthCard);
         configureChartCard(yearCard);
+
+        tvTopExpensePeriod = findViewById(R.id.tvTopExpensePeriod);
+        layoutTopExpenseList = findViewById(R.id.layoutTopExpenseList);
+        tvTopExpenseEmpty = findViewById(R.id.tvTopExpenseEmpty);
     }
 
     private void configureChartCard(ChartCardHolder card) {
@@ -293,6 +305,16 @@ public class StatisticsActivity extends AppCompatActivity {
                     : StatisticsRepository.TYPE_EXPENSE;
             refreshCharts(CategoryRepository.resolveUserId(this));
         });
+
+        ChipGroup chipGroupTopScope = findViewById(R.id.chipGroupTopScope);
+        chipGroupTopScope.check(topExpenseScope == StatisticsRepository.PERIOD_YEAR
+                ? R.id.chipTopYear : R.id.chipTopMonth);
+        chipGroupTopScope.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            topExpenseScope = checkedIds.contains(R.id.chipTopYear)
+                    ? StatisticsRepository.PERIOD_YEAR
+                    : StatisticsRepository.PERIOD_MONTH;
+            renderTopExpenses(CategoryRepository.resolveUserId(this));
+        });
     }
 
     private int chartChipIdFor(int type) {
@@ -410,6 +432,62 @@ public class StatisticsActivity extends AppCompatActivity {
 
         refreshMonthComparison(userId);
         refreshCharts(userId);
+        renderTopExpenses(userId);
+    }
+
+    private void renderTopExpenses(int userId) {
+        boolean isYear = (topExpenseScope == StatisticsRepository.PERIOD_YEAR);
+        tvTopExpensePeriod.setText(isYear
+                ? StatisticsRepository.formatYearDisplay(selectedYear)
+                : StatisticsRepository.formatMonthDisplay(selectedYear, selectedMonth));
+
+        List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
+                userId, topExpenseScope, selectedYear, selectedMonth, selectedDay,
+                StatisticsRepository.TYPE_EXPENSE);
+
+        layoutTopExpenseList.removeAllViews();
+        if (slices.isEmpty()) {
+            layoutTopExpenseList.setVisibility(View.GONE);
+            tvTopExpenseEmpty.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        layoutTopExpenseList.setVisibility(View.VISIBLE);
+        tvTopExpenseEmpty.setVisibility(View.GONE);
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        int limit = Math.min(slices.size(), 5);
+        for (int i = 0; i < limit; i++) {
+            StatisticsRepository.CategorySlice slice = slices.get(i);
+            View row = inflater.inflate(R.layout.item_top_expense, layoutTopExpenseList, false);
+
+            int badgeColorRes = i == 0 ? R.color.warning_300
+                    : (i == 1 ? R.color.primary_300 : (i == 2 ? R.color.error_300 : R.color.grey_500));
+            TextView tvRank = row.findViewById(R.id.tvRankBadge);
+            tvRank.setText(String.valueOf(i + 1));
+            tvRank.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, badgeColorRes)));
+
+            int catColor = CategoryRepository.parseColor(slice.color);
+            ImageView ivIcon = row.findViewById(R.id.ivTopCatIcon);
+            ivIcon.setImageResource(CategoryRepository.getIconResId(slice.icon));
+            ivIcon.setImageTintList(ColorStateList.valueOf(catColor));
+            ivIcon.setBackgroundTintList(ColorStateList.valueOf(ColorUtils.setAlphaComponent(catColor, 38)));
+
+            ((TextView) row.findViewById(R.id.tvTopCatName)).setText(slice.name);
+            ((TextView) row.findViewById(R.id.tvTopCatAmount)).setText(Money.format(slice.total));
+
+            ProgressBar pb = row.findViewById(R.id.progressTopCat);
+            pb.setProgress(Math.round(slice.percentage));
+            pb.setProgressTintList(ColorStateList.valueOf(catColor));
+
+            String meta = getString(R.string.stat_tx_total_format, slice.txCount)
+                    + String.format(Locale.US, " · %.1f%%", slice.percentage);
+            ((TextView) row.findViewById(R.id.tvTopCatMeta)).setText(meta);
+
+            row.setOnClickListener(v -> showCategoryTransactionsDialog(
+                    slice, topExpenseScope, StatisticsRepository.TYPE_EXPENSE));
+            layoutTopExpenseList.addView(row);
+        }
     }
 
     private void refreshMonthComparison(int userId) {
@@ -737,9 +815,14 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private void showCategoryTransactionsDialog(StatisticsRepository.CategorySlice slice, int targetMode) {
+        showCategoryTransactionsDialog(slice, targetMode, pieType);
+    }
+
+    private void showCategoryTransactionsDialog(StatisticsRepository.CategorySlice slice,
+                                                int targetMode, String txType) {
         int userId = CategoryRepository.resolveUserId(this);
         List<StatisticsRepository.CategoryTxItem> txs = repository.getTransactionsForCategoryInPeriod(
-                userId, targetMode, selectedYear, selectedMonth, selectedDay, pieType, slice.categoryId);
+                userId, targetMode, selectedYear, selectedMonth, selectedDay, txType, slice.categoryId);
         if (txs.isEmpty()) return;
 
         LayoutInflater inflater = LayoutInflater.from(this);
@@ -761,7 +844,7 @@ public class StatisticsActivity extends AppCompatActivity {
         ((TextView) root.findViewById(R.id.tvDialogCatMeta)).setText(
                 getString(R.string.stat_tx_total_format, txs.size()) + " · " + periodText);
 
-        boolean isIncome = StatisticsRepository.TYPE_INCOME.equals(pieType);
+        boolean isIncome = StatisticsRepository.TYPE_INCOME.equals(txType);
         int amountColor = ContextCompat.getColor(this, isIncome ? R.color.success_300 : R.color.error_300);
         TextView tvTotal = root.findViewById(R.id.tvDialogCatTotal);
         tvTotal.setText(Money.formatSigned(isIncome ? slice.total : -slice.total));
