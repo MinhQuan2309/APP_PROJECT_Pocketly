@@ -281,63 +281,6 @@ public class StatisticsRepository {
         return result;
     }
 
-    /** Cơ cấu theo từng danh mục trong khoảng ngày [startIso..endIso], dùng đồng bộ cho chuỗi 7 ngày. */
-    public List<CategorySlice> getCategoryBreakdownForRange(int userId, String startIso,
-                                                            String endIso, String type) {
-        SQLiteDatabase db = DatabaseHelper.open(context);
-        List<Object[]> rawRows = new ArrayList<>();
-        long grandTotal = 0L;
-
-        String sql = "SELECT t.category_id, "
-                + "COALESCE(c.name, 'Khác'), c.icon, c.color, "
-                + "SUM(t.amount) AS total, COUNT(t.id) AS cnt "
-                + "FROM transactions t "
-                + "LEFT JOIN categories c ON c.id = t.category_id AND c.user_id = t.user_id "
-                + "WHERE t.user_id = ? AND t.type = ? AND substr(t.date, 1, 10) BETWEEN ? AND ? "
-                + "GROUP BY t.category_id, c.name, c.icon, c.color "
-                + "HAVING total > 0 ORDER BY total DESC";
-        try (Cursor c = db.rawQuery(sql, new String[]{String.valueOf(userId), type, startIso, endIso})) {
-            while (c.moveToNext()) {
-                long total = c.getLong(4);
-                grandTotal += total;
-                rawRows.add(new Object[]{
-                        c.getInt(0), c.getString(1), c.getString(2), c.getString(3), total, c.getInt(5)
-                });
-            }
-        }
-
-        List<CategorySlice> result = new ArrayList<>();
-        for (Object[] row : rawRows) {
-            long total = (Long) row[4];
-            float pct = grandTotal > 0 ? (total * 100f / grandTotal) : 0f;
-            result.add(new CategorySlice(
-                    (Integer) row[0], (String) row[1], (String) row[2],
-                    (String) row[3], total, pct, (Integer) row[5]));
-        }
-        return result;
-    }
-
-    /** Lấy danh sách giao dịch thuộc 1 danh mục trong khoảng ngày [startIso..endIso]. */
-    public List<CategoryTxItem> getTransactionsForCategoryInRange(int userId, String startIso,
-                                                                  String endIso, String type, int categoryId) {
-        SQLiteDatabase db = DatabaseHelper.open(context);
-        List<CategoryTxItem> list = new ArrayList<>();
-        String sql = "SELECT t.id, t.amount, t.date, t.note, COALESCE(w.name, '') "
-                + "FROM transactions t "
-                + "LEFT JOIN wallets w ON w.id = t.wallet_id AND w.user_id = t.user_id "
-                + "WHERE t.user_id = ? AND t.type = ? AND t.category_id = ? "
-                + "AND substr(t.date, 1, 10) BETWEEN ? AND ? "
-                + "ORDER BY t.date DESC, t.id DESC";
-        try (Cursor c = db.rawQuery(sql, new String[]{
-                String.valueOf(userId), type, String.valueOf(categoryId), startIso, endIso})) {
-            while (c.moveToNext()) {
-                list.add(new CategoryTxItem(
-                        c.getInt(0), c.getLong(1), c.getString(2), c.getString(3), c.getString(4)));
-            }
-        }
-        return list;
-    }
-
     /** Lấy danh sách giao dịch thuộc 1 danh mục trong kỳ đang chọn để xem chi tiết khi bấm vào. */
     public List<CategoryTxItem> getTransactionsForCategoryInPeriod(int userId, int periodMode,
                                                                    int year, int month, int day,

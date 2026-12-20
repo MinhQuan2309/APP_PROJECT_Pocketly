@@ -200,7 +200,7 @@ public class StatisticsActivity extends AppCompatActivity {
                 int idx = (int) h.getX();
                 card.pieChart.highlightValues(null);
                 if (card.lastSlices != null && idx >= 0 && idx < card.lastSlices.size()) {
-                    showCategoryTransactionsDialog(card.lastSlices.get(idx), card.cardPeriodMode, false);
+                    showCategoryTransactionsDialog(card.lastSlices.get(idx), card.cardPeriodMode);
                 }
             }
 
@@ -513,16 +513,18 @@ public class StatisticsActivity extends AppCompatActivity {
         card.tvEmpty.setVisibility(View.GONE);
 
         boolean isIncome = StatisticsRepository.TYPE_INCOME.equals(pieType);
+        StatisticsRepository.PeriodInsights info =
+                repository.getPeriodInsights(userId, mode, selectedYear, selectedMonth, selectedDay);
+        card.tvSubtitle.setText(getString(
+                R.string.stat_card_summary_format, Money.format(info.income), Money.format(info.expense)));
 
-        if (selectedChartType == CHART_PIE || selectedChartType == CHART_HBAR) {
-            StatisticsRepository.PeriodInsights info =
-                    repository.getPeriodInsights(userId, mode, selectedYear, selectedMonth, selectedDay);
-            card.tvSubtitle.setText(getString(
-                    R.string.stat_card_summary_format, Money.format(info.income), Money.format(info.expense)));
+        List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
+                userId, mode, selectedYear, selectedMonth, selectedDay, pieType);
+        card.lastSlices = slices;
 
-            List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
-                    userId, mode, selectedYear, selectedMonth, selectedDay, pieType);
-            card.lastSlices = slices;
+        // Thống kê Ngày chỉ vẽ đúng dữ liệu của ngày đó theo từng danh mục; không có thì báo trống.
+        if (selectedChartType == CHART_PIE || selectedChartType == CHART_HBAR
+                || mode == StatisticsRepository.PERIOD_DAY) {
             if (slices.isEmpty()) {
                 card.tvEmpty.setVisibility(View.VISIBLE);
                 return;
@@ -530,11 +532,23 @@ public class StatisticsActivity extends AppCompatActivity {
             if (selectedChartType == CHART_PIE) {
                 card.pieChart.setVisibility(View.VISIBLE);
                 bindPieChart(card.pieChart, slices);
-            } else {
+            } else if (selectedChartType == CHART_HBAR) {
                 card.hBarChart.setVisibility(View.VISIBLE);
                 bindHBarChart(card.hBarChart, slices);
+            } else if (selectedChartType == CHART_BAR) {
+                card.barChart.setVisibility(View.VISIBLE);
+                bindCategoryVerticalBarChart(card.barChart, slices);
+            } else {
+                int seriesColor = ContextCompat.getColor(this, isIncome ? R.color.success_300 : R.color.error_300);
+                int fillColor = ContextCompat.getColor(this, isIncome ? R.color.success_25 : R.color.error_25);
+                card.layoutLegend.setVisibility(View.VISIBLE);
+                card.viewLegendDot.setBackgroundTintList(ColorStateList.valueOf(seriesColor));
+                card.tvLegendLabel.setText(isIncome ? R.string.stat_income : R.string.stat_expense);
+                card.tvLegendLabel.setTextColor(seriesColor);
+                card.lineChart.setVisibility(View.VISIBLE);
+                bindCategoryLineChart(card.lineChart, slices, seriesColor, fillColor);
             }
-            bindCategoryLegend(card, slices, false);
+            bindCategoryLegend(card, slices);
             return;
         }
 
@@ -542,18 +556,10 @@ public class StatisticsActivity extends AppCompatActivity {
                 ? repository.getMonthWeeklyBarSeries(userId, selectedYear, selectedMonth)
                 : repository.getBarSeriesForPeriod(userId, mode, selectedYear, selectedMonth, selectedDay);
 
-        long sumInc = 0L;
-        long sumExp = 0L;
+        long totalSeries = 0L;
         for (StatisticsRepository.MonthTotal m : series) {
-            sumInc += m.income;
-            sumExp += m.expense;
+            totalSeries += isIncome ? m.income : m.expense;
         }
-        String summary = getString(
-                R.string.stat_card_summary_format, Money.format(sumInc), Money.format(sumExp));
-        boolean isSevenDayWindow = (mode == StatisticsRepository.PERIOD_DAY);
-        card.tvSubtitle.setText(isSevenDayWindow ? ("7 ngày · " + summary) : summary);
-
-        long totalSeries = isIncome ? sumInc : sumExp;
         if (totalSeries <= 0L) {
             card.tvEmpty.setVisibility(View.VISIBLE);
             return;
@@ -574,24 +580,13 @@ public class StatisticsActivity extends AppCompatActivity {
             bindSeriesLineChart(card.lineChart, series, isIncome, seriesColor, fillColor);
         }
 
-        List<StatisticsRepository.CategorySlice> legendSlices;
-        if (isSevenDayWindow && !series.isEmpty()) {
-            legendSlices = repository.getCategoryBreakdownForRange(
-                    userId, series.get(0).yearMonth, series.get(series.size() - 1).yearMonth, pieType);
-        } else {
-            legendSlices = repository.getCategoryBreakdownForPeriod(
-                    userId, mode, selectedYear, selectedMonth, selectedDay, pieType);
-        }
-        card.lastSlices = legendSlices;
-        if (!legendSlices.isEmpty()) {
-            bindCategoryLegend(card, legendSlices, isSevenDayWindow);
+        if (!slices.isEmpty()) {
+            bindCategoryLegend(card, slices);
         }
     }
 
     /** Liệt kê đủ mọi danh mục (chấm màu, tên, %, số tiền) ngay trong từng card biểu đồ. */
-    private void bindCategoryLegend(ChartCardHolder card,
-                                    List<StatisticsRepository.CategorySlice> slices,
-                                    boolean sevenDayWindow) {
+    private void bindCategoryLegend(ChartCardHolder card, List<StatisticsRepository.CategorySlice> slices) {
         card.layoutCategoryLegend.removeAllViews();
         card.layoutCategoryLegend.setVisibility(View.VISIBLE);
 
@@ -612,7 +607,7 @@ public class StatisticsActivity extends AppCompatActivity {
             ((TextView) row.findViewById(R.id.tvLegendPercent)).setText(
                     String.format(Locale.US, "%.1f%%", slice.percentage));
             ((TextView) row.findViewById(R.id.tvLegendAmount)).setText(Money.format(slice.total));
-            row.setOnClickListener(v -> showCategoryTransactionsDialog(slice, card.cardPeriodMode, sevenDayWindow));
+            row.setOnClickListener(v -> showCategoryTransactionsDialog(slice, card.cardPeriodMode));
             card.layoutCategoryLegend.addView(row);
         }
     }
@@ -692,6 +687,89 @@ public class StatisticsActivity extends AppCompatActivity {
 
         chart.setData(data);
         chart.animateY(400);
+        chart.invalidate();
+    }
+
+    private void bindCategoryVerticalBarChart(BarChart chart, List<StatisticsRepository.CategorySlice> slices) {
+        List<BarEntry> entries = new ArrayList<>();
+        List<Integer> colors = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        for (int i = 0; i < slices.size(); i++) {
+            StatisticsRepository.CategorySlice slice = slices.get(i);
+            entries.add(new BarEntry(i, slice.total));
+            colors.add(CategoryRepository.parseColor(slice.color));
+            labels.add(slice.name);
+        }
+
+        BarDataSet dataSet = new BarDataSet(entries, "");
+        dataSet.setColors(colors);
+        dataSet.setDrawValues(true);
+        dataSet.setValueTextColor(ContextCompat.getColor(this, R.color.grey_700));
+        dataSet.setValueTextSize(10f);
+        dataSet.setValueFormatter(new CompactNonZeroFormatter());
+
+        BarData data = new BarData(dataSet);
+        data.setBarWidth(Math.min(0.55f, slices.size() == 1 ? 0.35f : 0.55f));
+
+        XAxis xAxis = chart.getXAxis();
+        xAxis.setAxisMinimum(-0.5f);
+        xAxis.setAxisMaximum(slices.size() - 0.5f);
+        xAxis.setLabelCount(slices.size(), false);
+        xAxis.setValueFormatter(new ValueFormatter() {
+            @Override
+            public String getFormattedValue(float value) {
+                int idx = Math.round(value);
+                if (idx >= 0 && idx < labels.size()) return labels.get(idx);
+                return "";
+            }
+        });
+
+        chart.setData(data);
+        chart.animateY(400);
+        chart.invalidate();
+    }
+
+    private void bindCategoryLineChart(LineChart chart, List<StatisticsRepository.CategorySlice> slices,
+                                       int lineColor, int fillColor) {
+        List<Entry> entries = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        for (int i = 0; i < slices.size(); i++) {
+            StatisticsRepository.CategorySlice slice = slices.get(i);
+            entries.add(new Entry(i, slice.total));
+            labels.add(slice.name);
+        }
+
+        LineDataSet dataSet = new LineDataSet(entries, "");
+        dataSet.setMode(LineDataSet.Mode.LINEAR);
+        dataSet.setColor(lineColor);
+        dataSet.setLineWidth(2.4f);
+        dataSet.setCircleColor(lineColor);
+        dataSet.setCircleHoleColor(ContextCompat.getColor(this, R.color.grey_0));
+        dataSet.setCircleRadius(4f);
+        dataSet.setCircleHoleRadius(2f);
+        dataSet.setDrawValues(true);
+        dataSet.setValueTextColor(ContextCompat.getColor(this, R.color.grey_700));
+        dataSet.setValueTextSize(10f);
+        dataSet.setValueFormatter(new CompactNonZeroFormatter());
+        dataSet.setDrawFilled(true);
+        dataSet.setFillColor(fillColor);
+        dataSet.setFillAlpha(170);
+
+        XAxis xAxis = chart.getXAxis();
+        xAxis.setAxisMinimum(-0.3f);
+        xAxis.setAxisMaximum(Math.max(0.3f, labels.size() - 0.7f));
+        xAxis.setLabelCount(labels.size(), false);
+        xAxis.setValueFormatter(new ValueFormatter() {
+            @Override
+            public String getFormattedValue(float value) {
+                int idx = Math.round(value);
+                if (idx >= 0 && idx < labels.size()) return labels.get(idx);
+                return "";
+            }
+        });
+
+        chart.setData(new LineData(dataSet));
+        chart.animateX(400);
         chart.invalidate();
     }
 
@@ -795,35 +873,10 @@ public class StatisticsActivity extends AppCompatActivity {
         tv.setTextColor(ContextCompat.getColor(this, isGood ? R.color.success_300 : R.color.error_300));
     }
 
-    private void showCategoryTransactionsDialog(StatisticsRepository.CategorySlice slice,
-                                                int targetMode, boolean sevenDayWindow) {
+    private void showCategoryTransactionsDialog(StatisticsRepository.CategorySlice slice, int targetMode) {
         int userId = CategoryRepository.resolveUserId(this);
-        List<StatisticsRepository.CategoryTxItem> txs;
-        String periodText;
-        if (sevenDayWindow) {
-            Calendar end = Calendar.getInstance();
-            end.set(Calendar.DAY_OF_MONTH, 1);
-            end.set(Calendar.YEAR, selectedYear);
-            end.set(Calendar.MONTH, selectedMonth - 1);
-            end.set(Calendar.DAY_OF_MONTH, Math.min(selectedDay, end.getActualMaximum(Calendar.DAY_OF_MONTH)));
-            Calendar start = (Calendar) end.clone();
-            start.add(Calendar.DAY_OF_MONTH, -6);
-            String startIso = StatisticsRepository.formatIsoDate(
-                    start.get(Calendar.YEAR), start.get(Calendar.MONTH) + 1, start.get(Calendar.DAY_OF_MONTH));
-            String endIso = StatisticsRepository.formatIsoDate(
-                    end.get(Calendar.YEAR), end.get(Calendar.MONTH) + 1, end.get(Calendar.DAY_OF_MONTH));
-            txs = repository.getTransactionsForCategoryInRange(userId, startIso, endIso, pieType, slice.categoryId);
-            periodText = StatisticsRepository.formatDayMonth(startIso) + " – "
-                    + StatisticsRepository.formatDayMonth(endIso);
-        } else {
-            txs = repository.getTransactionsForCategoryInPeriod(
-                    userId, targetMode, selectedYear, selectedMonth, selectedDay, pieType, slice.categoryId);
-            periodText = targetMode == StatisticsRepository.PERIOD_DAY
-                    ? StatisticsRepository.formatDayDisplay(selectedYear, selectedMonth, selectedDay)
-                    : (targetMode == StatisticsRepository.PERIOD_YEAR
-                    ? StatisticsRepository.formatYearDisplay(selectedYear)
-                    : StatisticsRepository.formatMonthDisplay(selectedYear, selectedMonth));
-        }
+        List<StatisticsRepository.CategoryTxItem> txs = repository.getTransactionsForCategoryInPeriod(
+                userId, targetMode, selectedYear, selectedMonth, selectedDay, pieType, slice.categoryId);
         if (txs.isEmpty()) return;
 
         LayoutInflater inflater = LayoutInflater.from(this);
@@ -837,6 +890,11 @@ public class StatisticsActivity extends AppCompatActivity {
         ivIcon.setImageTintList(ColorStateList.valueOf(catColor));
 
         ((TextView) root.findViewById(R.id.tvDialogCatName)).setText(slice.name);
+        String periodText = targetMode == StatisticsRepository.PERIOD_DAY
+                ? StatisticsRepository.formatDayDisplay(selectedYear, selectedMonth, selectedDay)
+                : (targetMode == StatisticsRepository.PERIOD_YEAR
+                ? StatisticsRepository.formatYearDisplay(selectedYear)
+                : StatisticsRepository.formatMonthDisplay(selectedYear, selectedMonth));
         ((TextView) root.findViewById(R.id.tvDialogCatMeta)).setText(
                 getString(R.string.stat_tx_total_format, txs.size()) + " · " + periodText);
 
