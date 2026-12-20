@@ -22,7 +22,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.github.mikephil.charting.charts.BarChart;
 import com.github.mikephil.charting.charts.HorizontalBarChart;
-import com.github.mikephil.charting.charts.LineChart;
 import com.github.mikephil.charting.charts.PieChart;
 import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.components.YAxis;
@@ -30,8 +29,6 @@ import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
 import com.github.mikephil.charting.data.Entry;
-import com.github.mikephil.charting.data.LineData;
-import com.github.mikephil.charting.data.LineDataSet;
 import com.github.mikephil.charting.data.PieData;
 import com.github.mikephil.charting.data.PieDataSet;
 import com.github.mikephil.charting.data.PieEntry;
@@ -62,7 +59,6 @@ public class StatisticsActivity extends AppCompatActivity {
     private static final int CHART_PIE = 0;
     private static final int CHART_BAR = 1;
     private static final int CHART_HBAR = 2;
-    private static final int CHART_LINE = 3;
 
     private StatisticsRepository repository;
 
@@ -261,31 +257,6 @@ public class StatisticsActivity extends AppCompatActivity {
         hBarBottom.setGridColor(grey100);
         hBarBottom.setAxisLineColor(Color.TRANSPARENT);
         hBarBottom.setValueFormatter(new AxisMoneyFormatter());
-
-        card.lineChart.getDescription().setEnabled(false);
-        card.lineChart.getLegend().setEnabled(false);
-        card.lineChart.setDrawGridBackground(false);
-        card.lineChart.setPinchZoom(false);
-        card.lineChart.setScaleEnabled(false);
-        card.lineChart.setExtraBottomOffset(6f);
-        card.lineChart.setExtraRightOffset(12f);
-
-        XAxis lineX = card.lineChart.getXAxis();
-        lineX.setPosition(XAxis.XAxisPosition.BOTTOM);
-        lineX.setGranularity(1f);
-        lineX.setDrawGridLines(false);
-        lineX.setTextColor(grey500);
-        lineX.setTextSize(10f);
-        lineX.setAxisLineColor(grey100);
-
-        YAxis lineLeft = card.lineChart.getAxisLeft();
-        lineLeft.setAxisMinimum(0f);
-        lineLeft.setTextColor(grey500);
-        lineLeft.setTextSize(10f);
-        lineLeft.setGridColor(grey100);
-        lineLeft.setAxisLineColor(Color.TRANSPARENT);
-        lineLeft.setValueFormatter(new AxisMoneyFormatter());
-        card.lineChart.getAxisRight().setEnabled(false);
     }
 
     private void setupActions() {
@@ -308,8 +279,6 @@ public class StatisticsActivity extends AppCompatActivity {
                 selectedChartType = CHART_BAR;
             } else if (checkedIds.contains(R.id.chipHBar)) {
                 selectedChartType = CHART_HBAR;
-            } else if (checkedIds.contains(R.id.chipLine)) {
-                selectedChartType = CHART_LINE;
             } else {
                 selectedChartType = CHART_PIE;
             }
@@ -329,7 +298,6 @@ public class StatisticsActivity extends AppCompatActivity {
     private int chartChipIdFor(int type) {
         if (type == CHART_BAR) return R.id.chipBar;
         if (type == CHART_HBAR) return R.id.chipHBar;
-        if (type == CHART_LINE) return R.id.chipLine;
         return R.id.chipPie;
     }
 
@@ -507,7 +475,6 @@ public class StatisticsActivity extends AppCompatActivity {
         card.pieChart.setVisibility(View.GONE);
         card.barChart.setVisibility(View.GONE);
         card.hBarChart.setVisibility(View.GONE);
-        card.lineChart.setVisibility(View.GONE);
         card.layoutLegend.setVisibility(View.GONE);
         card.layoutCategoryLegend.setVisibility(View.GONE);
         card.tvEmpty.setVisibility(View.GONE);
@@ -535,18 +502,9 @@ public class StatisticsActivity extends AppCompatActivity {
             } else if (selectedChartType == CHART_HBAR) {
                 card.hBarChart.setVisibility(View.VISIBLE);
                 bindHBarChart(card.hBarChart, slices);
-            } else if (selectedChartType == CHART_BAR) {
+            } else {
                 card.barChart.setVisibility(View.VISIBLE);
                 bindCategoryVerticalBarChart(card.barChart, slices);
-            } else {
-                int seriesColor = ContextCompat.getColor(this, isIncome ? R.color.success_300 : R.color.error_300);
-                int fillColor = ContextCompat.getColor(this, isIncome ? R.color.success_25 : R.color.error_25);
-                card.layoutLegend.setVisibility(View.VISIBLE);
-                card.viewLegendDot.setBackgroundTintList(ColorStateList.valueOf(seriesColor));
-                card.tvLegendLabel.setText(isIncome ? R.string.stat_income : R.string.stat_expense);
-                card.tvLegendLabel.setTextColor(seriesColor);
-                card.lineChart.setVisibility(View.VISIBLE);
-                bindCategoryLineChart(card.lineChart, slices, seriesColor, fillColor);
             }
             bindCategoryLegend(card, slices);
             return;
@@ -566,19 +524,13 @@ public class StatisticsActivity extends AppCompatActivity {
         }
 
         int seriesColor = ContextCompat.getColor(this, isIncome ? R.color.success_300 : R.color.error_300);
-        int fillColor = ContextCompat.getColor(this, isIncome ? R.color.success_25 : R.color.error_25);
         card.layoutLegend.setVisibility(View.VISIBLE);
         card.viewLegendDot.setBackgroundTintList(ColorStateList.valueOf(seriesColor));
         card.tvLegendLabel.setText(isIncome ? R.string.stat_income : R.string.stat_expense);
         card.tvLegendLabel.setTextColor(seriesColor);
 
-        if (selectedChartType == CHART_BAR) {
-            card.barChart.setVisibility(View.VISIBLE);
-            bindSingleBarChart(card.barChart, series, isIncome, seriesColor);
-        } else {
-            card.lineChart.setVisibility(View.VISIBLE);
-            bindSeriesLineChart(card.lineChart, series, isIncome, seriesColor, fillColor);
-        }
+        card.barChart.setVisibility(View.VISIBLE);
+        bindSingleBarChart(card.barChart, series, isIncome, seriesColor);
 
         if (!slices.isEmpty()) {
             bindCategoryLegend(card, slices);
@@ -729,50 +681,6 @@ public class StatisticsActivity extends AppCompatActivity {
         chart.invalidate();
     }
 
-    private void bindCategoryLineChart(LineChart chart, List<StatisticsRepository.CategorySlice> slices,
-                                       int lineColor, int fillColor) {
-        List<Entry> entries = new ArrayList<>();
-        List<String> labels = new ArrayList<>();
-        for (int i = 0; i < slices.size(); i++) {
-            StatisticsRepository.CategorySlice slice = slices.get(i);
-            entries.add(new Entry(i, slice.total));
-            labels.add(slice.name);
-        }
-
-        LineDataSet dataSet = new LineDataSet(entries, "");
-        dataSet.setMode(LineDataSet.Mode.LINEAR);
-        dataSet.setColor(lineColor);
-        dataSet.setLineWidth(2.4f);
-        dataSet.setCircleColor(lineColor);
-        dataSet.setCircleHoleColor(ContextCompat.getColor(this, R.color.grey_0));
-        dataSet.setCircleRadius(4f);
-        dataSet.setCircleHoleRadius(2f);
-        dataSet.setDrawValues(true);
-        dataSet.setValueTextColor(ContextCompat.getColor(this, R.color.grey_700));
-        dataSet.setValueTextSize(10f);
-        dataSet.setValueFormatter(new CompactNonZeroFormatter());
-        dataSet.setDrawFilled(true);
-        dataSet.setFillColor(fillColor);
-        dataSet.setFillAlpha(170);
-
-        XAxis xAxis = chart.getXAxis();
-        xAxis.setAxisMinimum(-0.3f);
-        xAxis.setAxisMaximum(Math.max(0.3f, labels.size() - 0.7f));
-        xAxis.setLabelCount(labels.size(), false);
-        xAxis.setValueFormatter(new ValueFormatter() {
-            @Override
-            public String getFormattedValue(float value) {
-                int idx = Math.round(value);
-                if (idx >= 0 && idx < labels.size()) return labels.get(idx);
-                return "";
-            }
-        });
-
-        chart.setData(new LineData(dataSet));
-        chart.animateX(400);
-        chart.invalidate();
-    }
-
     private void bindSingleBarChart(BarChart chart, List<StatisticsRepository.MonthTotal> series,
                                     boolean isIncome, int barColor) {
         List<BarEntry> entries = new ArrayList<>();
@@ -808,51 +716,6 @@ public class StatisticsActivity extends AppCompatActivity {
 
         chart.setData(data);
         chart.animateY(400);
-        chart.invalidate();
-    }
-
-    private void bindSeriesLineChart(LineChart chart, List<StatisticsRepository.MonthTotal> series,
-                                     boolean isIncome, int lineColor, int fillColor) {
-        List<Entry> entries = new ArrayList<>();
-        List<String> labels = new ArrayList<>();
-        for (int i = 0; i < series.size(); i++) {
-            StatisticsRepository.MonthTotal m = series.get(i);
-            entries.add(new Entry(i, isIncome ? m.income : m.expense));
-            labels.add(m.shortLabel);
-        }
-
-        LineDataSet dataSet = new LineDataSet(entries, "");
-        dataSet.setMode(LineDataSet.Mode.LINEAR);
-        dataSet.setColor(lineColor);
-        dataSet.setLineWidth(2.4f);
-        dataSet.setCircleColor(lineColor);
-        dataSet.setCircleHoleColor(ContextCompat.getColor(this, R.color.grey_0));
-        dataSet.setCircleRadius(3.5f);
-        dataSet.setCircleHoleRadius(1.8f);
-        dataSet.setDrawValues(series.size() <= 7);
-        dataSet.setValueTextColor(ContextCompat.getColor(this, R.color.grey_700));
-        dataSet.setValueTextSize(9f);
-        dataSet.setValueFormatter(new CompactNonZeroFormatter());
-        dataSet.setDrawFilled(true);
-        dataSet.setFillColor(fillColor);
-        dataSet.setFillAlpha(170);
-        dataSet.setHighLightColor(lineColor);
-
-        XAxis xAxis = chart.getXAxis();
-        xAxis.setAxisMinimum(0f);
-        xAxis.setAxisMaximum(Math.max(1f, labels.size() - 1));
-        xAxis.setLabelCount(Math.min(labels.size(), 7), false);
-        xAxis.setValueFormatter(new ValueFormatter() {
-            @Override
-            public String getFormattedValue(float value) {
-                int idx = Math.round(value);
-                if (idx >= 0 && idx < labels.size()) return labels.get(idx);
-                return "";
-            }
-        });
-
-        chart.setData(new LineData(dataSet));
-        chart.animateX(400);
         chart.invalidate();
     }
 
@@ -948,7 +811,6 @@ public class StatisticsActivity extends AppCompatActivity {
         final PieChart pieChart;
         final BarChart barChart;
         final HorizontalBarChart hBarChart;
-        final LineChart lineChart;
         final TextView tvEmpty;
         final LinearLayout layoutCategoryLegend;
         List<StatisticsRepository.CategorySlice> lastSlices;
@@ -963,7 +825,6 @@ public class StatisticsActivity extends AppCompatActivity {
             pieChart = root.findViewById(R.id.cardPieChart);
             barChart = root.findViewById(R.id.cardBarChart);
             hBarChart = root.findViewById(R.id.cardHBarChart);
-            lineChart = root.findViewById(R.id.cardLineChart);
             tvEmpty = root.findViewById(R.id.tvCardEmpty);
             layoutCategoryLegend = root.findViewById(R.id.layoutCardCategoryLegend);
         }

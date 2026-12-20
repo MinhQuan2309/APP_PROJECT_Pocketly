@@ -396,12 +396,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stat_chart_hbar" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLine"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/stat_chart_line" />
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 

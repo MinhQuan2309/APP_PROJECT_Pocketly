@@ -69,13 +69,6 @@
             android:layout_marginTop="8dp"
             android:visibility="gone" />
 
-        <com.github.mikephil.charting.charts.LineChart
-            android:id="@+id/cardLineChart"
-            android:layout_width="match_parent"
-            android:layout_height="220dp"
-            android:layout_marginTop="8dp"
-            android:visibility="gone" />
-
         <TextView
             android:id="@+id/tvCardEmpty"
             style="@style/Text.Small"
