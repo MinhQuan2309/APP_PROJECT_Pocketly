@@ -428,4 +428,26 @@
     <string name="stat_card_year_title">Thống kê %1$s</string>
     <string name="stat_card_summary_format">Thu %1$s · Chi %2$s</string>
     <string name="stat_card_balance_format">Đầu kỳ %1$s → Cuối kỳ %2$s (%3$s)</string>
+
+    <!-- Ngân sách Trang chủ & Khoản cố định có sẵn -->
+    <string name="home_budget_title">Ngân sách tháng này</string>
+    <string name="home_budget_empty">Chưa đặt ngân sách tháng này — chạm để thiết lập và theo dõi vượt chi.</string>
+    <string name="home_budget_badge_safe">Trong hạn mức</string>
+    <string name="home_budget_badge_warn">Sắp chạm mức</string>
+    <string name="home_budget_badge_over">Vượt ngân sách</string>
+    <string name="home_budget_badge_none">Thiết lập</string>
+    <string name="home_budget_spent_format">Đã chi %1$s / %2$s</string>
+    <string name="home_budget_over_list_format">Vượt hạn mức: %1$s</string>
+    <string name="home_budget_warn_list_format">Sắp chạm 80%%: %1$s</string>
+    <string name="recurring_summary_expense">Chi cố định / tháng</string>
+    <string name="recurring_summary_income">Thu cố định / tháng</string>
+    <string name="recurring_presets_title">Chọn nhanh khoản cố định có sẵn</string>
+    <string name="recurring_preset_rent">Tiền trọ / nhà</string>
+    <string name="recurring_preset_utilities">Điện nước</string>
+    <string name="recurring_preset_internet">Internet / 4G</string>
+    <string name="recurring_preset_tuition">Học phí</string>
+    <string name="recurring_preset_commute">Gửi xe / Đi lại</string>
+    <string name="recurring_preset_food">Tiền ăn cố định</string>
+    <string name="recurring_preset_service">Dịch vụ / Gym</string>
+    <string name="recurring_preset_salary">Lương / Trợ cấp</string>
 </resources>

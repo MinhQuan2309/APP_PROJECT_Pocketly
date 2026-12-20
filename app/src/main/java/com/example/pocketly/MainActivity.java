@@ -1,6 +1,7 @@
 package com.example.pocketly;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -10,11 +11,14 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Trang chủ (P1, Phúc phụ trách) theo Figma FinSight "Homepage". */
@@ -43,6 +47,14 @@ public class MainActivity extends AppCompatActivity {
     private RecyclerView rvWallets;
     private RecyclerView rvRecentTransactions;
     private View cardEmptyTransactions;
+
+    private TextView tvHomeBudgetBadge;
+    private View layoutHomeBudgetProgress;
+    private TextView tvHomeBudgetSpent;
+    private TextView tvHomeBudgetPercent;
+    private LinearProgressIndicator progressHomeBudget;
+    private TextView tvHomeBudgetAlert;
+    private TextView tvHomeBudgetEmpty;
 
     private boolean hideBalance = false;
     private long currentTotalBalance = 0L;
@@ -121,6 +133,14 @@ public class MainActivity extends AppCompatActivity {
         rvWallets = findViewById(R.id.rvWallets);
         rvRecentTransactions = findViewById(R.id.rvRecentTransactions);
         cardEmptyTransactions = findViewById(R.id.cardEmptyTransactions);
+
+        tvHomeBudgetBadge = findViewById(R.id.tvHomeBudgetBadge);
+        layoutHomeBudgetProgress = findViewById(R.id.layoutHomeBudgetProgress);
+        tvHomeBudgetSpent = findViewById(R.id.tvHomeBudgetSpent);
+        tvHomeBudgetPercent = findViewById(R.id.tvHomeBudgetPercent);
+        progressHomeBudget = findViewById(R.id.progressHomeBudget);
+        tvHomeBudgetAlert = findViewById(R.id.tvHomeBudgetAlert);
+        tvHomeBudgetEmpty = findViewById(R.id.tvHomeBudgetEmpty);
     }
 
     private void setupRecyclerViews() {
@@ -151,6 +171,9 @@ public class MainActivity extends AppCompatActivity {
 
         Button btnManageWallets = findViewById(R.id.btnManageWallets);
         btnManageWallets.setOnClickListener(v -> openActivityIfExists("WalletActivity", null));
+
+        findViewById(R.id.cardHomeBudget).setOnClickListener(v ->
+                startActivity(new Intent(this, BudgetActivity.class)));
 
         View cardSavingGoals = findViewById(R.id.cardSavingGoals);
         cardSavingGoals.setOnClickListener(v ->
@@ -201,13 +224,89 @@ public class MainActivity extends AppCompatActivity {
                 ? Money.formatSigned(-monthly.expense)
                 : Money.format(0L));
 
-        // 3. 5 giao dịch gần nhất
+        // 3. Trạng thái ngân sách & cảnh báo vượt chi tháng hiện tại
+        renderHomeBudget(userId, HomeRepository.currentYearMonth());
+
+        // 4. 5 giao dịch gần nhất
         List<HomeRepository.RecentTransaction> recent =
                 repository.getRecentTransactions(userId, RECENT_LIMIT);
         transactionAdapter.submitList(recent);
         boolean empty = recent.isEmpty();
         rvRecentTransactions.setVisibility(empty ? View.GONE : View.VISIBLE);
         cardEmptyTransactions.setVisibility(empty ? View.VISIBLE : View.GONE);
+    }
+
+    private void renderHomeBudget(int userId, String ym) {
+        List<Budget> budgets = new BudgetRepository(this).getByMonth(userId, ym);
+        if (budgets.isEmpty()) {
+            layoutHomeBudgetProgress.setVisibility(View.GONE);
+            tvHomeBudgetEmpty.setVisibility(View.VISIBLE);
+            tvHomeBudgetBadge.setText(R.string.home_budget_badge_none);
+            tvHomeBudgetBadge.setTextColor(ContextCompat.getColor(this, R.color.primary_300));
+            tvHomeBudgetBadge.setBackgroundTintList(
+                    ColorStateList.valueOf(ContextCompat.getColor(this, R.color.primary_25)));
+            return;
+        }
+
+        layoutHomeBudgetProgress.setVisibility(View.VISIBLE);
+        tvHomeBudgetEmpty.setVisibility(View.GONE);
+
+        long totalSpent = 0L;
+        long totalLimit = 0L;
+        List<String> overList = new ArrayList<>();
+        List<String> warnList = new ArrayList<>();
+        for (Budget b : budgets) {
+            totalSpent += b.spentAmount;
+            totalLimit += b.limitAmount;
+            if (b.isOverLimit()) {
+                overList.add(b.categoryName + " (+" + Money.format(b.spentAmount - b.limitAmount) + ")");
+            } else if (b.isWarning()) {
+                warnList.add(b.categoryName + " (" + b.getPercent() + "%)");
+            }
+        }
+
+        int percent = totalLimit > 0
+                ? (int) Math.min(999, Math.round((totalSpent * 100.0) / totalLimit))
+                : 0;
+        tvHomeBudgetSpent.setText(getString(
+                R.string.home_budget_spent_format, Money.format(totalSpent), Money.format(totalLimit)));
+        tvHomeBudgetPercent.setText(percent + "%");
+        progressHomeBudget.setProgress(Math.min(100, percent));
+
+        boolean isOver = !overList.isEmpty() || totalSpent >= totalLimit;
+        boolean isWarn = !isOver && (!warnList.isEmpty() || percent >= 80);
+
+        int accentRes = isOver ? R.color.error_300 : (isWarn ? R.color.warning_300 : R.color.success_300);
+        int bgRes = isOver ? R.color.error_25 : (isWarn ? R.color.warning_25 : R.color.success_25);
+        int badgeTextRes = isOver ? R.string.home_budget_badge_over
+                : (isWarn ? R.string.home_budget_badge_warn : R.string.home_budget_badge_safe);
+
+        int accentColor = ContextCompat.getColor(this, accentRes);
+        int bgColor = ContextCompat.getColor(this, bgRes);
+        progressHomeBudget.setIndicatorColor(isOver || isWarn
+                ? accentColor : ContextCompat.getColor(this, R.color.primary_300));
+        tvHomeBudgetPercent.setTextColor(accentColor);
+        tvHomeBudgetBadge.setText(badgeTextRes);
+        tvHomeBudgetBadge.setTextColor(accentColor);
+        tvHomeBudgetBadge.setBackgroundTintList(ColorStateList.valueOf(bgColor));
+
+        if (!overList.isEmpty()) {
+            tvHomeBudgetAlert.setVisibility(View.VISIBLE);
+            tvHomeBudgetAlert.setText(getString(
+                    R.string.home_budget_over_list_format, String.join(", ", overList)));
+            tvHomeBudgetAlert.setTextColor(ContextCompat.getColor(this, R.color.error_300));
+            tvHomeBudgetAlert.setBackgroundTintList(
+                    ColorStateList.valueOf(ContextCompat.getColor(this, R.color.error_25)));
+        } else if (!warnList.isEmpty()) {
+            tvHomeBudgetAlert.setVisibility(View.VISIBLE);
+            tvHomeBudgetAlert.setText(getString(
+                    R.string.home_budget_warn_list_format, String.join(", ", warnList)));
+            tvHomeBudgetAlert.setTextColor(ContextCompat.getColor(this, R.color.warning_300));
+            tvHomeBudgetAlert.setBackgroundTintList(
+                    ColorStateList.valueOf(ContextCompat.getColor(this, R.color.warning_25)));
+        } else {
+            tvHomeBudgetAlert.setVisibility(View.GONE);
+        }
     }
 
     private void renderBalanceVisibility() {

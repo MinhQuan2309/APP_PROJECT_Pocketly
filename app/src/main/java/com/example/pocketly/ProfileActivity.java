@@ -32,6 +32,8 @@ public class ProfileActivity extends AppCompatActivity {
 
         findViewById(R.id.rowBudget).setOnClickListener(v ->
                 startActivity(new Intent(this, BudgetActivity.class)));
+        findViewById(R.id.rowRecurring).setOnClickListener(v ->
+                startActivity(new Intent(this, RecurringActivity.class)));
         findViewById(R.id.rowCategory).setOnClickListener(v ->
                 startActivity(new Intent(this, CategoryActivity.class)));
         findViewById(R.id.rowWallet).setOnClickListener(v ->

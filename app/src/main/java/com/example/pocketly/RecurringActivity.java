@@ -9,6 +9,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -18,6 +19,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Giao dịch định kỳ (T6, Thiện phụ trách): xem, thêm, sửa, xoá lịch.
@@ -25,10 +27,48 @@ import java.util.List;
  */
 public class RecurringActivity extends AppCompatActivity {
 
+    private static class FixedPreset {
+        final int labelRes;
+        final String type;
+        final int defaultDay;
+        final int iconRes;
+        final String[] categoryKeywords;
+
+        FixedPreset(int labelRes, String type, int defaultDay, int iconRes, String... categoryKeywords) {
+            this.labelRes = labelRes;
+            this.type = type;
+            this.defaultDay = defaultDay;
+            this.iconRes = iconRes;
+            this.categoryKeywords = categoryKeywords;
+        }
+    }
+
+    private static final FixedPreset[] PRESETS = {
+            new FixedPreset(R.string.recurring_preset_rent, Transaction.TYPE_EXPENSE, 5,
+                    R.drawable.ic_cat_home, "nhà", "hoá đơn", "hóa đơn"),
+            new FixedPreset(R.string.recurring_preset_utilities, Transaction.TYPE_EXPENSE, 10,
+                    R.drawable.ic_cat_bills, "hoá đơn", "hóa đơn", "điện"),
+            new FixedPreset(R.string.recurring_preset_internet, Transaction.TYPE_EXPENSE, 1,
+                    R.drawable.ic_cat_bills, "hoá đơn", "hóa đơn", "mạng"),
+            new FixedPreset(R.string.recurring_preset_tuition, Transaction.TYPE_EXPENSE, 15,
+                    R.drawable.ic_cat_education, "giáo dục", "học"),
+            new FixedPreset(R.string.recurring_preset_commute, Transaction.TYPE_EXPENSE, 1,
+                    R.drawable.ic_cat_transport, "di chuyển", "xe"),
+            new FixedPreset(R.string.recurring_preset_food, Transaction.TYPE_EXPENSE, 1,
+                    R.drawable.ic_cat_food, "ăn uống", "ăn"),
+            new FixedPreset(R.string.recurring_preset_service, Transaction.TYPE_EXPENSE, 1,
+                    R.drawable.ic_cat_entertainment, "giải trí", "sức khoẻ", "dịch vụ"),
+            new FixedPreset(R.string.recurring_preset_salary, Transaction.TYPE_INCOME, 5,
+                    R.drawable.ic_cat_salary, "lương", "thưởng")
+    };
+
     private RecurringRepository repository;
     private int userId;
     private RecurringAdapter adapter;
     private TextView tvEmpty;
+    private TextView tvExpenseTotal;
+    private TextView tvIncomeTotal;
+    private ChipGroup chipGroupPresets;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,15 +78,18 @@ public class RecurringActivity extends AppCompatActivity {
         repository = new RecurringRepository(this);
         userId = CategoryRepository.resolveUserId(this);
         tvEmpty = findViewById(R.id.tvEmpty);
+        tvExpenseTotal = findViewById(R.id.tvRecurringExpenseTotal);
+        tvIncomeTotal = findViewById(R.id.tvRecurringIncomeTotal);
+        chipGroupPresets = findViewById(R.id.chipGroupPresets);
 
         // Danh sách: bấm vào một lịch để sửa
         RecyclerView rv = findViewById(R.id.rvRecurring);
-        adapter = new RecurringAdapter(this::showEditDialog);
+        adapter = new RecurringAdapter(item -> showEditDialog(item, null));
         rv.setLayoutManager(new LinearLayoutManager(this));
         rv.setAdapter(adapter);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
-        findViewById(R.id.btnAdd).setOnClickListener(v -> showEditDialog(null));
+        findViewById(R.id.btnAdd).setOnClickListener(v -> showEditDialog(null, null));
     }
 
     @Override
@@ -65,10 +108,71 @@ public class RecurringActivity extends AppCompatActivity {
         List<RecurringRepository.Recurring> list = repository.getAll(userId);
         adapter.submitList(list);
         tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+
+        long totalExp = 0L;
+        long totalInc = 0L;
+        for (RecurringRepository.Recurring item : list) {
+            if (item.isIncome()) totalInc += item.amount;
+            else totalExp += item.amount;
+        }
+        tvExpenseTotal.setText(totalExp > 0 ? Money.formatSigned(-totalExp) : Money.format(0L));
+        tvIncomeTotal.setText(totalInc > 0 ? Money.formatSigned(totalInc) : Money.format(0L));
+
+        renderPresetChips(list);
     }
 
-    /** Hộp thoại thêm (item = null) hoặc sửa một lịch định kỳ. */
-    private void showEditDialog(RecurringRepository.Recurring item) {
+    /** Tạo hàng chip mẫu khoản cố định có sẵn; khoản đã tạo hiện dấu tích và bấm để sửa nhanh. */
+    private void renderPresetChips(List<RecurringRepository.Recurring> existing) {
+        chipGroupPresets.removeAllViews();
+        int primary = ContextCompat.getColor(this, R.color.primary_300);
+        int success = ContextCompat.getColor(this, R.color.success_300);
+
+        for (FixedPreset preset : PRESETS) {
+            String label = getString(preset.labelRes);
+            RecurringRepository.Recurring matched = findMatchingRecurring(existing, label);
+
+            Chip chip = new Chip(this);
+            chip.setText(label);
+            chip.setCheckable(false);
+            chip.setChipIconResource(matched != null ? R.drawable.ic_check : preset.iconRes);
+            chip.setChipIconTint(ColorStateList.valueOf(matched != null ? success : primary));
+            chip.setChipIconVisible(true);
+            chip.setOnClickListener(v -> {
+                if (matched != null) {
+                    showEditDialog(matched, null);
+                } else {
+                    showEditDialog(null, preset);
+                }
+            });
+            chipGroupPresets.addView(chip);
+        }
+    }
+
+    private static RecurringRepository.Recurring findMatchingRecurring(
+            List<RecurringRepository.Recurring> list, String presetLabel) {
+        String target = presetLabel.toLowerCase(Locale.ROOT);
+        for (RecurringRepository.Recurring item : list) {
+            if (item.note != null && item.note.trim().toLowerCase(Locale.ROOT).equals(target)) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    private int findCategoryIdForPreset(FixedPreset preset) {
+        List<Category> categories = new CategoryRepository(this).getByType(userId, preset.type);
+        for (String kw : preset.categoryKeywords) {
+            for (Category c : categories) {
+                if (c.name != null && c.name.toLowerCase(Locale.ROOT).contains(kw)) {
+                    return c.id;
+                }
+            }
+        }
+        return categories.isEmpty() ? -1 : categories.get(0).id;
+    }
+
+    /** Hộp thoại thêm (item = null, có thể điền sẵn từ preset) hoặc sửa một lịch định kỳ. */
+    private void showEditDialog(RecurringRepository.Recurring item, FixedPreset preset) {
         View view = getLayoutInflater().inflate(R.layout.dialog_recurring, null);
         ChipGroup chipGroupType = view.findViewById(R.id.chipGroupType);
         ChipGroup chipGroupCategory = view.findViewById(R.id.chipGroupCategory);
@@ -80,16 +184,24 @@ public class RecurringActivity extends AppCompatActivity {
         TextInputEditText edtNote = view.findViewById(R.id.edtNote);
         TextView tvError = view.findViewById(R.id.tvError);
 
-        // Bản ghi đang sửa (thêm mới thì tạo bản trống)
+        // Bản ghi đang sửa (thêm mới thì tạo bản trống, hoặc đổ sẵn từ mẫu cố định)
         RecurringRepository.Recurring r = item != null ? item : new RecurringRepository.Recurring();
         r.userId = userId;
 
-        // Đổ dữ liệu cũ lên form khi sửa
         if (item != null) {
             edtAmount.setText(String.valueOf(item.amount));
             edtDay.setText(String.valueOf(item.dayOfMonth));
             edtNote.setText(item.note);
             if (item.isIncome()) chipGroupType.check(R.id.chipIncome);
+        } else if (preset != null) {
+            r.type = preset.type;
+            r.dayOfMonth = preset.defaultDay;
+            r.categoryId = findCategoryIdForPreset(preset);
+            edtDay.setText(String.valueOf(preset.defaultDay));
+            edtNote.setText(getString(preset.labelRes));
+            if (Transaction.TYPE_INCOME.equals(preset.type)) {
+                chipGroupType.check(R.id.chipIncome);
+            }
         }
 
         // Mảng 1 phần tử để sửa được bên trong lambda
