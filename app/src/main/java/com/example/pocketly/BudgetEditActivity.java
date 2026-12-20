@@ -1,5 +1,6 @@
 package com.example.pocketly;
 
+import android.app.DatePickerDialog;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Editable;
@@ -18,7 +19,9 @@ import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
 /** Đặt hoặc sửa hạn mức ngân sách theo danh mục và tháng (H4). */
 public class BudgetEditActivity extends AppCompatActivity {
@@ -27,7 +30,8 @@ public class BudgetEditActivity extends AppCompatActivity {
     private int userId;
     private int budgetId = -1;
     private int selectedCategoryId = -1;
-    private String selectedMonth;
+    private String selectedPeriod;
+    private int periodMode;
 
     private TextView tvMonth;
     private ChipGroup chipGroupCategory;
@@ -44,13 +48,15 @@ public class BudgetEditActivity extends AppCompatActivity {
         userId = CategoryRepository.resolveUserId(this);
         budgetId = getIntent().getIntExtra(BudgetActivity.EXTRA_BUDGET_ID, -1);
 
-        String extraMonth = getIntent().getStringExtra(BudgetActivity.EXTRA_MONTH);
-        selectedMonth = (extraMonth != null && extraMonth.length() >= 7)
-                ? extraMonth.substring(0, 7)
+        String extraPeriod = getIntent().getStringExtra(BudgetActivity.EXTRA_MONTH);
+        selectedPeriod = (extraPeriod != null && extraPeriod.length() >= 4)
+                ? extraPeriod
                 : BudgetRepository.currentMonth();
+        periodMode = BudgetRepository.detectPeriodMode(selectedPeriod);
 
         ImageButton btnBack = findViewById(R.id.btnBack);
         TextView tvTitle = findViewById(R.id.tvTitle);
+        ChipGroup chipGroupPeriod = findViewById(R.id.chipGroupBudgetPeriod);
         ImageButton btnPrevMonth = findViewById(R.id.btnPrevMonth);
         ImageButton btnNextMonth = findViewById(R.id.btnNextMonth);
         tvMonth = findViewById(R.id.tvMonth);
@@ -68,23 +74,41 @@ public class BudgetEditActivity extends AppCompatActivity {
                 return;
             }
             tvTitle.setText(R.string.budget_edit);
-            selectedMonth = existing.month;
+            selectedPeriod = existing.month;
+            periodMode = BudgetRepository.detectPeriodMode(selectedPeriod);
             selectedCategoryId = existing.categoryId;
             edtLimit.setText(String.valueOf(existing.limitAmount));
             btnDeleteBudget.setVisibility(View.VISIBLE);
         }
 
-        tvMonth.setText(BudgetRepository.formatMonthLabel(selectedMonth));
+        chipGroupPeriod.check(periodMode == BudgetRepository.PERIOD_DAY ? R.id.chipBudgetDay
+                : (periodMode == BudgetRepository.PERIOD_YEAR ? R.id.chipBudgetYear : R.id.chipBudgetMonth));
+        chipGroupPeriod.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            int nextMode = checkedIds.contains(R.id.chipBudgetDay) ? BudgetRepository.PERIOD_DAY
+                    : (checkedIds.contains(R.id.chipBudgetYear)
+                    ? BudgetRepository.PERIOD_YEAR : BudgetRepository.PERIOD_MONTH);
+            if (nextMode != periodMode) {
+                periodMode = nextMode;
+                selectedPeriod = BudgetRepository.currentPeriod(periodMode);
+                tvMonth.setText(BudgetRepository.formatPeriodLabel(selectedPeriod));
+                tvCategoryError.setVisibility(View.GONE);
+            }
+        });
+
+        tvMonth.setText(BudgetRepository.formatPeriodLabel(selectedPeriod));
 
         btnPrevMonth.setOnClickListener(v -> {
-            selectedMonth = BudgetRepository.shiftMonth(selectedMonth, -1);
-            tvMonth.setText(BudgetRepository.formatMonthLabel(selectedMonth));
+            selectedPeriod = BudgetRepository.shiftPeriod(selectedPeriod, -1);
+            tvMonth.setText(BudgetRepository.formatPeriodLabel(selectedPeriod));
             tvCategoryError.setVisibility(View.GONE);
         });
         btnNextMonth.setOnClickListener(v -> {
-            selectedMonth = BudgetRepository.shiftMonth(selectedMonth, 1);
-            tvMonth.setText(BudgetRepository.formatMonthLabel(selectedMonth));
+            selectedPeriod = BudgetRepository.shiftPeriod(selectedPeriod, 1);
+            tvMonth.setText(BudgetRepository.formatPeriodLabel(selectedPeriod));
             tvCategoryError.setVisibility(View.GONE);
+        });
+        tvMonth.setOnClickListener(v -> {
+            if (periodMode == BudgetRepository.PERIOD_DAY) pickDay();
         });
 
         loadExpenseCategories();
@@ -107,6 +131,23 @@ public class BudgetEditActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
         btnSave.setOnClickListener(v -> save());
         btnDeleteBudget.setOnClickListener(v -> confirmDelete());
+    }
+
+    private void pickDay() {
+        Calendar cal = Calendar.getInstance();
+        if (selectedPeriod != null && selectedPeriod.length() >= 10) {
+            try {
+                cal.set(Integer.parseInt(selectedPeriod.substring(0, 4)),
+                        Integer.parseInt(selectedPeriod.substring(5, 7)) - 1,
+                        Integer.parseInt(selectedPeriod.substring(8, 10)));
+            } catch (Exception ignored) {
+            }
+        }
+        new DatePickerDialog(this, (view, y, m, d) -> {
+            selectedPeriod = String.format(Locale.US, "%04d-%02d-%02d", y, m + 1, d);
+            tvMonth.setText(BudgetRepository.formatPeriodLabel(selectedPeriod));
+            tvCategoryError.setVisibility(View.GONE);
+        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show();
     }
 
     private void loadExpenseCategories() {
@@ -146,8 +187,8 @@ public class BudgetEditActivity extends AppCompatActivity {
             tvCategoryError.setVisibility(View.VISIBLE);
             return;
         }
-        if (budgetRepository.exists(userId, selectedCategoryId, selectedMonth, budgetId)) {
-            tvCategoryError.setText(R.string.budget_error_duplicate);
+        if (budgetRepository.exists(userId, selectedCategoryId, selectedPeriod, budgetId)) {
+            tvCategoryError.setText(R.string.budget_error_duplicate_period);
             tvCategoryError.setVisibility(View.VISIBLE);
             return;
         }
@@ -166,12 +207,12 @@ public class BudgetEditActivity extends AppCompatActivity {
         }
 
         if (budgetId == -1) {
-            budgetRepository.insert(userId, selectedCategoryId, selectedMonth, limit);
+            budgetRepository.insert(userId, selectedCategoryId, selectedPeriod, limit);
         } else {
-            budgetRepository.update(budgetId, userId, selectedCategoryId, selectedMonth, limit);
+            budgetRepository.update(budgetId, userId, selectedCategoryId, selectedPeriod, limit);
         }
 
-        BudgetAlert.checkBudget(this, userId, selectedCategoryId, selectedMonth);
+        BudgetAlert.checkBudget(this, userId, selectedCategoryId, selectedPeriod);
         Toast.makeText(this, R.string.budget_saved, Toast.LENGTH_SHORT).show();
         finish();
     }
