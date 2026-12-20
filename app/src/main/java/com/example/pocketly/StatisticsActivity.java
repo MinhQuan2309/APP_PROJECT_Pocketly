@@ -17,8 +17,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -67,7 +65,6 @@ public class StatisticsActivity extends AppCompatActivity {
     private static final int CHART_LINE = 3;
 
     private StatisticsRepository repository;
-    private CategoryStatAdapter categoryAdapter;
 
     private TextView tvMonthLabel;
     private TextView tvCompareCurrentMonth;
@@ -90,10 +87,6 @@ public class StatisticsActivity extends AppCompatActivity {
     private ChartCardHolder dayCard;
     private ChartCardHolder monthCard;
     private ChartCardHolder yearCard;
-
-    private TextView tvPieDetailsHeader;
-    private TextView tvPieDetailsHint;
-    private RecyclerView rvCategoryStats;
 
     private int selectedYear;
     private int selectedMonth; // 1..12
@@ -182,13 +175,6 @@ public class StatisticsActivity extends AppCompatActivity {
         configureChartCard(dayCard);
         configureChartCard(monthCard);
         configureChartCard(yearCard);
-
-        tvPieDetailsHeader = findViewById(R.id.tvPieDetailsHeader);
-        tvPieDetailsHint = findViewById(R.id.tvPieDetailsHint);
-        rvCategoryStats = findViewById(R.id.rvCategoryStats);
-        categoryAdapter = new CategoryStatAdapter(slice -> showCategoryTransactionsDialog(slice, periodMode));
-        rvCategoryStats.setLayoutManager(new LinearLayoutManager(this));
-        rvCategoryStats.setAdapter(categoryAdapter);
     }
 
     private void configureChartCard(ChartCardHolder card) {
@@ -233,7 +219,7 @@ public class StatisticsActivity extends AppCompatActivity {
         XAxis barX = card.barChart.getXAxis();
         barX.setPosition(XAxis.XAxisPosition.BOTTOM);
         barX.setGranularity(1f);
-        barX.setCenterAxisLabels(true);
+        barX.setCenterAxisLabels(false);
         barX.setDrawGridLines(false);
         barX.setTextColor(grey500);
         barX.setTextSize(10f);
@@ -292,6 +278,7 @@ public class StatisticsActivity extends AppCompatActivity {
         lineX.setAxisLineColor(grey100);
 
         YAxis lineLeft = card.lineChart.getAxisLeft();
+        lineLeft.setAxisMinimum(0f);
         lineLeft.setTextColor(grey500);
         lineLeft.setTextSize(10f);
         lineLeft.setGridColor(grey100);
@@ -492,26 +479,10 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private void refreshCharts(int userId) {
-        boolean isCategoryChart = (selectedChartType == CHART_PIE || selectedChartType == CHART_HBAR);
-        chipGroupPieType.setVisibility(isCategoryChart ? View.VISIBLE : View.GONE);
-
+        chipGroupPieType.setVisibility(View.VISIBLE);
         renderChartCard(dayCard, userId);
         renderChartCard(monthCard, userId);
         renderChartCard(yearCard, userId);
-
-        if (isCategoryChart) {
-            List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
-                    userId, periodMode, selectedYear, selectedMonth, selectedDay, pieType);
-            boolean hasSlices = !slices.isEmpty();
-            tvPieDetailsHeader.setVisibility(hasSlices ? View.VISIBLE : View.GONE);
-            tvPieDetailsHint.setVisibility(hasSlices ? View.VISIBLE : View.GONE);
-            rvCategoryStats.setVisibility(hasSlices ? View.VISIBLE : View.GONE);
-            categoryAdapter.submitList(hasSlices ? slices : null);
-        } else {
-            tvPieDetailsHeader.setVisibility(View.GONE);
-            tvPieDetailsHint.setVisibility(View.GONE);
-            rvCategoryStats.setVisibility(View.GONE);
-        }
     }
 
     private void renderChartCard(ChartCardHolder card, int userId) {
@@ -532,17 +503,20 @@ public class StatisticsActivity extends AppCompatActivity {
         card.hBarChart.setVisibility(View.GONE);
         card.lineChart.setVisibility(View.GONE);
         card.layoutLegend.setVisibility(View.GONE);
+        card.layoutCategoryLegend.setVisibility(View.GONE);
         card.tvEmpty.setVisibility(View.GONE);
 
-        if (selectedChartType == CHART_PIE || selectedChartType == CHART_HBAR) {
-            StatisticsRepository.PeriodInsights info =
-                    repository.getPeriodInsights(userId, mode, selectedYear, selectedMonth, selectedDay);
-            card.tvSubtitle.setText(getString(
-                    R.string.stat_card_summary_format, Money.format(info.income), Money.format(info.expense)));
+        boolean isIncome = StatisticsRepository.TYPE_INCOME.equals(pieType);
+        StatisticsRepository.PeriodInsights info =
+                repository.getPeriodInsights(userId, mode, selectedYear, selectedMonth, selectedDay);
+        card.tvSubtitle.setText(getString(
+                R.string.stat_card_summary_format, Money.format(info.income), Money.format(info.expense)));
 
-            List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
-                    userId, mode, selectedYear, selectedMonth, selectedDay, pieType);
-            card.lastSlices = slices;
+        List<StatisticsRepository.CategorySlice> slices = repository.getCategoryBreakdownForPeriod(
+                userId, mode, selectedYear, selectedMonth, selectedDay, pieType);
+        card.lastSlices = slices;
+
+        if (selectedChartType == CHART_PIE || selectedChartType == CHART_HBAR) {
             if (slices.isEmpty()) {
                 card.tvEmpty.setVisibility(View.VISIBLE);
                 return;
@@ -554,47 +528,69 @@ public class StatisticsActivity extends AppCompatActivity {
                 card.hBarChart.setVisibility(View.VISIBLE);
                 bindHBarChart(card.hBarChart, slices);
             }
+            bindCategoryLegend(card, slices);
             return;
         }
 
-        if (selectedChartType == CHART_BAR) {
-            List<StatisticsRepository.MonthTotal> series = (mode == StatisticsRepository.PERIOD_MONTH)
-                    ? repository.getMonthWeeklyBarSeries(userId, selectedYear, selectedMonth)
-                    : repository.getBarSeriesForPeriod(userId, mode, selectedYear, selectedMonth, selectedDay);
+        List<StatisticsRepository.MonthTotal> series = (mode == StatisticsRepository.PERIOD_MONTH)
+                ? repository.getMonthWeeklyBarSeries(userId, selectedYear, selectedMonth)
+                : repository.getBarSeriesForPeriod(userId, mode, selectedYear, selectedMonth, selectedDay);
 
-            long sumInc = 0L;
-            long sumExp = 0L;
-            for (StatisticsRepository.MonthTotal m : series) {
-                sumInc += m.income;
-                sumExp += m.expense;
-            }
-            card.tvSubtitle.setText(getString(
-                    R.string.stat_card_summary_format, Money.format(sumInc), Money.format(sumExp)));
-
-            if (sumInc == 0L && sumExp == 0L) {
-                card.tvEmpty.setVisibility(View.VISIBLE);
-                return;
-            }
-            card.layoutLegend.setVisibility(View.VISIBLE);
-            card.barChart.setVisibility(View.VISIBLE);
-            bindGroupedBarChart(card.barChart, series);
-            return;
+        long totalSeries = 0L;
+        for (StatisticsRepository.MonthTotal m : series) {
+            totalSeries += isIncome ? m.income : m.expense;
         }
 
-        StatisticsRepository.BalanceTrend trend =
-                repository.getBalanceTrendForPeriod(userId, mode, selectedYear, selectedMonth, selectedDay);
-        long delta = trend.closingBalance - trend.openingBalance;
-        card.tvSubtitle.setText(getString(R.string.stat_card_balance_format,
-                Money.format(trend.openingBalance),
-                Money.format(trend.closingBalance),
-                Money.formatSigned(delta)));
-
-        if (!trend.hasTransactionsInMonth || trend.points.isEmpty()) {
+        if (totalSeries <= 0L) {
             card.tvEmpty.setVisibility(View.VISIBLE);
             return;
         }
-        card.lineChart.setVisibility(View.VISIBLE);
-        bindLineChart(card.lineChart, trend);
+
+        int seriesColor = ContextCompat.getColor(this, isIncome ? R.color.success_300 : R.color.error_300);
+        int fillColor = ContextCompat.getColor(this, isIncome ? R.color.success_25 : R.color.error_25);
+        card.layoutLegend.setVisibility(View.VISIBLE);
+        card.viewLegendDot.setBackgroundTintList(ColorStateList.valueOf(seriesColor));
+        card.tvLegendLabel.setText(isIncome ? R.string.stat_income : R.string.stat_expense);
+        card.tvLegendLabel.setTextColor(seriesColor);
+
+        if (selectedChartType == CHART_BAR) {
+            card.barChart.setVisibility(View.VISIBLE);
+            bindSingleBarChart(card.barChart, series, isIncome, seriesColor);
+        } else {
+            card.lineChart.setVisibility(View.VISIBLE);
+            bindSeriesLineChart(card.lineChart, series, isIncome, seriesColor, fillColor);
+        }
+
+        if (!slices.isEmpty()) {
+            bindCategoryLegend(card, slices);
+        }
+    }
+
+    /** Liệt kê đủ mọi danh mục (chấm màu, tên, %, số tiền) ngay trong từng card biểu đồ. */
+    private void bindCategoryLegend(ChartCardHolder card, List<StatisticsRepository.CategorySlice> slices) {
+        card.layoutCategoryLegend.removeAllViews();
+        card.layoutCategoryLegend.setVisibility(View.VISIBLE);
+
+        View divider = new View(this);
+        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, Math.round(getResources().getDisplayMetrics().density));
+        divLp.bottomMargin = Math.round(6 * getResources().getDisplayMetrics().density);
+        divider.setLayoutParams(divLp);
+        divider.setBackgroundResource(R.drawable.divider);
+        card.layoutCategoryLegend.addView(divider);
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (StatisticsRepository.CategorySlice slice : slices) {
+            View row = inflater.inflate(R.layout.item_chart_legend, card.layoutCategoryLegend, false);
+            int color = CategoryRepository.parseColor(slice.color);
+            row.findViewById(R.id.viewLegendColor).setBackgroundTintList(ColorStateList.valueOf(color));
+            ((TextView) row.findViewById(R.id.tvLegendName)).setText(slice.name);
+            ((TextView) row.findViewById(R.id.tvLegendPercent)).setText(
+                    String.format(Locale.US, "%.1f%%", slice.percentage));
+            ((TextView) row.findViewById(R.id.tvLegendAmount)).setText(Money.format(slice.total));
+            row.setOnClickListener(v -> showCategoryTransactionsDialog(slice, card.cardPeriodMode));
+            card.layoutCategoryLegend.addView(row);
+        }
     }
 
     private void bindPieChart(PieChart chart, List<StatisticsRepository.CategorySlice> slices) {
@@ -673,84 +669,75 @@ public class StatisticsActivity extends AppCompatActivity {
         chart.invalidate();
     }
 
-    private void bindGroupedBarChart(BarChart chart, List<StatisticsRepository.MonthTotal> series) {
-        List<BarEntry> incomeEntries = new ArrayList<>();
-        List<BarEntry> expenseEntries = new ArrayList<>();
+    private void bindSingleBarChart(BarChart chart, List<StatisticsRepository.MonthTotal> series,
+                                    boolean isIncome, int barColor) {
+        List<BarEntry> entries = new ArrayList<>();
         List<String> labels = new ArrayList<>();
         for (int i = 0; i < series.size(); i++) {
             StatisticsRepository.MonthTotal m = series.get(i);
-            incomeEntries.add(new BarEntry(i, m.income));
-            expenseEntries.add(new BarEntry(i, m.expense));
+            entries.add(new BarEntry(i, isIncome ? m.income : m.expense));
             labels.add(m.shortLabel);
         }
 
-        int grey700 = ContextCompat.getColor(this, R.color.grey_700);
-        boolean showValues = series.size() <= 7;
+        BarDataSet dataSet = new BarDataSet(entries, "");
+        dataSet.setColor(barColor);
+        dataSet.setDrawValues(true);
+        dataSet.setValueTextColor(ContextCompat.getColor(this, R.color.grey_700));
+        dataSet.setValueTextSize(9f);
+        dataSet.setValueFormatter(new CompactNonZeroFormatter());
 
-        BarDataSet incomeSet = new BarDataSet(incomeEntries, getString(R.string.stat_income));
-        incomeSet.setColor(ContextCompat.getColor(this, R.color.success_300));
-        incomeSet.setDrawValues(showValues);
-        incomeSet.setValueTextColor(grey700);
-        incomeSet.setValueTextSize(9f);
-        incomeSet.setValueFormatter(new CompactNonZeroFormatter());
-
-        BarDataSet expenseSet = new BarDataSet(expenseEntries, getString(R.string.stat_expense));
-        expenseSet.setColor(ContextCompat.getColor(this, R.color.error_300));
-        expenseSet.setDrawValues(showValues);
-        expenseSet.setValueTextColor(grey700);
-        expenseSet.setValueTextSize(9f);
-        expenseSet.setValueFormatter(new CompactNonZeroFormatter());
-
-        BarData data = new BarData(incomeSet, expenseSet);
-        data.setBarWidth(0.34f);
+        BarData data = new BarData(dataSet);
+        data.setBarWidth(0.55f);
 
         XAxis xAxis = chart.getXAxis();
-        xAxis.setAxisMinimum(0f);
-        xAxis.setAxisMaximum(series.size());
+        xAxis.setAxisMinimum(-0.5f);
+        xAxis.setAxisMaximum(series.size() - 0.5f);
         xAxis.setLabelCount(series.size());
         xAxis.setValueFormatter(new ValueFormatter() {
             @Override
             public String getFormattedValue(float value) {
-                int idx = (int) Math.floor(value);
+                int idx = Math.round(value);
                 if (idx >= 0 && idx < labels.size()) return labels.get(idx);
                 return "";
             }
         });
 
         chart.setData(data);
-        chart.groupBars(0f, 0.24f, 0.04f);
         chart.animateY(400);
         chart.invalidate();
     }
 
-    private void bindLineChart(LineChart chart, StatisticsRepository.BalanceTrend trend) {
+    private void bindSeriesLineChart(LineChart chart, List<StatisticsRepository.MonthTotal> series,
+                                     boolean isIncome, int lineColor, int fillColor) {
         List<Entry> entries = new ArrayList<>();
         List<String> labels = new ArrayList<>();
-        for (int i = 0; i < trend.points.size(); i++) {
-            StatisticsRepository.BalancePoint pt = trend.points.get(i);
-            entries.add(new Entry(i, pt.balance));
-            labels.add(pt.label);
+        for (int i = 0; i < series.size(); i++) {
+            StatisticsRepository.MonthTotal m = series.get(i);
+            entries.add(new Entry(i, isIncome ? m.income : m.expense));
+            labels.add(m.shortLabel);
         }
 
-        int primary300 = ContextCompat.getColor(this, R.color.primary_300);
-        LineDataSet dataSet = new LineDataSet(entries, getString(R.string.stat_line_title));
+        LineDataSet dataSet = new LineDataSet(entries, "");
         dataSet.setMode(LineDataSet.Mode.LINEAR);
-        dataSet.setColor(primary300);
+        dataSet.setColor(lineColor);
         dataSet.setLineWidth(2.4f);
-        dataSet.setCircleColor(primary300);
+        dataSet.setCircleColor(lineColor);
         dataSet.setCircleHoleColor(ContextCompat.getColor(this, R.color.grey_0));
         dataSet.setCircleRadius(3.5f);
         dataSet.setCircleHoleRadius(1.8f);
-        dataSet.setDrawValues(false);
+        dataSet.setDrawValues(series.size() <= 7);
+        dataSet.setValueTextColor(ContextCompat.getColor(this, R.color.grey_700));
+        dataSet.setValueTextSize(9f);
+        dataSet.setValueFormatter(new CompactNonZeroFormatter());
         dataSet.setDrawFilled(true);
-        dataSet.setFillColor(ContextCompat.getColor(this, R.color.primary_25));
+        dataSet.setFillColor(fillColor);
         dataSet.setFillAlpha(170);
-        dataSet.setHighLightColor(primary300);
+        dataSet.setHighLightColor(lineColor);
 
         XAxis xAxis = chart.getXAxis();
         xAxis.setAxisMinimum(0f);
         xAxis.setAxisMaximum(Math.max(1f, labels.size() - 1));
-        xAxis.setLabelCount(Math.min(labels.size(), 6), false);
+        xAxis.setLabelCount(Math.min(labels.size(), 7), false);
         xAxis.setValueFormatter(new ValueFormatter() {
             @Override
             public String getFormattedValue(float value) {
@@ -852,11 +839,14 @@ public class StatisticsActivity extends AppCompatActivity {
         final TextView tvTitle;
         final TextView tvSubtitle;
         final View layoutLegend;
+        final View viewLegendDot;
+        final TextView tvLegendLabel;
         final PieChart pieChart;
         final BarChart barChart;
         final HorizontalBarChart hBarChart;
         final LineChart lineChart;
         final TextView tvEmpty;
+        final LinearLayout layoutCategoryLegend;
         List<StatisticsRepository.CategorySlice> lastSlices;
 
         ChartCardHolder(View root, int cardPeriodMode) {
@@ -864,11 +854,14 @@ public class StatisticsActivity extends AppCompatActivity {
             tvTitle = root.findViewById(R.id.tvCardTitle);
             tvSubtitle = root.findViewById(R.id.tvCardSubtitle);
             layoutLegend = root.findViewById(R.id.layoutCardLegend);
+            viewLegendDot = root.findViewById(R.id.viewLegendDot);
+            tvLegendLabel = root.findViewById(R.id.tvLegendLabel);
             pieChart = root.findViewById(R.id.cardPieChart);
             barChart = root.findViewById(R.id.cardBarChart);
             hBarChart = root.findViewById(R.id.cardHBarChart);
             lineChart = root.findViewById(R.id.cardLineChart);
             tvEmpty = root.findViewById(R.id.tvCardEmpty);
+            layoutCategoryLegend = root.findViewById(R.id.layoutCardCategoryLegend);
         }
     }
 

@@ -441,31 +441,6 @@
             <include
                 android:id="@+id/cardChartYear"
                 layout="@layout/view_stat_chart_card" />
-
-            <!-- Chi tiết danh mục theo kỳ đang chọn trên lịch -->
-            <TextView
-                android:id="@+id/tvPieDetailsHeader"
-                style="@style/Text.Small.Semibold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="4dp"
-                android:text="@string/stat_pie_details" />
-
-            <TextView
-                android:id="@+id/tvPieDetailsHint"
-                style="@style/Text.XSmall"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:text="@string/stat_pie_tap_hint" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvCategoryStats"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false"
-                android:overScrollMode="never" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
