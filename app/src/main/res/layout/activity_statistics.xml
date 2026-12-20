@@ -128,26 +128,33 @@
 
                         <TextView
                             android:id="@+id/tvCompareCurrentMonth"
-                            style="@style/Text.Small.Semibold"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            style="@style/Text.XSmall.Medium"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_section_header"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:paddingHorizontal="8dp"
+                            android:textColor="@color/grey_900" />
 
                         <TextView
                             style="@style/Text.XSmall"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="6dp"
+                            android:layout_marginHorizontal="8dp"
                             android:text="@string/stat_compare_vs" />
 
                         <TextView
                             android:id="@+id/tvCompareTargetMonth"
                             style="@style/Text.XSmall.Medium"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
                             android:background="@drawable/bg_section_header"
                             android:foreground="?attr/selectableItemBackground"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="4dp"
+                            android:gravity="center"
+                            android:paddingHorizontal="8dp"
                             android:textColor="@color/primary_300" />
                     </LinearLayout>
 

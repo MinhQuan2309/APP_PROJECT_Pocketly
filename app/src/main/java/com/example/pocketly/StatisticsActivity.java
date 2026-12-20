@@ -296,6 +296,7 @@ public class StatisticsActivity extends AppCompatActivity {
         btnNext.setOnClickListener(v -> shiftPeriod(1));
 
         findViewById(R.id.layoutPeriodPicker).setOnClickListener(v -> openPeriodPicker());
+        tvCompareCurrentMonth.setOnClickListener(v -> openPrimaryCompareMonthPicker());
         tvCompareTargetMonth.setOnClickListener(v -> openCompareMonthPicker());
 
         ChipGroup chipGroupChart = findViewById(R.id.chipGroupChart);
@@ -348,6 +349,24 @@ public class StatisticsActivity extends AppCompatActivity {
                     @Override
                     public void onTransactionClicked(int transactionId) {
                         openTransactionDetail(transactionId);
+                    }
+                });
+    }
+
+    private void openPrimaryCompareMonthPicker() {
+        int userId = CategoryRepository.resolveUserId(this);
+        PeriodPickerDialog.showMonthOnly(this, repository, userId, selectedYear, selectedMonth,
+                new PeriodPickerDialog.Callbacks() {
+                    @Override
+                    public void onPeriodSelected(int targetPeriodMode, int year, int month, int day) {
+                        selectedYear = year;
+                        selectedMonth = month;
+                        if (!customCompareMonth) syncDefaultCompareMonth();
+                        refreshAll();
+                    }
+
+                    @Override
+                    public void onTransactionClicked(int transactionId) {
                     }
                 });
     }
@@ -422,8 +441,8 @@ public class StatisticsActivity extends AppCompatActivity {
         String curLabel = StatisticsRepository.formatShortMonth(selectedYear, selectedMonth);
         String cmpLabel = StatisticsRepository.formatShortMonth(compareYear, compareMonth);
 
-        tvCompareCurrentMonth.setText(StatisticsRepository.formatMonthDisplay(selectedYear, selectedMonth));
-        tvCompareTargetMonth.setText("T" + cmpLabel + " ▾");
+        tvCompareCurrentMonth.setText(StatisticsRepository.formatMonthDisplay(selectedYear, selectedMonth) + " ▾");
+        tvCompareTargetMonth.setText(StatisticsRepository.formatMonthDisplay(compareYear, compareMonth) + " ▾");
 
         StatisticsRepository.MonthTotal cur = repository.getMonthTotal(userId, selectedYear, selectedMonth);
         StatisticsRepository.MonthTotal cmp = repository.getMonthTotal(userId, compareYear, compareMonth);
