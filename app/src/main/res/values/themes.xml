@@ -1,11 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Theme chung của cả app (hỗ trợ Sáng / Tối theo Figma FinSight) -->
+    <!--
+        Theme chung của cả app. DayNight: tự đổi sang chế độ tối theo cài đặt
+        (màu tối nằm trong values-night/colors.xml, nền tối trong drawable-night-nodpi).
+    -->
     <style name="Base.Theme.Pocketly" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_300</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/primary_25</item>
-        <item name="colorOnPrimaryContainer">@color/primary_400</item>
+        <item name="colorOnPrimaryContainer">@color/text_brand</item>
         <item name="colorSecondary">@color/primary_200</item>
         <item name="colorOnSecondary">@color/white</item>
         <item name="colorError">@color/error_300</item>
@@ -32,9 +35,9 @@
         <item name="android:windowBackground">@drawable/bg_screen</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/grey_0</item>
-        <!-- Biểu tượng trên thanh trạng thái màu tối (vì nền sáng) -->
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <!-- Biểu tượng trên thanh trạng thái: tối khi nền sáng, sáng khi nền tối -->
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
 
         <!-- Kiểu mặc định: viết <Button> là ra nút chính, không cần gắn style -->
         <item name="materialButtonStyle">@style/Widget.Pocketly.Button</item>

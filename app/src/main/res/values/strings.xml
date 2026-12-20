@@ -27,6 +27,13 @@
     <string name="settings_reminder_time">Giờ nhắc</string>
     <string name="settings_reminder_on">Pocketly sẽ nhắc bạn lúc %1$s mỗi ngày</string>
     <string name="settings_reminder_off">Đã tắt nhắc nhở</string>
+    <string name="settings_section_display">Giao diện</string>
+    <string name="settings_theme_title">Chế độ hiển thị</string>
+    <string-array name="theme_modes">
+        <item>Theo hệ thống</item>
+        <item>Sáng</item>
+        <item>Tối</item>
+    </string-array>
     <string name="settings_need_notification">Cần cho phép Pocketly gửi thông báo để bật nhắc nhở</string>
 
     <!-- Màn nhập mã PIN (Q7) -->
@@ -389,10 +396,6 @@
     <string name="stat_balance_delta_format">Biến động trong kỳ: %1$s</string>
     <string name="stat_close">Đóng</string>
 
-    <!-- Chế độ tối (Dark Mode) -->
-    <string name="settings_section_display">Giao diện</string>
-    <string name="settings_dark_mode_title">Chế độ tối</string>
-    <string name="settings_dark_mode_desc">Dùng giao diện nền tối bảo vệ mắt ban đêm</string>
 
     <!-- Lịch chọn kỳ thống kê (Ngày / Tháng / Năm) -->
     <string name="stat_pick_period">Chọn thời gian</string>

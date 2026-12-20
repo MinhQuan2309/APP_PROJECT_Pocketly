@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/saving_total_label"
-                android:textColor="@color/on_balance_muted" />
+                android:textColor="@color/on_hero_25" />
 
             <TextView
                 android:id="@+id/tvTotalSaved"
@@ -74,7 +74,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/on_balance_muted" />
+                android:textColor="@color/on_hero_25" />
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView

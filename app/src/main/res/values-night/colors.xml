@@ -1,29 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bảng màu Chế độ tối (Dark Mode) giữ tinh thần xanh ngọc của Figma FinSight. -->
+<!--
+    Bảng màu chế độ tối. Cùng tên màu với values/colors.xml nên mọi layout tự đổi theo,
+    không cần sửa từng màn hình. Màu nào không có ở đây thì giữ như chế độ sáng.
+-->
 <resources>
-    <color name="primary_400">#5EEAD4</color>
-    <color name="primary_300">#18B89F</color>
-    <color name="primary_200">#2EC9B0</color>
-    <color name="primary_100">#285B55</color>
-    <color name="primary_50">#99DFD4</color>
-    <color name="primary_25">#163332</color>
-    <color name="primary_0">#0D1518</color>
+    <color name="primary_300">#14A08A</color>
+    <color name="primary_50">#1F4D46</color>
+    <color name="primary_25">#173A35</color>
+    <color name="primary_0">#0F1519</color>
+    <color name="secondary_25">#12323A</color>
 
-    <color name="secondary_300">#26DBF0</color>
-    <color name="secondary_25">#132A30</color>
+    <!-- grey_900 là chữ chính, grey_0 là nền thẻ: đảo sáng tối -->
+    <color name="grey_900">#EEF1F7</color>
+    <color name="grey_700">#BAC2D6</color>
+    <color name="grey_500">#8C97B5</color>
+    <color name="grey_100">#2B3240</color>
+    <color name="grey_0">#1A1F28</color>
 
-    <color name="grey_900">#F1F5F9</color>
-    <color name="grey_700">#C2CDD9</color>
-    <color name="grey_500">#8E9DB0</color>
-    <color name="grey_100">#26343B</color>
-    <color name="grey_0">#162126</color>
+    <color name="success_300">#4CC14E</color>
+    <color name="success_25">#183420</color>
+    <color name="error_300">#E06A6A</color>
+    <color name="error_25">#3A1E22</color>
+    <color name="warning_25">#3A3218</color>
 
-    <color name="success_300">#4ADE80</color>
-    <color name="success_25">#132E20</color>
-    <color name="error_300">#F87171</color>
-    <color name="error_25">#351B1E</color>
-    <color name="warning_300">#FBBF24</color>
-    <color name="warning_25">#352A14</color>
-
-    <color name="on_balance_muted">#DDF4F0</color>
+    <color name="text_brand">#6FD0C0</color>
 </resources>

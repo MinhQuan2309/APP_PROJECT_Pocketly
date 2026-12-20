@@ -38,7 +38,12 @@
     <color name="chart_teal">#008572</color>
     <color name="chart_red">#D52D60</color>
 
+    <!-- Chữ màu thương hiệu (xanh đậm). Chế độ tối đổi sang xanh sáng, xem values-night/colors.xml -->
+    <color name="text_brand">#005347</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="on_balance_muted">#EBF5F4</color>
+    <!-- Chữ phụ trên thẻ xanh (giữ màu sáng ở cả chế độ tối) -->
+    <color name="on_hero_25">#EBF5F4</color>
+    <color name="on_hero_50">#ADD8D2</color>
 </resources>

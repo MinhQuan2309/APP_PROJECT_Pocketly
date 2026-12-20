@@ -26,7 +26,7 @@ public final class Session {
     private static final String KEY_PIN_CODE = "pin_code";
     private static final String KEY_REMINDER_ENABLED = "reminder_enabled";
     private static final String KEY_REMINDER_TIME = "reminder_time";
-    private static final String KEY_DARK_MODE = "dark_mode";
+    private static final String KEY_THEME_MODE = "theme_mode";
 
     private static SharedPreferences prefs(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
@@ -110,19 +110,18 @@ public final class Session {
         return prefs(context).getString(KEY_REMINDER_TIME, "21:00");
     }
 
-    // ---------- Chế độ tối (Dark Mode) ----------
+    // ---------- Giao diện sáng / tối ----------
 
-    public static void saveDarkMode(Context context, boolean enabled) {
-        prefs(context).edit().putBoolean(KEY_DARK_MODE, enabled).apply();
+    /**
+     * Lưu chế độ hiển thị: một trong AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
+     * MODE_NIGHT_NO (sáng) hoặc MODE_NIGHT_YES (tối).
+     */
+    public static void saveThemeMode(Context context, int mode) {
+        prefs(context).edit().putInt(KEY_THEME_MODE, mode).apply();
     }
 
-    public static boolean isDarkMode(Context context) {
-        return prefs(context).getBoolean(KEY_DARK_MODE, false);
-    }
-
-    public static void applyDarkMode(Context context) {
-        AppCompatDelegate.setDefaultNightMode(isDarkMode(context)
-                ? AppCompatDelegate.MODE_NIGHT_YES
-                : AppCompatDelegate.MODE_NIGHT_NO);
+    /** Mặc định theo cài đặt sáng/tối của điện thoại. */
+    public static int getThemeMode(Context context) {
+        return prefs(context).getInt(KEY_THEME_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
     }
 }

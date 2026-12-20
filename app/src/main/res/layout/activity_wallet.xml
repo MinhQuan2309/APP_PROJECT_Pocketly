@@ -47,7 +47,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/wallet_total_balance"
-            android:textColor="@color/on_balance_muted" />
+            android:textColor="@color/on_hero_25" />
 
         <TextView
             android:id="@+id/tvTotalBalance"
@@ -63,7 +63,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="@color/primary_50" />
+            android:textColor="@color/on_hero_50" />
     </LinearLayout>
 
     <FrameLayout

@@ -14,19 +14,29 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.util.Locale;
 
-/** Cài đặt (Q6): bật/tắt khoá ứng dụng (Q7) và nhắc nhập chi tiêu (Q8). */
+/** Cài đặt (Q6): chế độ sáng/tối, bật/tắt khoá ứng dụng (Q7) và nhắc nhập chi tiêu (Q8). */
 public class SettingsActivity extends AppCompatActivity {
 
     private static final int REQUEST_NOTIFICATION = 100;
 
-    private MaterialSwitch switchDarkMode, switchPin, switchReminder;
+    /** Thứ tự trùng với mảng R.array.theme_modes: Theo hệ thống, Sáng, Tối. */
+    private static final int[] THEME_MODES = {
+            AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
+            AppCompatDelegate.MODE_NIGHT_NO,
+            AppCompatDelegate.MODE_NIGHT_YES
+    };
+
+    private MaterialSwitch switchPin, switchReminder;
     private LinearLayout rowChangePin;
-    private TextView tvReminderTime;
+    private TextView tvReminderTime, tvThemeMode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +44,6 @@ public class SettingsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
 
         ImageButton btnBack = findViewById(R.id.btnBack);
-        switchDarkMode = findViewById(R.id.switchDarkMode);
         switchPin = findViewById(R.id.switchPin);
         rowChangePin = findViewById(R.id.rowChangePin);
         switchReminder = findViewById(R.id.switchReminder);
@@ -43,10 +52,10 @@ public class SettingsActivity extends AppCompatActivity {
 
         btnBack.setOnClickListener(v -> finish());
 
-        switchDarkMode.setOnClickListener(v -> {
-            Session.saveDarkMode(this, switchDarkMode.isChecked());
-            Session.applyDarkMode(this);
-        });
+        // ----- Giao diện -----
+        tvThemeMode = findViewById(R.id.tvThemeMode);
+        LinearLayout rowTheme = findViewById(R.id.rowTheme);
+        rowTheme.setOnClickListener(v -> pickThemeMode());
 
         // ----- Khoá ứng dụng -----
         // Dùng setOnClickListener (không dùng setOnCheckedChangeListener) để chỉ chạy khi
@@ -80,13 +89,38 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void refresh() {
-        switchDarkMode.setChecked(Session.isDarkMode(this));
         boolean pinOn = Session.isPinEnabled(this);
         switchPin.setChecked(pinOn);
         rowChangePin.setVisibility(pinOn ? View.VISIBLE : View.GONE);
 
         switchReminder.setChecked(Session.isReminderEnabled(this));
         tvReminderTime.setText(Session.getReminderTime(this));
+
+        String[] names = getResources().getStringArray(R.array.theme_modes);
+        tvThemeMode.setText(names[themeIndex()]);
+    }
+
+    private int themeIndex() {
+        int mode = Session.getThemeMode(this);
+        for (int i = 0; i < THEME_MODES.length; i++) {
+            if (THEME_MODES[i] == mode) return i;
+        }
+        return 0;
+    }
+
+    /** Hộp thoại chọn Sáng / Tối / Theo hệ thống. Chọn xong app đổi màu ngay. */
+    private void pickThemeMode() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_theme_title)
+                .setSingleChoiceItems(R.array.theme_modes, themeIndex(), (dialog, which) -> {
+                    dialog.dismiss();
+                    Session.saveThemeMode(this, THEME_MODES[which]);
+                    // Cập nhật chữ ngay: nếu màu không đổi (máy đang tối sẵn) thì màn hình không vẽ lại
+                    refresh();
+                    // Các màn đang mở tự vẽ lại theo màu mới
+                    AppCompatDelegate.setDefaultNightMode(THEME_MODES[which]);
+                })
+                .show();
     }
 
     private void openPin(String mode) {

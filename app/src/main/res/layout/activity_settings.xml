@@ -57,9 +57,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp">
 
+                <!-- Chọn chế độ Sáng / Tối / Theo hệ thống -->
                 <LinearLayout
+                    android:id="@+id/rowTheme"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="16dp">
@@ -73,32 +76,29 @@
                         android:src="@drawable/ic_dark_mode"
                         app:tint="@color/primary_300" />
 
-                    <LinearLayout
+                    <TextView
+                        style="@style/Text.Small.Medium"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_marginEnd="8dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:text="@string/settings_theme_title" />
 
-                        <TextView
-                            style="@style/Text.Small.Medium"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/settings_dark_mode_title" />
-
-                        <TextView
-                            style="@style/Text.XSmall"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="@string/settings_dark_mode_desc" />
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchDarkMode"
+                    <TextView
+                        android:id="@+id/tvThemeMode"
+                        style="@style/Text.Small.Semibold"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:textColor="@color/primary_300" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/grey_500" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
