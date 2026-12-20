@@ -72,12 +72,19 @@ public class StatisticsActivity extends AppCompatActivity {
     private TextView tvMonthLabel;
     private TextView tvCompareCurrentMonth;
     private TextView tvCompareTargetMonth;
+    private TextView tvLeftIncome;
+    private TextView tvLeftExpense;
+    private TextView tvLeftSaved;
+    private TextView tvLeftSavedRate;
+    private TextView tvLeftTxCount;
     private TextView tvStatIncome;
     private TextView tvStatExpense;
+    private TextView tvStatNet;
+    private TextView tvRightSavedRate;
+    private TextView tvRightTxCount;
     private TextView tvIncomeDelta;
     private TextView tvExpenseDelta;
-    private TextView tvStatNet;
-    private TextView tvComparePrevNet;
+    private TextView tvSavedDelta;
 
     private ChipGroup chipGroupPieType;
     private ChartCardHolder dayCard;
@@ -153,12 +160,19 @@ public class StatisticsActivity extends AppCompatActivity {
         tvMonthLabel = findViewById(R.id.tvMonthLabel);
         tvCompareCurrentMonth = findViewById(R.id.tvCompareCurrentMonth);
         tvCompareTargetMonth = findViewById(R.id.tvCompareTargetMonth);
+        tvLeftIncome = findViewById(R.id.tvLeftIncome);
+        tvLeftExpense = findViewById(R.id.tvLeftExpense);
+        tvLeftSaved = findViewById(R.id.tvLeftSaved);
+        tvLeftSavedRate = findViewById(R.id.tvLeftSavedRate);
+        tvLeftTxCount = findViewById(R.id.tvLeftTxCount);
         tvStatIncome = findViewById(R.id.tvStatIncome);
         tvStatExpense = findViewById(R.id.tvStatExpense);
+        tvStatNet = findViewById(R.id.tvStatNet);
+        tvRightSavedRate = findViewById(R.id.tvRightSavedRate);
+        tvRightTxCount = findViewById(R.id.tvRightTxCount);
         tvIncomeDelta = findViewById(R.id.tvIncomeDelta);
         tvExpenseDelta = findViewById(R.id.tvExpenseDelta);
-        tvStatNet = findViewById(R.id.tvStatNet);
-        tvComparePrevNet = findViewById(R.id.tvComparePrevNet);
+        tvSavedDelta = findViewById(R.id.tvSavedDelta);
 
         chipGroupPieType = findViewById(R.id.chipGroupPieType);
         dayCard = new ChartCardHolder(findViewById(R.id.cardChartDay), StatisticsRepository.PERIOD_DAY);
@@ -438,27 +452,43 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private void refreshMonthComparison(int userId) {
-        String curLabel = StatisticsRepository.formatShortMonth(selectedYear, selectedMonth);
-        String cmpLabel = StatisticsRepository.formatShortMonth(compareYear, compareMonth);
-
-        tvCompareCurrentMonth.setText(StatisticsRepository.formatMonthDisplay(selectedYear, selectedMonth) + " ▾");
         tvCompareTargetMonth.setText(StatisticsRepository.formatMonthDisplay(compareYear, compareMonth) + " ▾");
+        tvCompareCurrentMonth.setText(StatisticsRepository.formatMonthDisplay(selectedYear, selectedMonth) + " ▾");
 
-        StatisticsRepository.MonthTotal cur = repository.getMonthTotal(userId, selectedYear, selectedMonth);
-        StatisticsRepository.MonthTotal cmp = repository.getMonthTotal(userId, compareYear, compareMonth);
+        StatisticsRepository.PeriodInsights left = repository.getPeriodInsights(
+                userId, StatisticsRepository.PERIOD_MONTH, compareYear, compareMonth, 1);
+        StatisticsRepository.PeriodInsights right = repository.getPeriodInsights(
+                userId, StatisticsRepository.PERIOD_MONTH, selectedYear, selectedMonth, 1);
 
-        tvStatIncome.setText(Money.formatSigned(cur.income));
-        tvStatExpense.setText(cur.expense > 0 ? Money.formatSigned(-cur.expense) : Money.format(0L));
+        // Cột trái: Tháng đối chiếu (mặc định là tháng trước)
+        tvLeftIncome.setText(Money.formatSigned(left.income));
+        tvLeftExpense.setText(left.expense > 0 ? Money.formatSigned(-left.expense) : Money.format(0L));
+        long leftSaved = left.income - left.expense;
+        tvLeftSaved.setText(Money.formatSigned(leftSaved));
+        tvLeftSaved.setTextColor(ContextCompat.getColor(
+                this, leftSaved >= 0 ? R.color.success_300 : R.color.error_300));
+        tvLeftSavedRate.setText(formatSavingRate(left.income, leftSaved));
+        tvLeftTxCount.setText(getString(R.string.stat_tx_total_format, left.totalTxCount()));
 
-        bindDelta(tvIncomeDelta, cur.income, cmp.income, "T" + cmpLabel, true);
-        bindDelta(tvExpenseDelta, cur.expense, cmp.expense, "T" + cmpLabel, false);
-
-        long curNet = cur.income - cur.expense;
-        long cmpNet = cmp.income - cmp.expense;
-        tvStatNet.setText(getString(R.string.stat_compare_net_format, "T" + curLabel, Money.formatSigned(curNet)));
+        // Cột phải: Tháng đang chọn trên lịch + % tăng/giảm so với cột trái
+        tvStatIncome.setText(Money.formatSigned(right.income));
+        tvStatExpense.setText(right.expense > 0 ? Money.formatSigned(-right.expense) : Money.format(0L));
+        long rightSaved = right.income - right.expense;
+        tvStatNet.setText(Money.formatSigned(rightSaved));
         tvStatNet.setTextColor(ContextCompat.getColor(
-                this, curNet >= 0 ? R.color.success_300 : R.color.error_300));
-        tvComparePrevNet.setText("T" + cmpLabel + ": " + Money.formatSigned(cmpNet));
+                this, rightSaved >= 0 ? R.color.success_300 : R.color.error_300));
+        tvRightSavedRate.setText(formatSavingRate(right.income, rightSaved));
+        tvRightTxCount.setText(getString(R.string.stat_tx_total_format, right.totalTxCount()));
+
+        bindCompactDelta(tvIncomeDelta, right.income, left.income, true);
+        bindCompactDelta(tvExpenseDelta, right.expense, left.expense, false);
+        bindCompactDelta(tvSavedDelta, rightSaved, leftSaved, true);
+    }
+
+    private String formatSavingRate(long income, long saved) {
+        if (income <= 0) return getString(R.string.stat_saving_rate) + ": —";
+        double rate = (saved * 100.0) / income;
+        return String.format(Locale.US, "%s: %.1f%%", getString(R.string.stat_saving_rate), rate);
     }
 
     private void refreshCharts(int userId) {
@@ -735,29 +765,19 @@ public class StatisticsActivity extends AppCompatActivity {
         chart.invalidate();
     }
 
-    private void bindDelta(TextView tv, long current, long compare, String compareLabel, boolean higherIsGood) {
-        if (compare <= 0) {
-            if (current <= 0) {
-                tv.setText(getString(R.string.stat_compare_flat, compareLabel));
-                tv.setTextColor(ContextCompat.getColor(this, R.color.grey_500));
-            } else {
-                tv.setText(getString(R.string.stat_compare_from_zero, compareLabel));
-                int color = higherIsGood ? R.color.success_300 : R.color.error_300;
-                tv.setTextColor(ContextCompat.getColor(this, color));
-            }
+    private void bindCompactDelta(TextView tv, long rightVal, long leftVal, boolean higherIsGood) {
+        if (leftVal <= 0) {
+            tv.setText("");
             return;
         }
-
-        double pct = ((current - compare) * 100.0) / compare;
+        double pct = ((rightVal - leftVal) * 100.0) / Math.abs(leftVal);
         if (Math.abs(pct) < 0.05) {
-            tv.setText(getString(R.string.stat_compare_flat, compareLabel));
+            tv.setText("0%");
             tv.setTextColor(ContextCompat.getColor(this, R.color.grey_500));
             return;
         }
-
         String arrow = pct > 0 ? "▲ +" : "▼ ";
-        tv.setText(String.format(Locale.US, "%s%.1f%% (%s: %s)",
-                arrow, pct, compareLabel, StatisticsRepository.formatAxisMoney(compare)));
+        tv.setText(String.format(Locale.US, "%s%.1f%%", arrow, pct));
         boolean isGood = higherIsGood ? (pct > 0) : (pct < 0);
         tv.setTextColor(ContextCompat.getColor(this, isGood ? R.color.success_300 : R.color.error_300));
     }

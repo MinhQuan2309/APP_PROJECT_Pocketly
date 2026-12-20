@@ -474,4 +474,5 @@
     <string name="stat_compare_flat">Bằng %1$s</string>
     <string name="stat_compare_from_zero">%1$s: 0 ₫</string>
     <string name="stat_compare_net_format">Còn lại %1$s: %2$s</string>
+    <string name="stat_compare_saved">Tiết kiệm</string>
 </resources>
