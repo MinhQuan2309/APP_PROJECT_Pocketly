@@ -258,7 +258,7 @@ public class TransactionRepository {
             Class<?> alert = Class.forName(TransactionRepository.class.getPackage().getName() + ".BudgetAlert");
             Method method = alert.getMethod("checkBudget",
                     Context.class, int.class, int.class, String.class);
-            method.invoke(null, context, t.userId, t.categoryId, t.date.substring(0, 7));
+            method.invoke(null, context, t.userId, t.categoryId, t.date);
         } catch (Exception e) {
             // Chưa có BudgetAlert hoặc khác chữ ký hàm: bỏ qua, không làm văng app
         }

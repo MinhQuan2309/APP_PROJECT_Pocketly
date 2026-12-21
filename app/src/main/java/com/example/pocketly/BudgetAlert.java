@@ -25,13 +25,24 @@ public final class BudgetAlert {
     private BudgetAlert() {
     }
 
-    public static void checkBudget(Context context, int userId, int categoryId, String month) {
-        if (context == null || userId <= 0 || categoryId <= 0 || month == null || month.length() < 7) {
+    public static void checkBudget(Context context, int userId, int categoryId, String dateOrPeriod) {
+        if (context == null || userId <= 0 || categoryId <= 0
+                || dateOrPeriod == null || dateOrPeriod.length() < 4) {
             return;
         }
-        String ym = month.substring(0, 7);
         BudgetRepository repository = new BudgetRepository(context);
-        Budget budget = repository.getByCategoryAndMonth(userId, categoryId, ym);
+        if (dateOrPeriod.length() >= 10) {
+            checkSinglePeriod(context, repository, userId, categoryId, dateOrPeriod.substring(0, 10));
+        }
+        if (dateOrPeriod.length() >= 7) {
+            checkSinglePeriod(context, repository, userId, categoryId, dateOrPeriod.substring(0, 7));
+        }
+        checkSinglePeriod(context, repository, userId, categoryId, dateOrPeriod.substring(0, 4));
+    }
+
+    private static void checkSinglePeriod(Context context, BudgetRepository repository,
+                                          int userId, int categoryId, String periodKey) {
+        Budget budget = repository.getByCategoryAndMonth(userId, categoryId, periodKey);
         if (budget == null || budget.limitAmount <= 0) {
             return;
         }
@@ -45,9 +56,9 @@ public final class BudgetAlert {
                         budget.categoryName,
                         Money.format(budget.spentAmount),
                         Money.format(budget.limitAmount),
-                        BudgetRepository.formatMonthLabel(ym)
+                        BudgetRepository.formatPeriodLabel(periodKey)
                 );
-                notifyUser(context, budget.id, ym, title, message, R.color.error_300);
+                notifyUser(context, budget.id, periodKey, title, message, R.color.error_300);
             }
         } else if (budget.isWarning()) {
             if (!budget.alerted80) {
@@ -59,9 +70,9 @@ public final class BudgetAlert {
                         budget.getPercent(),
                         Money.format(budget.spentAmount),
                         Money.format(budget.limitAmount),
-                        BudgetRepository.formatMonthLabel(ym)
+                        BudgetRepository.formatPeriodLabel(periodKey)
                 );
-                notifyUser(context, budget.id, ym, title, message, R.color.warning_300);
+                notifyUser(context, budget.id, periodKey, title, message, R.color.warning_300);
             }
         }
     }

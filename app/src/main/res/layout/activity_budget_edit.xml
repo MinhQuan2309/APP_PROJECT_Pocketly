@@ -48,7 +48,45 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:text="@string/budget_section_month"
+                android:text="@string/budget_section_period_type"
+                android:textColor="@color/grey_500" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupBudgetPeriod"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="8dp"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBudgetDay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stat_period_day" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBudgetMonth"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/stat_period_month" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBudgetYear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stat_period_year" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <TextView
+                style="@style/Text.Small.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/budget_section_period_value"
                 android:textColor="@color/grey_500" />
 
             <com.google.android.material.card.MaterialCardView

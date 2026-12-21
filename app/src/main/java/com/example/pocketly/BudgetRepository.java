@@ -15,12 +15,16 @@ import java.util.Locale;
  */
 public class BudgetRepository {
 
+    public static final int PERIOD_DAY = 0;
+    public static final int PERIOD_MONTH = 1;
+    public static final int PERIOD_YEAR = 2;
+
     private static final String SELECT_WITH_SPENT =
             "SELECT b.id, b.user_id, b.category_id, b.month, b.limit_amount, b.alerted_80, b.alerted_100, "
                     + "c.name, c.icon, c.color, "
                     + "COALESCE((SELECT SUM(t.amount) FROM transactions t "
                     + "WHERE t.user_id = b.user_id AND t.category_id = b.category_id "
-                    + "AND t.type = 'expense' AND substr(t.date, 1, 7) = b.month), 0) "
+                    + "AND t.type = 'expense' AND substr(t.date, 1, length(b.month)) = b.month), 0) "
                     + "FROM budgets b "
                     + "INNER JOIN categories c ON c.id = b.category_id AND c.user_id = b.user_id ";
 
@@ -30,8 +34,63 @@ public class BudgetRepository {
         this.context = context.getApplicationContext();
     }
 
+    public static String currentDay() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Calendar.getInstance().getTime());
+    }
+
     public static String currentMonth() {
         return new SimpleDateFormat("yyyy-MM", Locale.US).format(Calendar.getInstance().getTime());
+    }
+
+    public static String currentYear() {
+        return new SimpleDateFormat("yyyy", Locale.US).format(Calendar.getInstance().getTime());
+    }
+
+    public static String currentPeriod(int periodMode) {
+        if (periodMode == PERIOD_DAY) return currentDay();
+        if (periodMode == PERIOD_YEAR) return currentYear();
+        return currentMonth();
+    }
+
+    public static int detectPeriodMode(String key) {
+        if (key == null) return PERIOD_MONTH;
+        if (key.length() >= 10) return PERIOD_DAY;
+        if (key.length() == 4) return PERIOD_YEAR;
+        return PERIOD_MONTH;
+    }
+
+    public static String shiftPeriod(String key, int delta) {
+        int mode = detectPeriodMode(key);
+        if (mode == PERIOD_DAY) {
+            Calendar cal = Calendar.getInstance();
+            try {
+                cal.setTime(new SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(key));
+            } catch (Exception ignored) {
+            }
+            cal.add(Calendar.DAY_OF_MONTH, delta);
+            return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(cal.getTime());
+        }
+        if (mode == PERIOD_YEAR) {
+            int y = Calendar.getInstance().get(Calendar.YEAR);
+            try {
+                y = Integer.parseInt(key.substring(0, 4));
+            } catch (Exception ignored) {
+            }
+            return String.format(Locale.US, "%04d", y + delta);
+        }
+        return shiftMonth(key, delta);
+    }
+
+    /** Đổi "2026-12-20" -> "Ngày 20/12/2026", "2026-12" -> "Tháng 12/2026", "2026" -> "Năm 2026". */
+    public static String formatPeriodLabel(String key) {
+        if (key == null || key.length() < 4) return "";
+        if (key.length() >= 10) {
+            return "Ngày " + key.substring(8, 10) + "/" + key.substring(5, 7) + "/" + key.substring(0, 4);
+        }
+        if (key.length() >= 7) {
+            return formatMonthLabel(key);
+        }
+        return "Năm " + key.substring(0, 4);
     }
 
     public static String shiftMonth(String month, int delta) {
@@ -131,12 +190,14 @@ public class BudgetRepository {
         db.execSQL("DELETE FROM budgets WHERE id = ? AND user_id = ?", new Object[]{id, userId});
     }
 
-    private long getSpent(int userId, int categoryId, String month) {
+    private long getSpent(int userId, int categoryId, String periodKey) {
         SQLiteDatabase db = DatabaseHelper.open(context);
+        int len = periodKey != null ? periodKey.length() : 7;
         try (Cursor c = db.rawQuery(
                 "SELECT COALESCE(SUM(amount), 0) FROM transactions "
-                        + "WHERE user_id = ? AND category_id = ? AND type = 'expense' AND substr(date, 1, 7) = ?",
-                new String[]{String.valueOf(userId), String.valueOf(categoryId), month})) {
+                        + "WHERE user_id = ? AND category_id = ? AND type = 'expense' "
+                        + "AND substr(date, 1, " + len + ") = ?",
+                new String[]{String.valueOf(userId), String.valueOf(categoryId), periodKey})) {
             return c.moveToFirst() ? c.getLong(0) : 0L;
         }
     }
